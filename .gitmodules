@@ -1,0 +1,12 @@
+[submodule "allo"]
+	path = allo
+	url = https://github.com/Chang-Tun-Yu/allo
+[submodule "scalehls"]
+	path = scalehls
+	url = https://github.com/Chang-Tun-Yu/scalehls
+[submodule "Stream-HLS"]
+	path = Stream-HLS
+	url = https://github.com/Chang-Tun-Yu/Stream-HLS
+[submodule "ScaleHLS-HIDA"]
+	path = ScaleHLS-HIDA
+	url = https://github.com/Chang-Tun-Yu/ScaleHLS-HIDA
