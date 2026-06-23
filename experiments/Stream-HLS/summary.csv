@@ -1,2 +1,3 @@
 status,design,kernel,top,part,target_ns,estimated_ns,fmax_mhz,latency_cycles_max,interval_max,pipeline_type,BRAM_18K,DSP,FF,LUT,URAM,BRAM_pct,DSP_pct,FF_pct,LUT_pct,URAM_pct,BRAM_slr_pct,DSP_slr_pct,FF_slr_pct,LUT_slr_pct,URAM_slr_pct
 ok,designs/kernels/opt5/vec_add_9024/vec_add/hls,vec_add,forward,xcvu47p-fsvh2892-2-e,4.00,2.920,342.47,535,384,dataflow,40,8,58620,20555,0,~0,~0,2,1,0,2,~0,6,4,0
+ok,designs/kernels/opt5/matmul_9024/matmul/hls,matmul,forward,xcvu47p-fsvh2892-2-e,4.00,2.920,342.47,6244,6144,dataflow,144,80,90465,83233,0,3,~0,3,6,0,10,2,10,19,0

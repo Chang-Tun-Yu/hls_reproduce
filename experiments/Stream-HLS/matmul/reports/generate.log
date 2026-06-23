@@ -1,0 +1,20 @@
+Model: matmul
+Importing: pymodels.kernels.matmul
+Saving golden results to designs/kernels/opt5/matmul_9024/matmul/hls/data/
+Model 'matmul' successfully imported and initialized.
+MLIR to HLS for matmul
+Permutation DesignSpaceSize: 12
+Parallelization DesignSpaceSize: 17640
+Total DesignSpaceSize: 211680
+Combined solver: Combined Latency: 3071
+Total DSPs: 160
+
+Time taken: 0.16260552406311035 seconds
+Generated HLS for matmul
+Compiling matmul...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/matmul_9024/matmul/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 256
+
+Running csim for matmul...
+Success!
+Finished matmul...
