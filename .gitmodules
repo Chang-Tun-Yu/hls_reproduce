@@ -1,13 +1,13 @@
 [submodule "allo"]
 	path = allo
-	url = https://github.com/Chang-Tun-Yu/allo
+	url = git@github.com:Chang-Tun-Yu/allo.git
 [submodule "scalehls"]
 	path = scalehls
-	url = https://github.com/Chang-Tun-Yu/scalehls
+	url = git@github.com:Chang-Tun-Yu/scalehls.git
 [submodule "Stream-HLS"]
 	path = Stream-HLS
-	url = https://github.com/Chang-Tun-Yu/Stream-HLS
+	url = git@github.com:Chang-Tun-Yu/Stream-HLS.git
 	branch = reproduce
 [submodule "ScaleHLS-HIDA"]
 	path = ScaleHLS-HIDA
-	url = https://github.com/Chang-Tun-Yu/ScaleHLS-HIDA
+	url = git@github.com:Chang-Tun-Yu/ScaleHLS-HIDA.git
