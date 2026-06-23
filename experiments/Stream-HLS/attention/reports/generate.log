@@ -1,0 +1,20 @@
+Model: attention
+Importing: pymodels.kernels.attention
+Saving golden results to designs/kernels/opt5/attention_9024/attention/hls/data/
+Model 'attention' successfully imported and initialized.
+MLIR to HLS for attention
+Permutation DesignSpaceSize: 1152
+Parallelization DesignSpaceSize: 181398528
+Total DesignSpaceSize: 208971104256
+Combined solver: Combined Latency: 155
+Total DSPs: 12
+
+Time taken: 0.36110544204711914 seconds
+Generated HLS for attention
+Compiling attention...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/attention_9024/attention/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 32
+
+Running csim for attention...
+Success!
+Finished attention...
