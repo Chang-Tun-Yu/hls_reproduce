@@ -9,7 +9,7 @@ Total DesignSpaceSize: 211680
 Combined solver: Combined Latency: 3071
 Total DSPs: 160
 
-Time taken: 0.16260552406311035 seconds
+Time taken: 0.16172480583190918 seconds
 Generated HLS for matmul
 Compiling matmul...
 PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/matmul_9024/matmul/hls

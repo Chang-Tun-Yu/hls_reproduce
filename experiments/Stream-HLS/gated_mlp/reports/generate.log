@@ -9,7 +9,7 @@ Total DesignSpaceSize: 4701849845760000000
 Combined solver: Combined Latency: 827
 Total DSPs: 152
 
-Time taken: 0.5362350940704346 seconds
+Time taken: 0.453815221786499 seconds
 Generated HLS for gated_mlp
 Compiling gated_mlp...
 PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls

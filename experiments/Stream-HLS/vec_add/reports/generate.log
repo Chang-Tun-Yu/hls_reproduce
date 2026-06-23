@@ -9,7 +9,7 @@ Total DesignSpaceSize: 14400
 Combined solver: Combined Latency: 191
 Total DSPs: 16
 
-Time taken: 0.23719573020935059 seconds
+Time taken: 0.11402368545532227 seconds
 Generated HLS for vec_add
 Compiling vec_add...
 PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/vec_add_9024/vec_add/hls

@@ -18,7 +18,7 @@ cannot open input file '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/
 MLIR to HLS for moe
 cannot open input file '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/moe_9024/moe/mlir/input/moe.mlir': No such file or directory
 
-Time taken: 0.020755290985107422 seconds
+Time taken: 0.021445274353027344 seconds
 Generated HLS for moe
 Compiling moe...
 /usr/bin/ld: /usr/lib/gcc/x86_64-linux-gnu/13/../../../x86_64-linux-gnu/Scrt1.o: in function `_start':

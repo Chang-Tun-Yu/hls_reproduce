@@ -9,7 +9,7 @@ Total DesignSpaceSize: 211680
 Combined solver: Combined Latency: 3071
 Total DSPs: 160
 
-Time taken: 0.16291594505310059 seconds
+Time taken: 0.16487932205200195 seconds
 Generated HLS for gemm
 Compiling gemm...
 PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gemm_9024/gemm/hls

@@ -9,7 +9,7 @@ Total DesignSpaceSize: 208971104256
 Combined solver: Combined Latency: 155
 Total DSPs: 12
 
-Time taken: 0.36110544204711914 seconds
+Time taken: 0.4270966053009033 seconds
 Generated HLS for attention
 Compiling attention...
 PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/attention_9024/attention/hls
