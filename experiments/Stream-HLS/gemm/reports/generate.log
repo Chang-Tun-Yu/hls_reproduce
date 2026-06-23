@@ -1,0 +1,20 @@
+Model: gemm
+Importing: pymodels.kernels.gemm
+Saving golden results to designs/kernels/opt5/gemm_9024/gemm/hls/data/
+Model 'gemm' successfully imported and initialized.
+MLIR to HLS for gemm
+Permutation DesignSpaceSize: 12
+Parallelization DesignSpaceSize: 17640
+Total DesignSpaceSize: 211680
+Combined solver: Combined Latency: 3071
+Total DSPs: 160
+
+Time taken: 0.16291594505310059 seconds
+Generated HLS for gemm
+Compiling gemm...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gemm_9024/gemm/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 256
+
+Running csim for gemm...
+Success!
+Finished gemm...
