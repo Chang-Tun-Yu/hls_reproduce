@@ -1,0 +1,20 @@
+Model: vec_add
+Importing: pymodels.kernels.vec_add
+Saving golden results to designs/kernels/opt5/vec_add_9024/vec_add/hls/data/
+Model 'vec_add' successfully imported and initialized.
+MLIR to HLS for vec_add
+Permutation DesignSpaceSize: 4
+Parallelization DesignSpaceSize: 3600
+Total DesignSpaceSize: 14400
+Combined solver: Combined Latency: 191
+Total DSPs: 16
+
+Time taken: 0.23719573020935059 seconds
+Generated HLS for vec_add
+Compiling vec_add...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/vec_add_9024/vec_add/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 192
+
+Running csim for vec_add...
+Success!
+Finished vec_add...
