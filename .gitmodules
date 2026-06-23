@@ -7,6 +7,7 @@
 [submodule "Stream-HLS"]
 	path = Stream-HLS
 	url = https://github.com/Chang-Tun-Yu/Stream-HLS
+	branch = reproduce
 [submodule "ScaleHLS-HIDA"]
 	path = ScaleHLS-HIDA
 	url = https://github.com/Chang-Tun-Yu/ScaleHLS-HIDA
