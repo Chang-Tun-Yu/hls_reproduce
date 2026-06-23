@@ -1,0 +1,20 @@
+Model: gated_mlp
+Importing: pymodels.kernels.gated_mlp
+Saving golden results to designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/data/
+Model 'gated_mlp' successfully imported and initialized.
+MLIR to HLS for gated_mlp
+Permutation DesignSpaceSize: 6912
+Parallelization DesignSpaceSize: 680244480000000
+Total DesignSpaceSize: 4701849845760000000
+Combined solver: Combined Latency: 827
+Total DSPs: 152
+
+Time taken: 0.5362350940704346 seconds
+Generated HLS for gated_mlp
+Compiling gated_mlp...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 192
+
+Running csim for gated_mlp...
+Success!
+Finished gated_mlp...
