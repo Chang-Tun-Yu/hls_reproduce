@@ -4,7 +4,7 @@
 
 **Goal:** Stand up isolated build/toolchain + Python environments for `scalehls`, `ScaleHLS-HIDA`, and `allo`, and validate one benchmark per repo end-to-end through csim using the `vitis-run` Vitis flow.
 
-**Architecture:** scalehls and HIDA pin the *identical* hanchenye Polygeist/LLVM commit, so one shared standalone Debug+asserts LLVM (built by the user inside `scalehls/polygeist/llvm-project/build`) serves both; each repo is then built **out-of-tree** against it (scalehls's CMake supports this via `find_package(MLIR CONFIG)`). allo carries its own bleeding-edge LLVM (`llvmorg-22-init`), built by the user via `pip install -e .`. Isolation mirrors the Stream-HLS reproduction: one conda env per repo + per-repo `env/<repo>.sh` activation scripts; Vitis is driven exclusively through `vitis-run --mode hls` (no `vitis_hls` binary).
+**Architecture:** scalehls and HIDA pin the *identical* hanchenye Polygeist/LLVM commit, so one shared standalone Debug+asserts LLVM (a clone of hanchenye's LLVM fork built by the user at `~/install/hanchenye-llvm-project/build`) serves both; each repo is then built **out-of-tree** against it (scalehls's CMake supports this via `find_package(MLIR CONFIG)`). allo carries its own bleeding-edge LLVM (`llvmorg-22-init`), built by the user via `pip install -e .`. Isolation mirrors the Stream-HLS reproduction: one conda env per repo + per-repo `env/<repo>.sh` activation scripts; Vitis is driven exclusively through `vitis-run --mode hls` (no `vitis_hls` binary).
 
 **Tech Stack:** CMake/Ninja, Clang+LLD, MLIR (hanchenye llvm-15-init lineage + mainline llvmorg-22-init), conda (Python 3.11 for scalehls/HIDA, 3.12 for allo), Polygeist/cgeist, Vitis 2025.2 (`vitis-run`), Gurobi/gurobipy.
 
@@ -273,7 +273,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 - Create (build output, gitignored): `$ROOT/scalehls/build/`, `$ROOT/scalehls/polygeist/build/`
 
 **Interfaces:**
-- Consumes: shared LLVM at `$ROOT/scalehls/polygeist/llvm-project/build/lib/cmake/{mlir,clang}` (Phase 0b).
+- Consumes: shared LLVM at `~/install/hanchenye-llvm-project/build/lib/cmake/{mlir,clang}` (Phase 0b).
 - Produces: `$ROOT/scalehls/build/bin/{scalehls-opt,scalehls-translate}`, `$ROOT/scalehls/polygeist/build/bin/cgeist`. Consumed by Task 4.
 
 - [ ] **Step 1: Configure scalehls standalone (out-of-tree) against shared LLVM**
@@ -473,7 +473,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 - Create (gitignored build output): `$ROOT/ScaleHLS-HIDA/build/`, `$ROOT/ScaleHLS-HIDA/polygeist/build/`
 
 **Interfaces:**
-- Consumes: shared LLVM at `$ROOT/scalehls/polygeist/llvm-project/build` (Phase 0b).
+- Consumes: shared LLVM at `~/install/hanchenye-llvm-project/build` (Phase 0b).
 - Produces: `$ROOT/ScaleHLS-HIDA/build/bin/{scalehls-opt,scalehls-translate}`, `$ROOT/ScaleHLS-HIDA/polygeist/build/bin/cgeist`. Consumed by Task 7.
 
 - [ ] **Step 1: Get HIDA's polygeist source (without its nested LLVM — we reuse the shared one)**
@@ -811,4 +811,4 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 
 - **Spec coverage:** §1 done-criteria → Tasks 4 (scalehls), 7 (HIDA), 10 (allo). §2/§4 LLVM strategy → Phase 0b (shared build) + Tasks 3/6 (out-of-tree + fallbacks). §5 isolation → Tasks 2/5/8 (conda) + 4/7/9 (env scripts). §6 vitis-run flow → Task 1 + per-repo csim. §7 who-runs-what → Phase 0 (user) vs Tasks 1–11 (agent). §8 risks → contingencies inlined (capital-Polygeist symlink, torch-mlir wheel skip, allo accessor, fallback builds). allo Gurobi+Vitis → Phase 0d + Tasks 8/10.
 - **Placeholders:** none — every code/testbench/command is concrete; "discovery" steps give the exact command + how to consume output.
-- **Type consistency:** `run_hls.sh <design_hls_dir> [task]` signature + `HLS_TOP`/`HLS_PART`/`HLS_PERIOD_NS` env contract used identically in Tasks 4, 7, 10; shared LLVM path `scalehls/polygeist/llvm-project/build` referenced consistently in Phase 0b and Tasks 3/6.
+- **Type consistency:** `run_hls.sh <design_hls_dir> [task]` signature + `HLS_TOP`/`HLS_PART`/`HLS_PERIOD_NS` env contract used identically in Tasks 4, 7, 10; shared LLVM path `~/install/hanchenye-llvm-project/build` referenced consistently in Phase 0b and Tasks 3/6.
