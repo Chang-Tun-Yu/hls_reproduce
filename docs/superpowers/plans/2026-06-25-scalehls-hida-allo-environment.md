@@ -17,7 +17,7 @@
 - **Part/clock:** `xcvu47p-fsvh2892-2-e` @ `4.0` ns (250 MHz) — identical to Stream-HLS.
 - **conda base:** `/home/ubuntu/miniconda3`; activate via `source /home/ubuntu/miniconda3/etc/profile.d/conda.sh`.
 - **Repo root:** `/home/ubuntu/research/hls_reproduce` (referred to below as `$ROOT`).
-- **Shared LLVM build dir** (produced in Phase 0): `$ROOT/scalehls/polygeist/llvm-project/build` — its `lib/cmake/{mlir,clang,llvm}` are consumed by BOTH scalehls and HIDA.
+- **Shared LLVM build dir** (produced in Phase 0): `~/install/hanchenye-llvm-project/build` — a standalone clone of hanchenye's LLVM fork (`github.com/hanchenye/llvm-project.git` @ `cf0ff67a7b051ed44b7d689eec73b12990676013`), mirroring the Stream-HLS `~/install/llvm-project` pattern. Its `lib/cmake/{mlir,clang,llvm}` are consumed by BOTH scalehls and HIDA. The repos' `polygeist/llvm-project` submodules stay uninitialized.
 - **Validation bar:** each repo's benchmark must reach a **passing csim** (`HLS_TASK=csim`); allo additionally passes a `target="llvm"` numpy check.
 - Commit after every task. Co-author trailer on commits:
   `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`
@@ -37,17 +37,20 @@ The user increases disk (Debug LLVMs are large; a fallback in-tree build adds a 
 Run: `df -h /home | tail -1`
 Expected: free column shows ≥ 120 G (or user-confirmed sufficient).
 
-### Task 0b: Build the shared hanchenye LLVM (standalone)
-Both scalehls and HIDA pin Polygeist `737290e9...`. The user populates scalehls's nested LLVM and builds it once.
+### Task 0b: Build the shared hanchenye LLVM (standalone clone in ~/install)
+Both scalehls and HIDA pin Polygeist `737290e9...`, whose nested LLVM is hanchenye's fork
+(`github.com/hanchenye/llvm-project.git` @ `cf0ff67a7b051ed44b7d689eec73b12990676013`). Clone it
+standalone into `~/install` (mirroring the Stream-HLS `~/install/llvm-project` pattern) and build
+once. The repos' `polygeist/llvm-project` submodules stay **uninitialized**; only the polygeist
+*source* (for cgeist) is inited per-repo in Tasks 3/6.
 
 - [ ] **User action:**
 
 ```bash
-cd /home/ubuntu/research/hls_reproduce/scalehls
-git submodule sync
-git submodule update --init --recursive            # gets polygeist/ + polygeist/llvm-project at the pinned commit
+git clone https://github.com/hanchenye/llvm-project.git ~/install/hanchenye-llvm-project
+cd ~/install/hanchenye-llvm-project
+git checkout cf0ff67a7b051ed44b7d689eec73b12990676013
 
-cd polygeist/llvm-project
 mkdir -p build && cd build
 cmake -G Ninja ../llvm \
   -DLLVM_ENABLE_PROJECTS="mlir;clang" \
@@ -62,11 +65,11 @@ ninja
 
 - [ ] **Agent verify:**
 
-Run: `ls /home/ubuntu/research/hls_reproduce/scalehls/polygeist/llvm-project/build/lib/cmake/mlir/MLIRConfig.cmake /home/ubuntu/research/hls_reproduce/scalehls/polygeist/llvm-project/build/lib/cmake/clang/ClangConfig.cmake`
+Run: `ls ~/install/hanchenye-llvm-project/build/lib/cmake/mlir/MLIRConfig.cmake ~/install/hanchenye-llvm-project/build/lib/cmake/clang/ClangConfig.cmake`
 Expected: both files exist.
 
-Run: `/home/ubuntu/research/hls_reproduce/scalehls/polygeist/llvm-project/build/bin/mlir-opt --version`
-Expected: prints LLVM version (llvm-15-init era) and `Optimized build` absent / `DEBUG build with assertions`.
+Run: `~/install/hanchenye-llvm-project/build/bin/mlir-opt --version`
+Expected: prints LLVM version (llvm-15-init era) with a DEBUG/assertions build banner.
 
 ### Task 0c: Build allo (its own LLVM, monolithic pip build)
 allo's LLVM (`llvmorg-22-init`) cannot be cleanly separated from `pip install -e .`, so the user runs the whole build.
@@ -279,7 +282,7 @@ Run:
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh && conda activate scalehls
 cd $ROOT/scalehls
-LLVM_BUILD=$ROOT/scalehls/polygeist/llvm-project/build
+LLVM_BUILD=$HOME/install/hanchenye-llvm-project/build
 mkdir -p build && cd build
 cmake -G Ninja .. \
   -DMLIR_DIR=$LLVM_BUILD/lib/cmake/mlir \
@@ -291,7 +294,7 @@ cmake -G Ninja .. \
 ```
 Expected: CMake prints `Using MLIRConfig.cmake in: .../lib/cmake/mlir` and configures without error.
 
-> **Contingency (standalone path quirk):** scalehls's standalone branch references `${CMAKE_SOURCE_DIR}/Polygeist/llvm-project/llvm` (capital P). If configure fails on that path, create a symlink: `ln -sfn polygeist $ROOT/scalehls/Polygeist` and re-run. If standalone configuration cannot be made to work, invoke the **fallback** (Step 1-FALLBACK) instead.
+> **Contingency (standalone path quirk):** scalehls's standalone branch references `${CMAKE_SOURCE_DIR}/Polygeist/llvm-project/llvm` (capital P). Since the nested LLVM is not in the repo (it lives in `~/install`), if configure fails on that path, point it at the clone: `mkdir -p $ROOT/scalehls/Polygeist && ln -sfn $HOME/install/hanchenye-llvm-project $ROOT/scalehls/Polygeist/llvm-project` and re-run. Building only `scalehls-opt`/`scalehls-translate` (not `check-scalehls`) avoids the lit/source dependency. If standalone configuration cannot be made to work, invoke the **fallback** (Step 1-FALLBACK) instead.
 
 - [ ] **Step 1-FALLBACK (only if Step 1 fails irreparably): faithful in-tree unified build**
 
@@ -307,7 +310,7 @@ Expected: builds succeed; binaries present.
 
 Run:
 ```bash
-LLVM_BUILD=$ROOT/scalehls/polygeist/llvm-project/build
+LLVM_BUILD=$HOME/install/hanchenye-llvm-project/build
 cd $ROOT/scalehls/polygeist
 mkdir -p build && cd build
 cmake -G Ninja .. \
@@ -487,7 +490,7 @@ Expected: `ScaleHLS-HIDA/polygeist/CMakeLists.txt` exists; `polygeist/llvm-proje
 Run:
 ```bash
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh && conda activate hida
-LLVM_BUILD=$ROOT/scalehls/polygeist/llvm-project/build
+LLVM_BUILD=$HOME/install/hanchenye-llvm-project/build
 cd $ROOT/ScaleHLS-HIDA
 mkdir -p build && cd build
 cmake -G Ninja .. \
@@ -499,7 +502,7 @@ cmake -G Ninja .. \
 ```
 Expected: configures using the shared `MLIRConfig.cmake`.
 
-> **Contingency:** same capital-`Polygeist` path quirk as Task 3 — `ln -sfn polygeist $ROOT/ScaleHLS-HIDA/Polygeist` if needed. If standalone is irreparable, run the fallback: `cd $ROOT/ScaleHLS-HIDA && ./build-scalehls.sh -j 8` (builds its own in-tree LLVM; record in summary) and skip Steps 3–4.
+> **Contingency:** same capital-`Polygeist` path quirk as Task 3 — if needed, `mkdir -p $ROOT/ScaleHLS-HIDA/Polygeist && ln -sfn $HOME/install/hanchenye-llvm-project $ROOT/ScaleHLS-HIDA/Polygeist/llvm-project`. If standalone is irreparable, run the fallback: `cd $ROOT/ScaleHLS-HIDA && ./build-scalehls.sh -j 8` (builds its own in-tree LLVM; record in summary) and skip Steps 3–4.
 
 - [ ] **Step 3: Build HIDA tools**
 
@@ -510,7 +513,7 @@ Expected: binaries present.
 
 Run:
 ```bash
-LLVM_BUILD=$ROOT/scalehls/polygeist/llvm-project/build
+LLVM_BUILD=$HOME/install/hanchenye-llvm-project/build
 cd $ROOT/ScaleHLS-HIDA/polygeist && mkdir -p build && cd build
 cmake -G Ninja .. \
   -DMLIR_DIR=$LLVM_BUILD/lib/cmake/mlir -DCLANG_DIR=$LLVM_BUILD/lib/cmake/clang \
