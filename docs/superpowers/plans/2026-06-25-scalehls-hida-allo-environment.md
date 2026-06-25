@@ -79,6 +79,11 @@ constraint for allo specifically — Debug would deviate from allo's own README)
 troubleshooting rules apply on this box: **do not source Vitis** in the build shell (`libidn.so.11`
 conflict) and run `ulimit -n 4096` (linker fd limit).
 
+allo's `externals/llvm-project` is plain **upstream** (`github.com/llvm/llvm-project.git` @
+`6b09f739c4d085dc39eb9ff220c786bc3aa8c7fb`). Build it as a **standalone clone in `~/install`**
+(mirroring the hanchenye LLVM); the submodule stays uninitialized and `past` comes from the pip
+wheel in `requirements.txt`.
+
 - [ ] **User action:**
 
 ```bash
@@ -87,13 +92,15 @@ source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
 conda create -y -n allo python=3.12
 conda activate allo
 
-# allo source + submodules
+# python build deps (nanobind/pybind11/numpy + past wheel) — submodules NOT needed
 cd /home/ubuntu/research/hls_reproduce/allo
-git submodule update --init --recursive            # externals/llvm-project @ llvmorg-22-init, past bindings
-pip install -r requirements.txt                    # nanobind/pybind11/numpy needed by the build
+pip install -r requirements.txt
 
-# build allo's LLVM (allo's official flags)
-cd externals/llvm-project && mkdir -p build && cd build
+# build allo's LLVM (upstream @ pinned commit) in ~/install — allo's official flags
+git clone https://github.com/llvm/llvm-project.git ~/install/allo-llvm-project
+cd ~/install/allo-llvm-project
+git checkout 6b09f739c4d085dc39eb9ff220c786bc3aa8c7fb
+mkdir -p build && cd build
 cmake -G Ninja ../llvm \
     -DLLVM_ENABLE_PROJECTS="clang;mlir;openmp" \
     -DLLVM_BUILD_EXAMPLES=ON \
@@ -113,7 +120,7 @@ cd /home/ubuntu/research/hls_reproduce/allo
 pip install -v -e .
 ```
 
-> `LLVM_BUILD_DIR` is `$ROOT/allo/externals/llvm-project/build`; `env/allo.sh` (Task 9) exports it for runtime.
+> `LLVM_BUILD_DIR` is `~/install/allo-llvm-project/build`; `env/allo.sh` (Task 9) exports it for runtime.
 
 - [ ] **Agent verify:**
 
@@ -698,7 +705,7 @@ HLS_REPRO_ROOT="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )/.." && pwd )"
 export ALLO_ROOT="${HLS_REPRO_ROOT}/allo"
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
 conda activate allo
-export LLVM_BUILD_DIR="${ALLO_ROOT}/externals/llvm-project/build"
+export LLVM_BUILD_DIR="${HOME}/install/allo-llvm-project/build"
 export PATH="${LLVM_BUILD_DIR}/bin:${PATH}"
 export XILINX_HLS=/opt/Xilinx/2025.2/Vitis
 export GRB_LICENSE_FILE="${GRB_LICENSE_FILE:-$HOME/secret/gurobi.lic}"   # WLS license from Phase 0d
