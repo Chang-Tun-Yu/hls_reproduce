@@ -93,13 +93,13 @@ Expected: prints a path under `$ROOT/allo/allo/`.
 ### Task 0d: Provision Gurobi for allo
 allo's `gurobipy` needs a standalone Gurobi license (separate from the AMPL-bundled Gurobi).
 
-- [ ] **User action:** obtain a Gurobi academic `gurobi.lic` (Stanford email / WLS), place it (e.g. `~/gurobi.lic`), and `conda activate allo && pip install gurobipy`.
+- [ ] **User action:** obtain a Gurobi academic `gurobi.lic` (Stanford email / WLS), place it, and `conda activate allo && pip install gurobipy`. **DONE — WLS license at `~/secret/gurobi.lic`** (`gurobipy` install + verify still pending on the allo env).
 - [ ] **Agent verify:**
 
-Run: `GRB_LICENSE_FILE=$HOME/gurobi.lic /home/ubuntu/miniconda3/envs/allo/bin/python -c "import gurobipy as g; m=g.Model(); print('gurobi ok', g.gurobi.version())"`
+Run: `GRB_LICENSE_FILE=$HOME/secret/gurobi.lic /home/ubuntu/miniconda3/envs/allo/bin/python -c "import gurobipy as g; m=g.Model(); print('gurobi ok', g.gurobi.version())"`
 Expected: prints `gurobi ok (13, 0, 2)` (or similar) with no license error.
 
-> If the license path differs, record it; it is wired into `env/allo.sh` in Task 9.
+> License path: `~/secret/gurobi.lic` (WLS). Wired into `env/allo.sh` in Task 9.
 
 ---
 
@@ -644,8 +644,8 @@ Expected: `allo llvm sim PASS`.
 
 - [ ] **Step 2: Confirm gurobipy + license**
 
-Run: `GRB_LICENSE_FILE=$HOME/gurobi.lic python -c "import gurobipy as g; g.Model(); print('gurobipy ok')"`
-Expected: `gurobipy ok` (no license error). Record the actual `gurobi.lic` path for Task 9.
+Run: `GRB_LICENSE_FILE=$HOME/secret/gurobi.lic python -c "import gurobipy as g; g.Model(); print('gurobipy ok')"`
+Expected: `gurobipy ok` (no license error). License path: `~/secret/gurobi.lic`.
 
 - [ ] **Step 3: Commit** (no files yet; recording happens in the final summary — skip if nothing to add)
 
@@ -669,12 +669,11 @@ export ALLO_ROOT="${HLS_REPRO_ROOT}/allo"
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
 conda activate allo
 export XILINX_HLS=/opt/Xilinx/2025.2/Vitis
-export GRB_LICENSE_FILE="${GRB_LICENSE_FILE:-$HOME/gurobi.lic}"   # set to the path from Phase 0d
+export GRB_LICENSE_FILE="${GRB_LICENSE_FILE:-$HOME/secret/gurobi.lic}"   # WLS license from Phase 0d
 echo "[allo] python=$(command -v python)"
 python -c "import allo; print('[allo] allo:', allo.__file__)"
 echo "[allo] XILINX_HLS=${XILINX_HLS}  GRB_LICENSE_FILE=${GRB_LICENSE_FILE}"
 ```
-> Update the `GRB_LICENSE_FILE` default to the actual path recorded in Task 8 Step 2 if it differs from `$HOME/gurobi.lic`.
 
 - [ ] **Step 2: Verify the script activates cleanly**
 
