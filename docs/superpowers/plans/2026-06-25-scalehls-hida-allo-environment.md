@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- **Build type:** `CMAKE_BUILD_TYPE=Debug` + `LLVM_ENABLE_ASSERTIONS=ON` for all C++/LLVM builds (faithful to upstream READMEs).
+- **Build type:** `CMAKE_BUILD_TYPE=Debug` + `LLVM_ENABLE_ASSERTIONS=ON` for the shared hanchenye LLVM and scalehls/HIDA (faithful to their READMEs). **Exception — allo:** `Release` + `LLVM_ENABLE_ASSERTIONS=ON` per allo's official docs (faithful for allo = Release).
 - **No system-wide installs.** Everything lives in conda envs, repo build dirs, `~/install/`, or `/opt/Xilinx`.
 - **LLVM/heavy builds are USER-executed** (Phase 0): the shared hanchenye LLVM and allo's `pip install -e .`. The agent must NOT run these — only verify they exist, then build the lighter out-of-tree pieces.
 - **Vitis = `vitis-run --mode hls --tcl hls.tcl`** only. Binary: `/opt/Xilinx/2025.2/Vitis/bin/vitis-run`. No `vitis_hls`. Params passed via `HLS_*` env vars.
@@ -71,26 +71,53 @@ Expected: both files exist.
 Run: `~/install/hanchenye-llvm-project/build/bin/mlir-opt --version`
 Expected: prints LLVM version (llvm-15-init era) with a DEBUG/assertions build banner.
 
-### Task 0c: Build allo (its own LLVM, monolithic pip build)
-allo's LLVM (`llvmorg-22-init`) cannot be cleanly separated from `pip install -e .`, so the user runs the whole build.
+### Task 0c: Build allo's LLVM (Release+asserts) then install allo
+allo's `setup.py` requires a **pre-built LLVM** via `LLVM_BUILD_DIR` — it does NOT build LLVM
+itself. Per allo's official docs the LLVM is **Release + assertions** with **MLIR Python bindings
+ON** (Python 3.12). *Faithful for allo = Release+asserts* (this refines the blanket Debug
+constraint for allo specifically — Debug would deviate from allo's own README). Two allo
+troubleshooting rules apply on this box: **do not source Vitis** in the build shell (`libidn.so.11`
+conflict) and run `ulimit -n 4096` (linker fd limit).
 
 - [ ] **User action:**
 
 ```bash
+# conda env (Python 3.12 required)
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
 conda create -y -n allo python=3.12
 conda activate allo
+
+# allo source + submodules
 cd /home/ubuntu/research/hls_reproduce/allo
-git submodule update --init --recursive            # externals/llvm-project @ 6b09f739, past-python-bindings
-pip install -r requirements.txt
-pip install -v -e .                                 # builds externals/llvm-project (Debug+asserts) + allo MLIR backend
+git submodule update --init --recursive            # externals/llvm-project @ llvmorg-22-init, past bindings
+pip install -r requirements.txt                    # nanobind/pybind11/numpy needed by the build
+
+# build allo's LLVM (allo's official flags)
+cd externals/llvm-project && mkdir -p build && cd build
+cmake -G Ninja ../llvm \
+    -DLLVM_ENABLE_PROJECTS="clang;mlir;openmp" \
+    -DLLVM_BUILD_EXAMPLES=ON \
+    -DLLVM_TARGETS_TO_BUILD="host" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLLVM_ENABLE_ASSERTIONS=ON \
+    -DLLVM_INSTALL_UTILS=ON \
+    -DMLIR_ENABLE_BINDINGS_PYTHON=ON \
+    -DPython3_EXECUTABLE=$(which python3)
+ninja
+export LLVM_BUILD_DIR=$(pwd)
+export PATH=$(pwd)/bin:$PATH
+
+# build + install allo (Vitis NOT sourced here; raise fd limit)
+ulimit -n 4096
+cd /home/ubuntu/research/hls_reproduce/allo
+pip install -v -e .
 ```
 
-> Note: if allo's build script exposes a build-type knob, set it to Debug+asserts to match Global Constraints; otherwise accept allo's default and record it in the final summary.
+> `LLVM_BUILD_DIR` is `$ROOT/allo/externals/llvm-project/build`; `env/allo.sh` (Task 9) exports it for runtime.
 
 - [ ] **Agent verify:**
 
-Run: `/home/ubuntu/miniconda3/envs/allo/bin/python -c "import allo; print(allo.__file__)"`
+Run: `/home/ubuntu/miniconda3/envs/allo/bin/python -c "import allo, allo.ir as air; print(allo.__file__)"`
 Expected: prints a path under `$ROOT/allo/allo/`.
 
 ### Task 0d: Provision Gurobi for allo
@@ -671,6 +698,8 @@ HLS_REPRO_ROOT="$( cd "$( dirname "${BASH_SOURCE[0]:-$0}" )/.." && pwd )"
 export ALLO_ROOT="${HLS_REPRO_ROOT}/allo"
 source /home/ubuntu/miniconda3/etc/profile.d/conda.sh
 conda activate allo
+export LLVM_BUILD_DIR="${ALLO_ROOT}/externals/llvm-project/build"
+export PATH="${LLVM_BUILD_DIR}/bin:${PATH}"
 export XILINX_HLS=/opt/Xilinx/2025.2/Vitis
 export GRB_LICENSE_FILE="${GRB_LICENSE_FILE:-$HOME/secret/gurobi.lic}"   # WLS license from Phase 0d
 echo "[allo] python=$(command -v python)"
