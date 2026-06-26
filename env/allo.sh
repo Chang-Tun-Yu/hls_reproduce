@@ -9,6 +9,9 @@ export PATH="${LLVM_BUILD_DIR}/bin:${PATH}"
 export XILINX_HLS=/opt/Xilinx/2025.2/Vitis
 export GRB_LICENSE_FILE="${GRB_LICENSE_FILE:-$HOME/secret/gurobi.lic}"   # WLS license from Phase 0d
 echo "[allo] python=$(command -v python)"
-python -c "import allo; print('[allo] allo:', allo.__file__)"
+# NOTE: import-check from a neutral cwd — the repo's ./allo submodule dir shadows the
+# installed package as an implicit namespace package when CWD is the repo root.
+( cd /tmp && python -c "import allo; print('[allo] allo:', allo.__file__)" )
+echo "[allo] (run allo scripts from outside the repo root, or from experiments/allo/..., to avoid ./allo shadowing)"
 echo "[allo] LLVM_BUILD_DIR=${LLVM_BUILD_DIR}"
 echo "[allo] XILINX_HLS=${XILINX_HLS}  GRB_LICENSE_FILE=${GRB_LICENSE_FILE}"
