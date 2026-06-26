@@ -9,3 +9,5 @@ experiments/**/hls/hls_*/
 experiments/**/hls/logs/
 experiments/**/hls/reports/
 experiments/**/hls/*.log
+ScaleHLS-HIDA/build/
+ScaleHLS-HIDA/polygeist/build/
