@@ -76,10 +76,14 @@ The `scalehls/polygeist/llvm-project` and `allo/externals/llvm-project` submodul
   `run.tcl` to `set_part {xcvu47p-fsvh2892-2-e}` (+ `-name ap_clk`) — installed, and matching
   scalehls/HIDA/Stream-HLS. Verified: both **csim** and **csynth** pass with this part.
 - Emitted top `void gemm(float A[32][32], float B[32][32], float C[32][32])` (`C = A·B`).
+- Stages: `gen_gemm.py [mode]` selects which stages allo writes into `run.tcl` — `csim` (default),
+  `"csim|csyn"`, or `"csim|csyn|cosim"`. All three verified: csim PASS, csynth completes, C/RTL
+  cosim PASS (XSIM). (`csim` ignores the part; csynth/cosim need the installed `xcvu47p` part above.)
 - Re-run:
   ```bash
   source env/allo.sh
-  python experiments/allo/gemm/gen_gemm.py
+  python experiments/allo/gemm/gen_gemm.py "csim|csyn|cosim"   # or just csim (default)
+  cp experiments/allo/gemm/host.cpp experiments/allo/gemm/prj/host.cpp
   ( cd experiments/allo/gemm/prj && /opt/Xilinx/2025.2/Vitis/bin/vitis-run --mode hls --tcl run.tcl )
   ```
 

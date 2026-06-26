@@ -1,7 +1,14 @@
 # Generate allo's own Vitis HLS project for a gemm kernel and STOP before execution
 # (allo's HLSModule.__call__ would assert vitis_hls, which we don't have). We then drive
 # `vitis-run --mode hls` on the generated run.tcl ourselves.
-import os, re, allo
+#
+# Usage: python gen_gemm.py [mode]
+#   mode selects which stages allo writes into run.tcl (allo keys on substrings):
+#     "csim"               -> csim_design -O                         (default)
+#     "csim|csyn"          -> + csynth_design
+#     "csim|csyn|cosim"    -> + cosim_design (C/RTL co-sim via XSIM)
+#   (a bare "csyn"/"cosim" works too; "cosim" implies running csynth first in the tcl)
+import os, re, sys, allo
 from allo.ir.types import float32
 
 
@@ -21,12 +28,17 @@ def gemm(A: "float32[32,32]", B: "float32[32,32]") -> "float32[32,32]":
 # rewrite run.tcl to the installed part used across all repos (matches scalehls/HIDA/Stream-HLS).
 PART = "xcvu47p-fsvh2892-2-e"
 
+MODE = sys.argv[1] if len(sys.argv) > 1 else "csim"
+
 s = allo.customize(gemm)
 prj = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prj")
 # frequency=250 -> create_clock -period 4.00 ns (matches Stream-HLS). wrap_io=False keeps
 # multi-dim array args (clean csim signature for a single top function).
-configs = {"device": "u280", "frequency": 250, "mode": "csim"}
-mod = s.build(target="vhls", mode="csim", project=prj, configs=configs, wrap_io=False)
+# allo overrides configs["mode"] with the build mode= arg, so pass MODE there; that arg
+# selects which *_design stages codegen_tcl writes into run.tcl. (platform vivado_hls does
+# not assert on the mode, and we never call mod(), so a combined mode string is fine.)
+configs = {"device": "u280", "frequency": 250}
+mod = s.build(target="vhls", mode=MODE, project=prj, configs=configs, wrap_io=False)
 
 # Rewrite the generated run.tcl to use an INSTALLED part (+ name the clock, for parity).
 tcl_path = os.path.join(prj, "run.tcl")
@@ -41,6 +53,7 @@ with open(tcl_path, "w") as f:
 print("PROJECT:", prj)
 print("TOP:", s.top_func_name)
 print("PART:", PART)
+print("MODE:", MODE, "| stages:", [l.strip() for l in tcl.splitlines() if l.strip().endswith("_design") or "_design " in l])
 with open(os.path.join(prj, "kernel.cpp")) as f:
     code = f.read()
 for m in re.finditer(r"void\s+([A-Za-z0-9_]+)\s*\(([^;{]*)\)", code):
