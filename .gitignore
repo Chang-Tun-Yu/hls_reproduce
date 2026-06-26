@@ -4,3 +4,8 @@ experiments/Stream-HLS/*/builded_artifact/
 __pycache__/
 scalehls/build/
 scalehls/polygeist/build/
+# Vitis HLS work dirs / logs (transient)
+experiments/**/hls/hls_*/
+experiments/**/hls/logs/
+experiments/**/hls/reports/
+experiments/**/hls/*.log
