@@ -11,3 +11,4 @@ experiments/**/hls/reports/
 experiments/**/hls/*.log
 ScaleHLS-HIDA/build/
 ScaleHLS-HIDA/polygeist/build/
+experiments/allo/gemm/prj/
