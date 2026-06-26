@@ -148,7 +148,7 @@ Expected: prints `gurobi ok (13, 0, 2)` (or similar) with no license error.
 - Create: `$ROOT/experiments/common/vitis/README.md`
 
 **Interfaces:**
-- Produces: `run_hls.sh <design_hls_dir> [task]` — expects `<design_hls_dir>/src/<kernel>.cpp` (and `<kernel>_tb.cpp` for csim), drives `vitis-run --mode hls`, honors env overrides `HLS_PART`, `HLS_PERIOD_NS`, `HLS_TOP`. `<kernel>` = basename of the dir containing `hls/`. Consumed by Tasks 4, 7, 10.
+- Produces: `run_hls.sh <design_hls_dir> [task]` — expects `<design_hls_dir>/src/<kernel>.cpp` (and `<kernel>_tb.cpp` for csim), drives `vitis-run --mode hls`, honors env overrides `HLS_PART`, `HLS_PERIOD_NS`, `HLS_TOP`. `<kernel>` = basename of the dir containing `hls/`. Consumed by Tasks 4 and 7 (scalehls/HIDA only). **allo (Task 10) does NOT use this** — it drives `vitis-run` on allo's own generated `run.tcl`.
 
 - [ ] **Step 1: Create `hls.tcl`** (env-var driven; adapted from `Stream-HLS/examples/scripts/hls.tcl`)
 
@@ -251,7 +251,7 @@ Expected: `OK` (no syntax errors).
 
 ```bash
 cd $ROOT && git add experiments/common/vitis && \
-git commit -m "Add shared vitis-run csim scripts for scalehls/HIDA/allo
+git commit -m "Add shared vitis-run csim scripts for scalehls/HIDA
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 ```
@@ -730,22 +730,36 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 
 ---
 
-## Task 10: Validate allo HLS emission through csim
+## Task 10: Validate allo via its OWN run.tcl driven by vitis-run (Option B)
 
 **Files:**
-- Create: `$ROOT/experiments/allo/gemm/emit_gemm.py`
-- Create: `$ROOT/experiments/allo/gemm/hls/src/{gemm.cpp,gemm_tb.cpp}` (gemm.cpp generated)
+- Create: `$ROOT/experiments/allo/gemm/gen_gemm.py` (drives allo to generate the project)
+- Create: `$ROOT/experiments/allo/gemm/host.cpp` (csim testbench template, copied into the project)
+- Generated (gitignored): `$ROOT/experiments/allo/gemm/prj/{run.tcl,kernel.cpp,host.cpp,...}`
 
 **Interfaces:**
-- Consumes: allo (Task 8), `run_hls.sh` (Task 1). allo's `target="vitis_hls"` would need a `vitis_hls` binary we lack — so we extract `.hls_code` (pure codegen, no binary) and csim it with our vitis-run scripts.
-- Produces: a passing csim for allo-emitted gemm HLS.
+- Consumes: allo (Task 8), allo's harness `run.tcl` codegen. Does NOT use the shared `run_hls.sh`.
+- Rationale: allo's native backend hard-asserts the `vitis_hls` binary in `HLSModule.__call__`
+  (`assert is_available("vitis_hls")`), which is absent here. But `HLSModule.__init__`
+  (via `s.build(target="vhls", mode="csim", project=...)`) *writes the project* (run.tcl + kernel.cpp)
+  WITHOUT asserting. So we let allo generate its own `run.tcl`, supply a csim `host.cpp`, and drive
+  it ourselves with `vitis-run --mode hls --tcl run.tcl` (never calling `mod()`).
+- Note: target `vhls` (= platform `vivado_hls`) is used because its `run.tcl` does
+  `add_files -tb host.cpp` + `csim_design -O` (a plain HLS csim flow). The `vitis_hls` platform
+  instead emits an XRT/OpenCL host (unusable for `csim_design`). `vivado_hls` generates no host.cpp,
+  so we provide one.
+- Produces: a passing csim for allo's generated gemm project.
 
-- [ ] **Step 1: Write `emit_gemm.py` — emit HLS C++ from allo (no synthesis)**
+- [ ] **Step 1: Write `gen_gemm.py` — generate allo's project (run.tcl + kernel.cpp), no execution**
 
 ```python
-# Emit allo's Vitis HLS C++ for a gemm kernel WITHOUT invoking vitis_hls.
+# Generate allo's own Vitis HLS project for a gemm kernel and STOP before execution
+# (allo's __call__ would assert vitis_hls, which we don't have). We then drive
+# vitis-run --mode hls on the generated run.tcl ourselves.
 import os, allo
 from allo.ir.types import float32
+
+M, K, N = 32, 32, 32
 
 def gemm(A: "float32[32,32]", B: "float32[32,32]") -> "float32[32,32]":
     C: float32[32,32] = 0.0
@@ -756,30 +770,34 @@ def gemm(A: "float32[32,32]", B: "float32[32,32]") -> "float32[32,32]":
     return C
 
 s = allo.customize(gemm)
-code = s.build(target="vitis_hls").hls_code   # codegen only; .hls_code is a string
-out = os.path.join(os.path.dirname(__file__), "hls", "src", "gemm.cpp")
-os.makedirs(os.path.dirname(out), exist_ok=True)
-with open(out, "w") as f:
-    f.write(code)
-# Surface the emitted top-function name for HLS_TOP.
+prj = os.path.join(os.path.dirname(__file__), "prj")
+# frequency=250 -> create_clock -period 4.00 ns (matches Stream-HLS). wrap_io=False keeps
+# multi-dim array args (clean csim signature for a single top function).
+configs = {"device": "u280", "frequency": 250, "mode": "csim"}
+mod = s.build(target="vhls", mode="csim", project=prj, configs=configs, wrap_io=False)
+print("PROJECT:", prj)
+print("TOP:", s.top_func_name)
+# Show the emitted top signature so host.cpp can match it.
+with open(os.path.join(prj, "kernel.cpp")) as f:
+    code = f.read()
 import re
-tops = re.findall(r"void\s+([A-Za-z0-9_]+)\s*\(", code)
-print("EMITTED_TOPS:", tops)
-print("WROTE:", out)
+for m in re.finditer(r"void\s+([A-Za-z0-9_]+)\s*\(([^;{]*)\)", code):
+    print("SIG:", m.group(1), "(", " ".join(m.group(2).split()), ")")
 ```
 
 - [ ] **Step 2: Run it**
 
-Run: `source $ROOT/env/allo.sh && python $ROOT/experiments/allo/gemm/emit_gemm.py`
-Expected: prints `EMITTED_TOPS: [...]` and `WROTE: .../gemm.cpp`. Note the top name (likely `gemm` or `kernel`); use it as `HLS_TOP`.
-> If `.hls_code` is unavailable on the returned module in this allo version, discover the accessor: `python -c "import allo; m=allo.customize.__doc__" ` and inspect `allo/allo/backend/hls.py` for the attribute exposing generated source; adapt Step 1 accordingly. Record the accessor used.
+Run: `source $ROOT/env/allo.sh && python $ROOT/experiments/allo/gemm/gen_gemm.py`
+Expected: prints `PROJECT: .../prj`, `TOP: gemm`, and a `SIG: gemm ( ... )` line. The project dir now
+contains `run.tcl` and `kernel.cpp`.
+> If `wrap_io=False` errors (frontend limitation), re-run with `wrap_io=True` and note that the
+> emitted top takes flattened pointer args — adjust `host.cpp` (Step 3) to the flattened signature.
+> Record the exact emitted signature.
 
-- [ ] **Step 3: Write the allo gemm testbench**
+- [ ] **Step 3: Write `host.cpp` csim testbench matching the emitted signature, copy into prj**
 
-allo's emitted interface may use flat arrays / `ap_*` types. First inspect the emitted signature:
-
-Run: `grep -nE "void [A-Za-z0-9_]+\(" $ROOT/experiments/allo/gemm/hls/src/gemm.cpp`
-Then create `$ROOT/experiments/allo/gemm/hls/src/gemm_tb.cpp` matching that exact signature. Template (adjust types/shape to the emitted signature; assumes `void gemm(float A[32][32], float B[32][32], float C[32][32])`):
+Inspect the signature from Step 2, then create `$ROOT/experiments/allo/gemm/host.cpp` (template
+assumes `void gemm(float A[32][32], float B[32][32], float C[32][32])` from `wrap_io=False`):
 
 ```cpp
 #include <cstdio>
@@ -796,23 +814,35 @@ int main(){
   if(e>1e-2){printf("FAIL\n");return 1;} printf("PASS\n");return 0;
 }
 ```
-> The emitted top name and exact argument types MUST match. If allo emits flattened `float*` args or different ordering, rewrite the declaration + call + indexing in `gemm_tb.cpp` to match before proceeding.
+Then copy it in and point the part at the Stream-HLS default (csim ignores the part, but keep it
+consistent):
+```bash
+cp $ROOT/experiments/allo/gemm/host.cpp $ROOT/experiments/allo/gemm/prj/host.cpp
+sed -i 's#set_part {xcu280-fsvh2892-2L-e}#set_part {xcvu47p-fsvh2892-2-e}#' \
+  $ROOT/experiments/allo/gemm/prj/run.tcl
+```
+> If the emitted signature is flattened/different, rewrite the declaration + call + indexing in
+> `host.cpp` to match before copying.
 
-- [ ] **Step 4: Run csim via vitis-run**
+- [ ] **Step 4: Drive allo's run.tcl with vitis-run --mode hls**
 
 Run:
 ```bash
 source $ROOT/env/allo.sh
-HLS_TOP=gemm bash $ROOT/experiments/common/vitis/run_hls.sh \
-  $ROOT/experiments/allo/gemm/hls csim          # set HLS_TOP to the emitted top from Step 2
+cd $ROOT/experiments/allo/gemm/prj
+/opt/Xilinx/2025.2/Vitis/bin/vitis-run --mode hls --tcl run.tcl 2>&1 | tee csim.log
 ```
-Expected: csim PASS, exit 0.
+Expected: `csim_design` runs, the testbench prints `PASS`, and vitis-run exits 0.
+> allo's run.tcl uses project name `out.prj` and `set_top gemm`; the `.log` should show
+> "C-simulation finished successfully" / the testbench `PASS`.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 5: Commit** (gitignore the generated prj)
 
 ```bash
-cd $ROOT && git add experiments/allo && \
-git commit -m "allo: emit gemm HLS + validate through vitis-run csim
+cd $ROOT
+grep -q "experiments/allo/gemm/prj" .gitignore || echo "experiments/allo/gemm/prj/" >> .gitignore
+git add .gitignore experiments/allo/gemm/gen_gemm.py experiments/allo/gemm/host.cpp && \
+git commit -m "allo: generate native run.tcl + validate csim via vitis-run --mode hls
 
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 ```
@@ -830,7 +860,7 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 - [ ] **Step 1: Write `status.md`** capturing, per repo: build path used (out-of-tree shared LLVM vs in-tree fallback), conda env name + Python version, tool paths, the exact pipeline flags + `HLS_TOP` used, the gemm csim result (PASS/FAIL), and any contingencies hit (capital-`Polygeist` symlink, torch-mlir wheel skip, allo `.hls_code` accessor, gurobi license path). Include the one-line "how to re-run" for each repo:
   - scalehls: `source env/scalehls.sh && HLS_TOP=test_gemm bash experiments/common/vitis/run_hls.sh experiments/scalehls/gemm/hls csim`
   - hida: `source env/hida.sh && HLS_TOP=test_gemm bash experiments/common/vitis/run_hls.sh experiments/hida/gemm/hls csim`
-  - allo: `source env/allo.sh && python experiments/allo/gemm/emit_gemm.py && HLS_TOP=<top> bash experiments/common/vitis/run_hls.sh experiments/allo/gemm/hls csim`
+  - allo: `source env/allo.sh && python experiments/allo/gemm/gen_gemm.py && (cd experiments/allo/gemm/prj && vitis-run --mode hls --tcl run.tcl)`
 
 - [ ] **Step 2: Commit**
 
@@ -847,4 +877,4 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 
 - **Spec coverage:** §1 done-criteria → Tasks 4 (scalehls), 7 (HIDA), 10 (allo). §2/§4 LLVM strategy → Phase 0b (shared build) + Tasks 3/6 (out-of-tree + fallbacks). §5 isolation → Tasks 2/5/8 (conda) + 4/7/9 (env scripts). §6 vitis-run flow → Task 1 + per-repo csim. §7 who-runs-what → Phase 0 (user) vs Tasks 1–11 (agent). §8 risks → contingencies inlined (capital-Polygeist symlink, torch-mlir wheel skip, allo accessor, fallback builds). allo Gurobi+Vitis → Phase 0d + Tasks 8/10.
 - **Placeholders:** none — every code/testbench/command is concrete; "discovery" steps give the exact command + how to consume output.
-- **Type consistency:** `run_hls.sh <design_hls_dir> [task]` signature + `HLS_TOP`/`HLS_PART`/`HLS_PERIOD_NS` env contract used identically in Tasks 4, 7, 10; shared LLVM path `~/install/hanchenye-llvm-project/build` referenced consistently in Phase 0b and Tasks 3/6.
+- **Type consistency:** `run_hls.sh <design_hls_dir> [task]` signature + `HLS_TOP`/`HLS_PART`/`HLS_PERIOD_NS` env contract used identically in Tasks 4 and 7 (allo Task 10 uses its own run.tcl); shared LLVM path `~/install/hanchenye-llvm-project/build` referenced consistently in Phase 0b and Tasks 3/6.
