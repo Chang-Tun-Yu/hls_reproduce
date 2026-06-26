@@ -2,3 +2,5 @@
 experiments/Stream-HLS/*/builded_artifact/
 
 __pycache__/
+scalehls/build/
+scalehls/polygeist/build/
