@@ -69,7 +69,12 @@ The `scalehls/polygeist/llvm-project` and `allo/externals/llvm-project` submodul
   (`s.build(target="vhls", mode="csim", project=..., configs={device:u280, frequency:250, mode:csim},
   wrap_io=False)` writes `run.tcl` + `kernel.cpp` without asserting), we supply `host.cpp`, and drive
   **`vitis-run --mode hls --tcl run.tcl`** ourselves (never calling `mod()`). `frequency=250` →
-  `create_clock -period 4.00`; the `set_part` is sed'd to `xcvu47p-fsvh2892-2-e`.
+  `create_clock -period 4.00`.
+- **Part fix (required):** allo's default device `u280` → `xcu280-fsvh2892-2L-e` is **not installed**
+  in this Vitis 2025.2 (installed: `xcu200`, `xcvc1902`, `xcvu9p/19p/37p/47p`). csim ignores the part,
+  but `csynth` fails on it ("Part is not installed"). So `gen_gemm.py` rewrites the generated
+  `run.tcl` to `set_part {xcvu47p-fsvh2892-2-e}` (+ `-name ap_clk`) — installed, and matching
+  scalehls/HIDA/Stream-HLS. Verified: both **csim** and **csynth** pass with this part.
 - Emitted top `void gemm(float A[32][32], float B[32][32], float C[32][32])` (`C = A·B`).
 - Re-run:
   ```bash

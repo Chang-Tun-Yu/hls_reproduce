@@ -814,13 +814,16 @@ int main(){
   if(e>1e-2){printf("FAIL\n");return 1;} printf("PASS\n");return 0;
 }
 ```
-Then copy it in and point the part at the Stream-HLS default (csim ignores the part, but keep it
-consistent):
+Then copy it in:
 ```bash
 cp $ROOT/experiments/allo/gemm/host.cpp $ROOT/experiments/allo/gemm/prj/host.cpp
-sed -i 's#set_part {xcu280-fsvh2892-2L-e}#set_part {xcvu47p-fsvh2892-2-e}#' \
-  $ROOT/experiments/allo/gemm/prj/run.tcl
 ```
+> **Part:** `gen_gemm.py` already rewrites the generated `run.tcl` to `set_part {xcvu47p-fsvh2892-2-e}`
+> (+ `-name ap_clk`). This is REQUIRED, not cosmetic: allo's default device `u280` →
+> `xcu280-fsvh2892-2L-e` is **not installed** in Vitis 2025.2, so while csim ignores the part,
+> `csynth` would fail with "Part is not installed". `xcvu47p-fsvh2892-2-e` is installed and matches
+> scalehls/HIDA/Stream-HLS. Do NOT hand-sed — the rewrite lives in `gen_gemm.py` so it survives
+> regeneration.
 > If the emitted signature is flattened/different, rewrite the declaration + call + indexing in
 > `host.cpp` to match before copying.
 
