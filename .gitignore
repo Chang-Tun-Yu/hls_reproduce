@@ -1,5 +1,5 @@
-# Copied Stream-HLS build artifacts — large + regenerable (see docs spec §6/R7)
-experiments/Stream-HLS/*/builded_artifact/
+# Copied HLS build artifacts — large + regenerable
+experiments/builded_artifact/
 
 __pycache__/
 scalehls/build/
@@ -11,5 +11,7 @@ experiments/**/hls/reports/
 experiments/**/hls/*.log
 ScaleHLS-HIDA/build/
 ScaleHLS-HIDA/polygeist/build/
-experiments/allo/gemm/prj/
 experiments/**/*.err
+
+
+.claude/worktrees/
