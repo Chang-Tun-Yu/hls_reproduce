@@ -11,6 +11,7 @@ SAMP="$ROOT/scalehls/samples/polybench"
 {
   echo "== reproduce $FW gemm =="
   source "$ROOT/env/scalehls.sh"
+  cd "$WORK"   # DSE pipeline writes test_gemm_*space.csv / pareto*.mlir into cwd; keep them here
   cgeist "$SAMP/gemm/test_gemm.c" -function=test_gemm -S -memref-fullrank -raise-scf-to-affine > "$WORK/test_gemm.mlir"
   scalehls-opt "$WORK/test_gemm.mlir" \
     -scalehls-dse-pipeline="top-func=test_gemm target-spec=$SAMP/config.json" \

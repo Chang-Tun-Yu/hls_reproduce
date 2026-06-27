@@ -12,6 +12,7 @@ SAMP="$ROOT/scalehls/samples/polybench"
 {
   echo "== reproduce $FW gemm =="
   source "$ROOT/env/hida.sh"
+  cd "$WORK"   # keep any pipeline byproducts inside the work dir, not the repo root
   cgeist "$SAMP/gemm/test_gemm.c" -function=test_gemm -S -memref-fullrank -raise-scf-to-affine > "$WORK/test_gemm.mlir"
   scalehls-opt "$WORK/test_gemm.mlir" \
     -hida-cpp-pipeline="top-func=test_gemm loop-tile-size=8 loop-unroll-factor=4" \
