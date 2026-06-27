@@ -1,0 +1,218 @@
+
+
+================================================================
+== Vitis HLS Report for 'forward'
+================================================================
+* Date:           Sat Jun 27 09:33:59 2026
+
+* Version:        2025.2 (Build 6295257 on Nov 14 2025)
+* Project:        hls_attention
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: virtexuplusHBM
+* Target device:  xcvu47p-fsvh2892-2-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+-----------+------------+
+    |  Clock |  Target | Estimated | Uncertainty|
+    +--------+---------+-----------+------------+
+    |ap_clk  |  4.00 ns|  33.137 ns|     1.08 ns|
+    +--------+---------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+----------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  | Pipeline |
+    |   min   |   max   |    min    |    max    |  min |  max |   Type   |
+    +---------+---------+-----------+-----------+------+------+----------+
+    |     1269|     1269|  42.051 us|  42.051 us|  1248|  1248|  dataflow|
+    +---------+---------+-----------+-----------+------+------+----------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------+----------------------------+---------+---------+-----------+-----------+------+------+------------------------------------------------+
+        |                               |                            |  Latency (cycles) |   Latency (absolute)  |   Interval  |                    Pipeline                    |
+        |            Instance           |           Module           |   min   |   max   |    min    |    max    |  min |  max |                      Type                      |
+        +-------------------------------+----------------------------+---------+---------+-----------+-----------+------+------+------------------------------------------------+
+        |forward_node7_U0               |forward_node7               |     1269|     1269|  19.219 us|  19.219 us|  1269|  1269|                                              no|
+        |forward_node6_U0               |forward_node6               |       41|       41|   0.164 us|   0.164 us|    41|    41|                                              no|
+        |Loop_VITIS_LOOP_160_1_proc_U0  |Loop_VITIS_LOOP_160_1_proc  |       19|       19|  76.000 ns|  76.000 ns|    17|    17|  loop auto-rewind stp (delay=1 clock cycles(s))|
+        |Loop_VITIS_LOOP_136_1_proc_U0  |Loop_VITIS_LOOP_136_1_proc  |       18|       18|   0.596 us|   0.596 us|    17|    17|  loop auto-rewind stp (delay=1 clock cycles(s))|
+        |forward_node0_U0               |forward_node0               |      513|      513|  15.772 us|  15.772 us|   513|   513|                                              no|
+        +-------------------------------+----------------------------+---------+---------+-----------+-----------+------+------+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++---------------------+---------+------+---------+---------+-----+
+|         Name        | BRAM_18K|  DSP |    FF   |   LUT   | URAM|
++---------------------+---------+------+---------+---------+-----+
+|DSP                  |        -|     -|        -|        -|    -|
+|Expression           |        -|     -|        0|       14|    -|
+|FIFO                 |        -|     -|        -|        -|    -|
+|Instance             |       11|    19|     2199|     4424|    0|
+|Memory               |       10|     -|        0|        0|    -|
+|Multiplexer          |        -|     -|        0|       18|    -|
+|Register             |        -|     -|        2|        -|    -|
++---------------------+---------+------+---------+---------+-----+
+|Total                |       21|    19|     2201|     4456|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available SLR        |     1344|  3008|   869120|   434560|  320|
++---------------------+---------+------+---------+---------+-----+
+|Utilization SLR (%)  |        1|    ~0|       ~0|        1|    0|
++---------------------+---------+------+---------+---------+-----+
+|Available            |     4032|  9024|  2607360|  1303680|  960|
++---------------------+---------+------+---------+---------+-----+
+|Utilization (%)      |       ~0|    ~0|       ~0|       ~0|    0|
++---------------------+---------+------+---------+---------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------+----------------------------+---------+----+------+------+-----+
+    |            Instance           |           Module           | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +-------------------------------+----------------------------+---------+----+------+------+-----+
+    |Loop_VITIS_LOOP_136_1_proc_U0  |Loop_VITIS_LOOP_136_1_proc  |        0|   2|    32|   580|    0|
+    |Loop_VITIS_LOOP_160_1_proc_U0  |Loop_VITIS_LOOP_160_1_proc  |        0|   0|    25|   143|    0|
+    |ctrl_s_axi_U                   |ctrl_s_axi                  |        0|   0|    36|    40|    0|
+    |forward_node0_U0               |forward_node0               |        5|   5|  1026|  1475|    0|
+    |forward_node6_U0               |forward_node6               |        0|   0|    47|   327|    0|
+    |forward_node7_U0               |forward_node7               |        6|  12|  1033|  1859|    0|
+    +-------------------------------+----------------------------+---------+----+------+------+-----+
+    |Total                          |                            |       11|  19|  2199|  4424|    0|
+    +-------------------------------+----------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +--------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    | Memory |         Module         | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +--------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |v124_U  |v124_RAM_T2P_BRAM_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |v125_U  |v124_RAM_T2P_BRAM_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |v126_U  |v124_RAM_T2P_BRAM_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |v127_U  |v124_RAM_T2P_BRAM_1R1W  |        2|  0|   0|    0|    16|   32|     1|          512|
+    |v128_U  |v128_RAM_T2P_BRAM_1R1W  |        2|  0|   0|    0|     4|   32|     1|          128|
+    +--------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total   |                        |       10|  0|   0|    0|    68|  160|     5|         2176|
+    +--------+------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------------+----------+----+---+----+------------+------------+
+    |         Variable Name        | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |ap_channel_done_v125          |       and|   0|  0|   2|           1|           1|
+    |ap_channel_done_v126          |       and|   0|  0|   2|           1|           1|
+    |ap_idle                       |       and|   0|  0|   2|           1|           1|
+    |forward_node0_U0_ap_start     |       and|   0|  0|   2|           1|           1|
+    |forward_node6_U0_ap_continue  |       and|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_v125    |        or|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_v126    |        or|   0|  0|   2|           1|           1|
+    +------------------------------+----------+----+---+----+------------+------------+
+    |Total                         |          |   0|  0|  14|           7|           7|
+    +------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------+----+-----------+-----+-----------+
+    |              Name              | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_channel_write_v125  |   9|          2|    1|          2|
+    |ap_sync_reg_channel_write_v126  |   9|          2|    1|          2|
+    +--------------------------------+----+-----------+-----+-----------+
+    |Total                           |  18|          4|    2|          4|
+    +--------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------+---+----+-----+-----------+
+    |              Name              | FF| LUT| Bits| Const Bits|
+    +--------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_channel_write_v125  |  1|   0|    1|          0|
+    |ap_sync_reg_channel_write_v126  |  1|   0|    1|          0|
+    +--------------------------------+---+----+-----+-----------+
+    |Total                           |  2|   0|    2|          0|
+    +--------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  | Source Object|    C Type    |
++--------------------+-----+-----+------------+--------------+--------------+
+|s_axi_ctrl_AWVALID  |   in|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_AWREADY  |  out|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_AWADDR   |   in|    4|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_WVALID   |   in|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_WREADY   |  out|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_WDATA    |   in|   32|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_WSTRB    |   in|    4|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_ARVALID  |   in|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_ARREADY  |  out|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_ARADDR   |   in|    4|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_RVALID   |  out|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_RREADY   |   in|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_RDATA    |  out|   32|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_RRESP    |  out|    2|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_BVALID   |  out|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_BREADY   |   in|    1|       s_axi|          ctrl|   return void|
+|s_axi_ctrl_BRESP    |  out|    2|       s_axi|          ctrl|   return void|
+|ap_clk              |   in|    1|  ap_ctrl_hs|       forward|  return value|
+|ap_rst_n            |   in|    1|  ap_ctrl_hs|       forward|  return value|
+|interrupt           |  out|    1|  ap_ctrl_hs|       forward|  return value|
+|v116_address0       |  out|    5|   ap_memory|          v116|         array|
+|v116_ce0            |  out|    1|   ap_memory|          v116|         array|
+|v116_d0             |  out|   32|   ap_memory|          v116|         array|
+|v116_q0             |   in|   32|   ap_memory|          v116|         array|
+|v116_we0            |  out|    1|   ap_memory|          v116|         array|
+|v116_address1       |  out|    5|   ap_memory|          v116|         array|
+|v116_ce1            |  out|    1|   ap_memory|          v116|         array|
+|v116_d1             |  out|   32|   ap_memory|          v116|         array|
+|v116_q1             |   in|   32|   ap_memory|          v116|         array|
+|v116_we1            |  out|    1|   ap_memory|          v116|         array|
+|v117_address0       |  out|    5|   ap_memory|          v117|         array|
+|v117_ce0            |  out|    1|   ap_memory|          v117|         array|
+|v117_d0             |  out|   32|   ap_memory|          v117|         array|
+|v117_q0             |   in|   32|   ap_memory|          v117|         array|
+|v117_we0            |  out|    1|   ap_memory|          v117|         array|
+|v117_address1       |  out|    5|   ap_memory|          v117|         array|
+|v117_ce1            |  out|    1|   ap_memory|          v117|         array|
+|v117_d1             |  out|   32|   ap_memory|          v117|         array|
+|v117_q1             |   in|   32|   ap_memory|          v117|         array|
+|v117_we1            |  out|    1|   ap_memory|          v117|         array|
+|v118_address0       |  out|    5|   ap_memory|          v118|         array|
+|v118_ce0            |  out|    1|   ap_memory|          v118|         array|
+|v118_d0             |  out|   32|   ap_memory|          v118|         array|
+|v118_q0             |   in|   32|   ap_memory|          v118|         array|
+|v118_we0            |  out|    1|   ap_memory|          v118|         array|
+|v118_address1       |  out|    5|   ap_memory|          v118|         array|
+|v118_ce1            |  out|    1|   ap_memory|          v118|         array|
+|v118_d1             |  out|   32|   ap_memory|          v118|         array|
+|v118_q1             |   in|   32|   ap_memory|          v118|         array|
+|v118_we1            |  out|    1|   ap_memory|          v118|         array|
+|v119_address0       |  out|    5|   ap_memory|          v119|         array|
+|v119_ce0            |  out|    1|   ap_memory|          v119|         array|
+|v119_d0             |  out|   32|   ap_memory|          v119|         array|
+|v119_q0             |   in|   32|   ap_memory|          v119|         array|
+|v119_we0            |  out|    1|   ap_memory|          v119|         array|
+|v119_address1       |  out|    5|   ap_memory|          v119|         array|
+|v119_ce1            |  out|    1|   ap_memory|          v119|         array|
+|v119_d1             |  out|   32|   ap_memory|          v119|         array|
+|v119_q1             |   in|   32|   ap_memory|          v119|         array|
+|v119_we1            |  out|    1|   ap_memory|          v119|         array|
++--------------------+-----+-----+------------+--------------+--------------+
+

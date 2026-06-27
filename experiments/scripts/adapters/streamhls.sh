@@ -14,6 +14,8 @@ EXAMPLES="$REPO_ROOT/Stream-HLS/examples"
 KDIR="$EXAMPLES/pymodels/kernels"
 ART="$EXP_ROOT/builded_artifact/$FW/$KERNEL"
 
+# All work runs in one subshell so an early `exit` (terminal status already
+# recorded) skips the success-path collection. Output is teed to the log.
 {
   source "$REPO_ROOT/env/streamhls.sh"
   command -v streamhls-opt >/dev/null && command -v ampl >/dev/null \
@@ -41,20 +43,15 @@ ART="$EXP_ROOT/builded_artifact/$FW/$KERNEL"
     bash scripts/run_hls.sh "$DDIR/hls" "$TASK" || true
 
   RPT="$EXAMPLES/$DDIR/hls/reports/forward_csynth.rpt"
-  echo "RPT=$RPT"
+  if [ -f "$RPT" ]; then
+    cp -f "$RPT" "$LOGDIR/forward_csynth.rpt"
+    cp -f "$DDIR/hls/src/${KERNEL}.cpp" "$LOGDIR/" 2>/dev/null || true
+    mkdir -p "$ART"
+    rsync -a --delete --exclude="hls/hls_${KERNEL}/" --exclude="*.bin" "$DDIR/" "$ART/" 2>/dev/null || true
+    STATUS=ok
+    grep -qi "co-simulation finished: FAIL" "$LOG" && STATUS=cosim-fail
+  else
+    STATUS=syn-fail
+  fi
+  emit_row "$STATUS" "$FW" "$KERNEL" "$LOG" "$LOGDIR/forward_csynth.rpt"
 } 2>&1 | tee -a "$LOG"
-
-# collect outside the subshell so paths are stable
-DDIR="$(ls -d "$EXAMPLES"/designs/kernels/opt5/${KERNEL}_*/${KERNEL} 2>/dev/null | head -1)"
-RPT="$DDIR/hls/reports/forward_csynth.rpt"
-if [ -f "$RPT" ]; then
-  cp -f "$RPT" "$LOGDIR/forward_csynth.rpt"
-  cp -f "$DDIR/hls/src/${KERNEL}.cpp" "$LOGDIR/" 2>/dev/null || true
-  mkdir -p "$ART"
-  rsync -a --delete --exclude="hls/hls_${KERNEL}/" --exclude="*.bin" "$DDIR/" "$ART/" 2>/dev/null || true
-  STATUS=ok
-  grep -qi "co-simulation finished: FAIL" "$LOG" && STATUS=cosim-fail
-else
-  STATUS=syn-fail
-fi
-emit_row "$STATUS" "$FW" "$KERNEL" "$LOG" "$LOGDIR/forward_csynth.rpt"

@@ -31,7 +31,7 @@ puts "== HLS: kernel=$kernel task=$task top=$top part=$part period=${period}ns =
 open_project -reset hls_$kernel
 set_top $top
 add_files [file normalize $src_dir/src/$kernel.cpp] -cflags "-std=c++14 -I$src_dir/src"
-if {$task in {csim cosim toCosim all}} {
+if {$task in {csim csimsyn cosim toCosim all}} {
     add_files -tb [file normalize $src_dir/src/${kernel}_tb.cpp] -cflags "-std=c++14 -I$src_dir/src"
 }
 open_solution -reset -flow_target $flow solution1
@@ -42,6 +42,8 @@ if {$task eq "csim"} {
     csim_design
 } elseif {$task eq "syn"} {
     csynth_design
+} elseif {$task eq "csimsyn"} {
+    csim_design; csynth_design
 } elseif {$task eq "cosim"} {
     csynth_design; cosim_design
 } elseif {$task eq "toCosim"} {

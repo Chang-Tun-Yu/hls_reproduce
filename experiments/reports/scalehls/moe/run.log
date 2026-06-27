@@ -1,0 +1,18 @@
+[scalehls] python=/home/ubuntu/miniconda3/envs/scalehls/bin/python scalehls-opt=/home/ubuntu/research/hls_reproduce/scalehls/build/bin/scalehls-opt cgeist=/home/ubuntu/research/hls_reproduce/scalehls/polygeist/build/bin/cgeist
+[scalehls] XILINX_HLS=/opt/Xilinx/2025.2/Vitis
+### bridge-check
+[bridge_check] moe: allclose=True max_abs_err=0.000e+00 shape=(4, 16)
+### golden data
+[gen_inputs] moe: 2 inputs, 6 weights, out[4, 16]
+### torch-mlir emit
+IMPORT_FAIL RuntimeError: 
+Expected integer literal for index but got a variable or non-integer. ModuleList/Sequential indexing is only supported with integer literals. For example, 'i = 4; self.layers[i](x)' will fail because i is not a literal. Enumeration is supported, e.g. 'for index, v in enumerate(self): out = v(inp)':
+  File "/home/ubuntu/research/hls_reproduce/experiments/kernels/moe/src/moe.py", line 39
+            if len(rows) == 0:
+                continue
+            proj = Fn.silu(x[rows] @ self.gate_w[i]) * (x[rows] @ self.up_w[i])
+                                     ~~~~~~~~~~~~~~ <--- HERE
+            y[rows] += (proj @ self.down_w[i]) * w[rows, pos, None]
+        return y
+
+[harness] row: import-fail,scalehls,moe,...,NA,NA,NA,NA,NA,NA,NA,NA,NA
