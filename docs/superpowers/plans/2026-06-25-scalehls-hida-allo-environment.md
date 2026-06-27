@@ -407,7 +407,7 @@ cd $ROOT/scalehls/samples/polybench/gemm
 cgeist test_gemm.c -function=test_gemm -S -memref-fullrank -raise-scf-to-affine > test_gemm.mlir
 scalehls-opt test_gemm.mlir \
   -scalehls-dse-pipeline="top-func=test_gemm target-spec=../config.json" \
-  | scalehls-translate -scalehls-emit-hlscpp > test_gemm_dse.cpp
+  | scalehls-translate -scalehls-emit-hlscpp -emit-vitis-directives > test_gemm_dse.cpp
 ```
 Expected: `test_gemm_dse.cpp` produced, non-empty, containing a `void test_gemm(` definition.
 
@@ -616,7 +616,7 @@ cgeist test_gemm.c -function=test_gemm -S -memref-fullrank -raise-scf-to-affine 
 # Use the pipeline flag discovered in Step 2 (shown here with the scalehls DSE pipeline):
 scalehls-opt test_gemm.mlir \
   -scalehls-dse-pipeline="top-func=test_gemm target-spec=config.json" \
-  | scalehls-translate -scalehls-emit-hlscpp > hls/src/gemm.cpp
+  | scalehls-translate -scalehls-emit-hlscpp -emit-vitis-directives > hls/src/gemm.cpp
 grep -nE "void [a-zA-Z0-9_]+\(" hls/src/gemm.cpp | head
 ```
 Expected: `hls/src/gemm.cpp` non-empty with a `void test_gemm(` definition. Note the top name for `HLS_TOP`.

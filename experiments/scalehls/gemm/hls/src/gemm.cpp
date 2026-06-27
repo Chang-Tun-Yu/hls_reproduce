@@ -32,13 +32,13 @@ void test_gemm(
   #pragma HLS interface s_axilite port=v1 bundle=ctrl
   #pragma HLS array_partition variable=v2 cyclic factor=8 dim=1
   #pragma HLS array_partition variable=v2 cyclic factor=16 dim=2
-  #pragma HLS resource variable=v2 core=ram_t2p_bram
+  #pragma HLS bind_storage variable=v2 type=ram_t2p impl=bram
 
   #pragma HLS array_partition variable=v3 cyclic factor=8 dim=1
-  #pragma HLS resource variable=v3 core=ram_t2p_bram
+  #pragma HLS bind_storage variable=v3 type=ram_t2p impl=bram
 
   #pragma HLS array_partition variable=v4 cyclic factor=16 dim=2
-  #pragma HLS resource variable=v4 core=ram_t2p_bram
+  #pragma HLS bind_storage variable=v4 type=ram_t2p impl=bram
 
   for (int v5 = 0; v5 < 32; v5 += 1) {	// L7, [0,1293), iterCycle=16, II=5
     for (int v6 = 0; v6 < 4; v6 += 1) {	// L8, [0,53), iterCycle=16, II=5

@@ -22,6 +22,10 @@ set top     [env_def HLS_TOP       forward]
 set part    [env_def HLS_PART      xcvu47p-fsvh2892-2-e]
 set period  [env_def HLS_PERIOD_NS 4.0]
 set src_dir [env_req HLS_SRC_DIR]
+# Flow target: 'vivado' = classic HLS IP flow (default; what scalehls/HIDA + allo need).
+# 'vitis' = Vitis kernel mode, which requires all s_axilite ports in ONE bundle — scalehls/HIDA
+# emit multiple bundles (ctrl + control) and fail csynth under it. Override via HLS_FLOW.
+set flow    [env_def HLS_FLOW      vivado]
 cd $src_dir
 puts "== HLS: kernel=$kernel task=$task top=$top part=$part period=${period}ns =="
 open_project -reset hls_$kernel
@@ -30,7 +34,7 @@ add_files [file normalize $src_dir/src/$kernel.cpp] -cflags "-std=c++14 -I$src_d
 if {$task in {csim cosim toCosim all}} {
     add_files -tb [file normalize $src_dir/src/${kernel}_tb.cpp] -cflags "-std=c++14 -I$src_dir/src"
 }
-open_solution -reset -flow_target vitis solution1
+open_solution -reset -flow_target $flow solution1
 set_part $part
 create_clock -period $period -name ap_clk
 config_compile -unsafe_math_optimizations

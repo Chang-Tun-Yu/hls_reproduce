@@ -13,11 +13,20 @@ matching the Stream-HLS reproduction.
 
 | Repo | LLVM | Build path | Frontend pipeline | csim |
 |---|---|---|---|---|
-| scalehls | shared `~/install/hanchenye-llvm-project` (LLVM 16.0.0git, Debug+asserts) | out-of-tree (standalone) | `cgeist` → `-scalehls-dse-pipeline` → `-scalehls-emit-hlscpp` | ✅ PASS |
-| ScaleHLS-HIDA | **same shared LLVM** (no 2nd LLVM build) | out-of-tree (standalone) | `cgeist` → `-hida-cpp-pipeline` → `-scalehls-emit-hlscpp` | ✅ PASS |
-| allo | own `~/install/allo-llvm-project` (llvmorg-22-init, Release+asserts, MLIR py bindings) | `pip install -e .` | allo `s.build(target="vhls")` → native `run.tcl` | ✅ PASS |
+| scalehls | shared `~/install/hanchenye-llvm-project` (LLVM 16.0.0git, Debug+asserts) | out-of-tree (standalone) | `cgeist` → `-scalehls-dse-pipeline` → `-scalehls-emit-hlscpp -emit-vitis-directives` | ✅ csim+csynth+cosim |
+| ScaleHLS-HIDA | **same shared LLVM** (no 2nd LLVM build) | out-of-tree (standalone) | `cgeist` → `-hida-cpp-pipeline` → `-scalehls-emit-hlscpp -emit-vitis-directives` | ✅ csim+csynth+cosim |
+| allo | own `~/install/allo-llvm-project` (llvmorg-22-init, Release+asserts, MLIR py bindings) | `pip install -e .` | allo `s.build(target="vhls")` → native `run.tcl` | ✅ csim+csynth+cosim |
 
-All `total_abs_err=0`, `CSim done with 0 errors`.
+All `total_abs_err=0`, `CSim done with 0 errors`; csynth completes and C/RTL cosim PASS (XSIM) on all three.
+
+### Flow target (why csynth/cosim work)
+- scalehls/HIDA emit `s_axilite` interfaces with multiple bundles (`ctrl` + `control`). The shared
+  `hls.tcl` therefore opens the solution with **`-flow_target vivado`** (classic HLS IP flow). Under
+  the original `-flow_target vitis` (Vitis *kernel mode*), csynth aborts with
+  `[HLS 214-219] all s_axilite ports must be bundled into one bundle`. allo's native `run.tcl`
+  already uses `vivado`, which is why it synthesized. Override with `HLS_FLOW=vitis` if ever needed.
+- `-emit-vitis-directives` is included so the emitted C++ carries Vitis interface/pragma directives
+  (representative synthesis QoR; also consolidates the `s_axilite` control bundle).
 
 ## LLVM builds (under `~/install`, repo trees stay clean)
 
