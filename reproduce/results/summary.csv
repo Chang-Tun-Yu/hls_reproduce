@@ -2,4 +2,4 @@ framework,kernel,part,clock_ns,csim,cosim,latency_cycles,II,LUT,FF,DSP,BRAM
 allo,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,17627,17628,3270,4643,10,0
 hida,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,180232,180224,4768,4194,11,3
 scalehls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,1300,1303,27382,51751,211,0
-streamhls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,7129,7130,504278,967843,8642,480
+streamhls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,NA,7129,7130,504278,967843,8642,480
