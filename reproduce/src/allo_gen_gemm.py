@@ -31,7 +31,7 @@ PART = "xcvu47p-fsvh2892-2-e"
 MODE = sys.argv[1] if len(sys.argv) > 1 else "csim"
 
 s = allo.customize(gemm)
-prj = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prj")
+prj = os.environ.get("ALLO_PRJ", os.path.join(os.path.dirname(os.path.abspath(__file__)), "prj"))
 # frequency=250 -> create_clock -period 4.00 ns (matches Stream-HLS). wrap_io=False keeps
 # multi-dim array args (clean csim signature for a single top function).
 # allo overrides configs["mode"] with the build mode= arg, so pass MODE there; that arg
