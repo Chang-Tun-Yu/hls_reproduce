@@ -1,0 +1,677 @@
+[hida] python=/home/ubuntu/miniconda3/envs/hida/bin/python scalehls-opt=/home/ubuntu/research/hls_reproduce/ScaleHLS-HIDA/build/bin/scalehls-opt cgeist=/home/ubuntu/research/hls_reproduce/ScaleHLS-HIDA/polygeist/build/bin/cgeist
+[hida] XILINX_HLS=/opt/Xilinx/2025.2/Vitis
+### bridge-check
+[bridge_check] attention: allclose=True max_abs_err=0.000e+00 shape=(4, 8)
+### golden data
+[gen_inputs] attention: 3 inputs, 0 weights, out[4, 8]
+### torch-mlir emit
+MLIR_OK
+### scalehls-opt (hida) + translate
+emitted top: forward
+### testbench
+[gen_tb] attention: top=forward, 4 params (n_in=3, mid=1, n_w=0) -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention_tb.cpp
+### Vitis (task=toCosim)
+== run_hls: attention task=toCosim part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+
+****** vitis-run v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Sat Jun 27 10:03:18 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.2 6295257
+Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl'
+== HLS: kernel=attention task=toCosim top=forward part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+INFO: [HLS 200-1510] Running: open_project -reset hls_attention 
+WARNING: [HLS 200-2182] The 'hls_attention' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention'.
+INFO: [HLS 200-1510] Running: set_top forward 
+INFO: [HLS 200-1510] Running: add_files /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src 
+INFO: [HLS 200-10] Adding design file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention_tb.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src 
+INFO: [HLS 200-10] Adding test bench file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset -flow_target vivado solution1 
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
+INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
+INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations 
+INFO: [XFORM 203-1172] Optimizing floating point zeros and discarding its signedness.
+INFO: [XFORM 203-1176] Optimizing floating point comparison without checking NaN.
+INFO: [XFORM 203-1173] Reordering floating point operations aggressively.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../src/attention_tb.cpp in debug mode
+   Compiling ../../../../src/attention.cpp in debug mode
+   Generating csim.exe
+In file included from ../../../../src/attention.cpp:9:
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:219:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(keep, -1)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:220:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(strb, -1)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:221:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(user, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:222:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(last, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:223:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(id,   0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:224:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(dest, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:238:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(data, data_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:239:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(keep, keep_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:240:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(strb, strb_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:241:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(user, user_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:242:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(last, last_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:243:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(id,   id_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:244:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(dest, dest_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+13 warnings generated.
+CSIM_FAIL 6 mismatches
+@E Simulation failed: Function 'main' returns nonzero value '1'.
+ERROR: [SIM 211-100] 'csim_design' failed: nonzero return value.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.000 MB.
+CSIM Failed
+    while executing
+"source /home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+
+INFO: [HLS 200-112] Total CPU user time: 2.83 seconds. Total CPU system time: 0.31 seconds. Total elapsed time: 3.02 seconds; peak allocated memory: 231.523 MB.
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+### csim failed -> csynth-only fallback for QoR
+== run_hls: attention task=syn part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+
+****** vitis-run v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Sat Jun 27 10:03:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.2 6295257
+Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl'
+== HLS: kernel=attention task=syn top=forward part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+INFO: [HLS 200-1510] Running: open_project -reset hls_attention 
+WARNING: [HLS 200-2182] The 'hls_attention' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Opening and resetting solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention'.
+INFO: [HLS 200-1510] Running: set_top forward 
+INFO: [HLS 200-1510] Running: add_files /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src 
+INFO: [HLS 200-10] Adding design file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/src/attention.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset -flow_target vivado solution1 
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
+INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
+INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations 
+INFO: [XFORM 203-1172] Optimizing floating point zeros and discarding its signedness.
+INFO: [XFORM 203-1176] Optimizing floating point comparison without checking NaN.
+INFO: [XFORM 203-1173] Reordering floating point operations aggressively.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.75 seconds. CPU system time: 0.09 seconds. Elapsed time: 1.83 seconds; current allocated memory: 231.492 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'src/attention.cpp' ... 
+WARNING: [HLS 207-7035] unexpected pragma parameter 'storage_impl' (src/attention.cpp:256:61)
+WARNING: [HLS 207-7035] unexpected pragma parameter 'storage_impl' (src/attention.cpp:261:61)
+WARNING: [HLS 207-7035] unexpected pragma parameter 'storage_impl' (src/attention.cpp:265:61)
+WARNING: [HLS 207-7035] unexpected pragma parameter 'storage_impl' (src/attention.cpp:269:61)
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (src/attention.cpp:241:25)
+Resolution: For help on HLS 214-113 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (src/attention.cpp:242:25)
+Resolution: For help on HLS 214-113 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 200-471] Dataflow form checks found 2 issue(s) in file src/attention.cpp
+Resolution: For help on HLS 200-471 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-471.html
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:219:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:220:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:221:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:222:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:223:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:224:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:238:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:239:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:240:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:241:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:242:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:243:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:244:8)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.36 seconds. CPU system time: 0.55 seconds. Elapsed time: 12.92 seconds; current allocated memory: 238.512 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 746 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 584 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 344 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 319 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 319 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,124 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 472 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 472 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 472 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 457 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 454 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 447 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 447 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 447 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 513 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 575 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/report/csynth_design_size.rpt:2)
+WARNING: [HLS 214-273] In function 'forward_node0(float*, float (*) [8], float (*) [4], float (*) [8])', INLINE (src/attention.cpp:27:1) of a non dataflow function into a region with DATAFLOW (src/attention.cpp:254:1) may break the canonical form (src/attention.cpp:26:0)
+WARNING: [HLS 214-273] In function 'forward_node1(float (*) [4], float*)', INLINE (src/attention.cpp:120:1) of a non dataflow function into a region with DATAFLOW (src/attention.cpp:254:1) may break the canonical form (src/attention.cpp:119:0)
+WARNING: [HLS 214-273] In function 'forward_node2(float (*) [4], float (*) [4])', INLINE (src/attention.cpp:140:1) of a non dataflow function into a region with DATAFLOW (src/attention.cpp:254:1) may break the canonical form (src/attention.cpp:139:0)
+WARNING: [HLS 214-273] In function 'forward_node5(float (*) [8], float*, float (*) [4], int, int)', INLINE (src/attention.cpp:182:1) of a non dataflow function into a region with DATAFLOW (src/attention.cpp:238:1) may break the canonical form (src/attention.cpp:181:0)
+WARNING: [HLS 214-273] In function 'forward_node6(float (*) [8], float*, int)', INLINE (src/attention.cpp:214:1) of a non dataflow function into a region with DATAFLOW (src/attention.cpp:238:1) may break the canonical form (src/attention.cpp:213:0)
+INFO: [HLS 214-131] Inlining function 'forward_node6(float (*) [8], float*, int)' into 'forward_node4(float (*) [8], float (*) [8], float (*) [4])' (src/attention.cpp:241:5)
+INFO: [HLS 214-131] Inlining function 'forward_node5(float (*) [8], float*, float (*) [4], int, int)' into 'forward_node4(float (*) [8], float (*) [8], float (*) [4])' (src/attention.cpp:242:5)
+INFO: [HLS 214-131] Inlining function 'forward_node2(float (*) [4], float (*) [4])' into 'forward(float (*) [8], float (*) [8], float (*) [8], float (*) [8])' (src/attention.cpp:291:3)
+INFO: [HLS 214-131] Inlining function 'forward_node0(float*, float (*) [8], float (*) [4], float (*) [8])' into 'forward(float (*) [8], float (*) [8], float (*) [8], float (*) [8])' (src/attention.cpp:297:3)
+INFO: [HLS 214-131] Inlining function 'forward_node1(float (*) [4], float*)' into 'forward(float (*) [8], float (*) [8], float (*) [8], float (*) [8])' (src/attention.cpp:296:3)
+INFO: [HLS 214-248] Applying array_partition to 'v110': Cyclic partitioning with factor 4 on dimension 1. (src/attention.cpp:233:9)
+INFO: [HLS 214-248] Applying array_partition to 'v4.i': Cyclic partitioning with factor 2 on dimension 1. Block partitioning with factor 2 on dimension 2. (src/attention.cpp:28:9)
+INFO: [HLS 214-248] Applying array_partition to 'v122': Cyclic partitioning with factor 2 on dimension 2. (src/attention.cpp:273:9)
+INFO: [HLS 214-248] Applying array_partition to 'v123': Cyclic partitioning with factor 2 on dimension 2. (src/attention.cpp:278:9)
+INFO: [HLS 214-248] Applying array_partition to 'v124': Cyclic partitioning with factor 2 on dimension 2. (src/attention.cpp:282:9)
+INFO: [HLS 214-248] Applying array_partition to 'v125': Cyclic partitioning with factor 2 on dimension 1. (src/attention.cpp:286:9)
+INFO: [HLS 214-248] Applying array_partition to 'v126': Cyclic partitioning with factor 2 on dimension 1. (src/attention.cpp:292:9)
+INFO: [HLS 214-248] Applying array_partition to 'v114': Cyclic partitioning with factor 4 on dimension 2. (src/attention.cpp:252:0)
+INFO: [HLS 214-248] Applying array_partition to 'v115': Cyclic partitioning with factor 4 on dimension 2. (src/attention.cpp:252:0)
+INFO: [HLS 214-248] Applying array_partition to 'v116': Block partitioning with factor 2 on dimension 2. (src/attention.cpp:252:0)
+INFO: [HLS 214-248] Applying array_partition to 'v117': Cyclic partitioning with factor 2 on dimension 1. Block partitioning with factor 2 on dimension 2. (src/attention.cpp:252:0)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_121_1'. (src/attention.cpp:121:21)
+WARNING: [HLS 214-397] Localizing array 'v110_0' into loop 'VITIS_LOOP_237_1' (src/attention.cpp:237:21) by ignoring loop-carried dependences. (src/attention.cpp:232:0)
+WARNING: [HLS 214-397] Localizing array 'v110_1' into loop 'VITIS_LOOP_237_1' (src/attention.cpp:237:21) by ignoring loop-carried dependences. (src/attention.cpp:232:0)
+WARNING: [HLS 214-397] Localizing array 'v110_2' into loop 'VITIS_LOOP_237_1' (src/attention.cpp:237:21) by ignoring loop-carried dependences. (src/attention.cpp:232:0)
+WARNING: [HLS 214-397] Localizing array 'v110_3' into loop 'VITIS_LOOP_237_1' (src/attention.cpp:237:21) by ignoring loop-carried dependences. (src/attention.cpp:232:0)
+INFO: [HLS 214-455] Changing loop 'Loop_VITIS_LOOP_141_1_proc' (src/attention.cpp:141:21) to a process function for dataflow in function 'forward' (src/attention.cpp:141:21)
+INFO: [HLS 214-455] Changing loop 'Loop_VITIS_LOOP_121_1_proc' (src/attention.cpp:121:21) to a process function for dataflow in function 'forward' (src/attention.cpp:121:21)
+INFO: [HLS 214-455] Changing loop 'Loop_VITIS_LOOP_33_1_proc' (src/attention.cpp:33:20) to a process function for dataflow in function 'forward' (src/attention.cpp:33:20)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_215_1_proc' (src/attention.cpp:215:21) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_237_1.1' (src/attention.cpp:215:21)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_183_1_proc' (src/attention.cpp:183:21) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_237_1.1' (src/attention.cpp:183:21)
+WARNING: [HLS 214-475] Merging processes 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_for.inc_proc', 'std::exp' and 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_183_1_proc' in function 'dataflow_in_loop_VITIS_LOOP_237_1.1' due to read and write on argument 'v109_0' (src/attention.cpp:0:0)
+WARNING: [HLS 214-475] Merging processes 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_183_1_proc', 'std::exp' and 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_for.inc_proc' in function 'dataflow_in_loop_VITIS_LOOP_237_1.1' due to read and write on argument 'v109_1' (src/attention.cpp:0:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.68 seconds. CPU system time: 0.19 seconds. Elapsed time: 6.55 seconds; current allocated memory: 247.996 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 247.996 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 248.383 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [XFORM 203-602] Inlining function 'std::exp' into 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc' (src/attention.cpp:205->src/attention.cpp:239->src/attention.cpp:240) automatically.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 249.359 MB.
+INFO: [XFORM 203-602] Inlining function 'std::exp' into 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc' (src/attention.cpp:205->src/attention.cpp:239->src/attention.cpp:240) automatically.
+INFO: [XFORM 203-712] Applying dataflow to function 'dataflow_in_loop_VITIS_LOOP_237_1.1' (src/attention.cpp:177:9), detected/extracted 3 process function(s): 
+	 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_proc2'
+	 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_215_1_proc3'
+	 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc4'.
+INFO: [XFORM 203-712] Applying dataflow to function 'forward' (src/attention.cpp:33:1), detected/extracted 5 process function(s): 
+	 'forward_node4'
+	 'forward_node3'
+	 'Loop_VITIS_LOOP_141_1_proc'
+	 'Loop_VITIS_LOOP_121_1_proc'
+	 'Loop_VITIS_LOOP_33_1_proc'.
+INFO: [XFORM 203-11] Balancing expressions in function 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc4' (src/attention.cpp:183:22)...4 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 271.734 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_155_1'(src/attention.cpp:155:21) and 'VITIS_LOOP_156_2'(src/attention.cpp:156:23) in function 'forward_node3' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_164_3'(src/attention.cpp:164:21) and 'VITIS_LOOP_165_4'(src/attention.cpp:165:23) in function 'forward_node3' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_35_3'(src/attention.cpp:35:24) and 'VITIS_LOOP_36_4'(src/attention.cpp:36:26) in function 'Loop_VITIS_LOOP_33_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_34_2'(src/attention.cpp:34:22) and 'VITIS_LOOP_35_3'(src/attention.cpp:35:24) in function 'Loop_VITIS_LOOP_33_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_33_1'(src/attention.cpp:33:20) and 'VITIS_LOOP_34_2'(src/attention.cpp:34:22) in function 'Loop_VITIS_LOOP_33_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_141_1'(src/attention.cpp:141:21) and 'VITIS_LOOP_142_2'(src/attention.cpp:142:23) in function 'Loop_VITIS_LOOP_141_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_123_3'(src/attention.cpp:123:25) and 'VITIS_LOOP_124_4'(src/attention.cpp:124:27) in function 'Loop_VITIS_LOOP_121_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_122_2'(src/attention.cpp:122:23) and 'VITIS_LOOP_123_3'(src/attention.cpp:123:25) in function 'Loop_VITIS_LOOP_121_1_proc' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_155_1' (src/attention.cpp:155:21) in function 'forward_node3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_164_3' (src/attention.cpp:164:21) in function 'forward_node3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_35_3' (src/attention.cpp:35:24) in function 'Loop_VITIS_LOOP_33_1_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_34_2' (src/attention.cpp:34:22) in function 'Loop_VITIS_LOOP_33_1_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_33_1' (src/attention.cpp:33:20) in function 'Loop_VITIS_LOOP_33_1_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_141_1' (src/attention.cpp:141:21) in function 'Loop_VITIS_LOOP_141_1_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_123_3' (src/attention.cpp:123:25) in function 'Loop_VITIS_LOOP_121_1_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_122_2' (src/attention.cpp:122:23) in function 'Loop_VITIS_LOOP_121_1_proc'.
+WARNING: [HLS 200-1449] Process dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_215_1_proc3 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+WARNING: [HLS 200-1449] Process dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc.1.1 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+WARNING: [HLS 200-1449] Process dataflow_in_loop_VITIS_LOOP_237_1.1 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+WARNING: [HLS 200-1449] Process Loop_VITIS_LOOP_33_1_proc has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.09 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.1 seconds; current allocated memory: 387.465 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'forward' ...
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_proc2' to 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_proc2'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_237_1.1_Loop_VITIS_LOOP_215_1_proc3' to 'dataflow_in_loop_VITIS_LOOP_237_1_1_Loop_VITIS_LOOP_215_1_proc3'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc.1' to 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_237_1.1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc.1.1' to 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1_1'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_237_1.1' to 'dataflow_in_loop_VITIS_LOOP_237_1_1'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_proc2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.03 seconds; current allocated memory: 387.465 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 387.465 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Loop_VITIS_LOOP_215_1_proc3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_215_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_215_1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 388.398 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 388.398 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_183_1'.
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) (combination delay: 7.379 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_183_1''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'fadd' operation 32 bit ('v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) to 'store' operation ('v95_write_ln200', src/attention.cpp:200->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) of variable 'v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242 32 bit on local variable 'v95', src/attention.cpp:200->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242 (combination delay: 7.766 ns) to honor II or Latency constraint in region 'VITIS_LOOP_183_1'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 19, loop 'VITIS_LOOP_183_1'
+WARNING: [HLS 200-871] Estimated clock period (15.145 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1' consists of the following:
+	'fadd' operation 32 bit ('v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) [68]  (7.379 ns)
+	'store' operation ('v95_write_ln200', src/attention.cpp:200->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) of variable 'v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242 32 bit on local variable 'v95', src/attention.cpp:200->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242 [70]  (0.387 ns)
+	'load' operation 32 bit ('v95_load_1', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) on local variable 'v95', src/attention.cpp:200->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242 [33]  (0.000 ns)
+	'fadd' operation 32 bit ('v96', src/attention.cpp:201->src/attention.cpp:183->src/attention.cpp:239->src/attention.cpp:240->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242->src/attention.cpp:240->src/attention.cpp:177->src/attention.cpp:242) [68]  (7.379 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 388.949 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 388.949 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 389.414 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 389.414 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_237_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO p_loc5_i_channel (from dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_proc2_U0 to dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1_1_U0) to 3 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 389.754 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 389.754 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_node4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 390.035 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 390.035 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_node3_Pipeline_VITIS_LOOP_155_1_VITIS_LOOP_156_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_155_1_VITIS_LOOP_156_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_155_1_VITIS_LOOP_156_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 390.516 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 390.516 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_node3_Pipeline_VITIS_LOOP_164_3_VITIS_LOOP_165_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_164_3_VITIS_LOOP_165_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_164_3_VITIS_LOOP_165_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 390.887 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 390.887 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_node3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 390.887 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 390.887 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Loop_VITIS_LOOP_141_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_141_1_VITIS_LOOP_142_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_141_1_VITIS_LOOP_142_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 391.543 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 391.543 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Loop_VITIS_LOOP_121_1_proc_Pipeline_VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4'.
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v57', src/attention.cpp:128) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'select' operation 32 bit ('v56', src/attention.cpp:127) to 'fadd' operation 32 bit ('v57', src/attention.cpp:128) (combination delay: 30.972 ns) to honor II or Latency constraint in region 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'fadd' operation 32 bit ('v57', src/attention.cpp:128) to 'store' operation ('add21_i6_write_ln129', src/attention.cpp:129) of variable 'select_ln129_1', src/attention.cpp:129 32 bit on local variable 'add21_i6' (combination delay: 31.359 ns) to honor II or Latency constraint in region 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'select' operation 32 bit ('v56', src/attention.cpp:127) to 'store' operation ('add21_i6_write_ln129', src/attention.cpp:129) of variable 'select_ln129_1', src/attention.cpp:129 32 bit on local variable 'add21_i6' (combination delay: 31.586 ns) to honor II or Latency constraint in region 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4'
+WARNING: [HLS 200-871] Estimated clock period (31.586 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'Loop_VITIS_LOOP_121_1_proc_Pipeline_VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP' consists of the following:
+	'load' operation 32 bit ('add21_i6_load', src/attention.cpp:129) on local variable 'add21_i6' [64]  (0.000 ns)
+	'select' operation 32 bit ('v56', src/attention.cpp:127) [78]  (0.227 ns)
+	'fadd' operation 32 bit ('v57', src/attention.cpp:128) [79]  (30.745 ns)
+	'select' operation 32 bit ('select_ln129', src/attention.cpp:129) [80]  (0.227 ns)
+	'store' operation ('add21_i8_write_ln129', src/attention.cpp:129) of variable 'select_ln129', src/attention.cpp:129 32 bit on local variable 'add21_i8' [96]  (0.387 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 392.906 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 392.906 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Loop_VITIS_LOOP_121_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 392.906 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 392.906 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Loop_VITIS_LOOP_33_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4'.
+WARNING: [HLS 200-448] Lower bound of II is 2 due to multiple 'store' operation ('v4_i_0_0_i_addr_write_ln43', src/attention.cpp:43->src/attention.cpp:33->src/attention.cpp:31) of variable 'v13', src/attention.cpp:42->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_0_0_i', 'store' operation ('v4_i_0_0_i_addr_1_write_ln53', src/attention.cpp:53->src/attention.cpp:33->src/attention.cpp:31) of variable 'v19', src/attention.cpp:52->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_0_0_i' accessing core:RAM_2P_LUTRAM:v4_i_0_0_i
+WARNING: [HLS 200-448] Lower bound of II is 2 due to multiple 'store' operation ('v4_i_0_1_i_addr_write_ln80', src/attention.cpp:80->src/attention.cpp:33->src/attention.cpp:31) of variable 'v34', src/attention.cpp:79->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_0_1_i', 'store' operation ('v4_i_0_1_i_addr_1_write_ln89', src/attention.cpp:89->src/attention.cpp:33->src/attention.cpp:31) of variable 'v39', src/attention.cpp:88->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_0_1_i' accessing core:RAM_2P_LUTRAM:v4_i_0_1_i
+WARNING: [HLS 200-448] Lower bound of II is 2 due to multiple 'store' operation ('v4_i_1_0_i_addr_write_ln62', src/attention.cpp:62->src/attention.cpp:33->src/attention.cpp:31) of variable 'v24', src/attention.cpp:61->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_1_0_i', 'store' operation ('v4_i_1_0_i_addr_1_write_ln71', src/attention.cpp:71->src/attention.cpp:33->src/attention.cpp:31) of variable 'v29', src/attention.cpp:70->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_1_0_i' accessing core:RAM_2P_LUTRAM:v4_i_1_0_i
+WARNING: [HLS 200-448] Lower bound of II is 2 due to multiple 'store' operation ('v4_i_1_1_i_addr_write_ln97', src/attention.cpp:97->src/attention.cpp:33->src/attention.cpp:31) of variable 'v43', src/attention.cpp:96->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_1_1_i', 'store' operation ('v4_i_1_1_i_addr_1_write_ln105', src/attention.cpp:105->src/attention.cpp:33->src/attention.cpp:31) of variable 'v47', src/attention.cpp:104->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_1_1_i' accessing core:RAM_2P_LUTRAM:v4_i_1_1_i
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v13', src/attention.cpp:42->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v19', src/attention.cpp:52->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v34', src/attention.cpp:79->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v39', src/attention.cpp:88->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v24', src/attention.cpp:61->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v29', src/attention.cpp:70->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v43', src/attention.cpp:96->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v47', src/attention.cpp:104->src/attention.cpp:33->src/attention.cpp:31) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-885] The II Violation in module 'Loop_VITIS_LOOP_33_1_proc' (loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4'): Unable to schedule 'store' operation ('v4_i_0_0_i_addr_write_ln43', src/attention.cpp:43->src/attention.cpp:33->src/attention.cpp:31) of variable 'v13', src/attention.cpp:42->src/attention.cpp:33->src/attention.cpp:31 32 bit on array 'v4_i_0_0_i' due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array 'v4_i_0_0_i'.
+Resolution: For help on HLS 200-885 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 21, loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4'
+WARNING: [HLS 200-871] Estimated clock period (30.745 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'Loop_VITIS_LOOP_33_1_proc' consists of the following:
+	'fadd' operation 32 bit ('v13', src/attention.cpp:42->src/attention.cpp:33->src/attention.cpp:31) [110]  (30.745 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 394.605 MB.
+INFO: [HLS 200-2250] Rewind delay = 2 for the pipelined loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4' due to a read-after-write dependence on variable 'v8 (src/attention.cpp:36)'.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+WARNING: [BIND 205-102] The specified resource core for memory 'v4_i_1_1_i' will be ignored if a simpler one can be used.
+WARNING: [BIND 205-102] The specified resource core for memory 'v4_i_1_0_i' will be ignored if a simpler one can be used.
+WARNING: [BIND 205-102] The specified resource core for memory 'v4_i_0_1_i' will be ignored if a simpler one can be used.
+WARNING: [BIND 205-102] The specified resource core for memory 'v4_i_0_0_i' will be ignored if a simpler one can be used.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 394.605 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 394.605 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 394.605 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_proc2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_proc2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 394.605 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Loop_VITIS_LOOP_215_1_proc3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Loop_VITIS_LOOP_215_1_proc3' pipeline 'VITIS_LOOP_215_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_237_1_1_Loop_VITIS_LOOP_215_1_proc3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 394.676 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1' pipeline 'VITIS_LOOP_183_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_2_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 396.258 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'fexp_32ns_32ns_32_10_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_237_1_1_Block_newFuncRoot_v109_0_arg_v109_1_arg_proc_1_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 398.328 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_237_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_237_1_1'.
+INFO: [HLS 200-740] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_237_1_1_v110_RAM_2P_LUTRAM_1R1W using a separate memory for each block
+INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_237_1_1_v110_RAM_2P_LUTRAM_1R1W_memcore' using distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'p_loc5_i_channel_U(forward_fifo_w1_d3_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_i_c1_channel_U(forward_fifo_w2_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_i_c_channel1_U(forward_fifo_w2_d2_S)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 399.828 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_node4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 400.891 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_node3_Pipeline_VITIS_LOOP_155_1_VITIS_LOOP_156_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'forward_node3_Pipeline_VITIS_LOOP_155_1_VITIS_LOOP_156_2' pipeline 'VITIS_LOOP_155_1_VITIS_LOOP_156_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node3_Pipeline_VITIS_LOOP_155_1_VITIS_LOOP_156_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 401.680 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_node3_Pipeline_VITIS_LOOP_164_3_VITIS_LOOP_165_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'forward_node3_Pipeline_VITIS_LOOP_164_3_VITIS_LOOP_165_4' pipeline 'VITIS_LOOP_164_3_VITIS_LOOP_165_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node3_Pipeline_VITIS_LOOP_164_3_VITIS_LOOP_165_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 402.824 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_node3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 403.879 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Loop_VITIS_LOOP_141_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'Loop_VITIS_LOOP_141_1_proc' pipeline 'VITIS_LOOP_141_1_VITIS_LOOP_142_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Loop_VITIS_LOOP_141_1_proc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 404.508 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Loop_VITIS_LOOP_121_1_proc_Pipeline_VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'Loop_VITIS_LOOP_121_1_proc_Pipeline_VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP' pipeline 'VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP_124_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Loop_VITIS_LOOP_121_1_proc_Pipeline_VITIS_LOOP_122_2_VITIS_LOOP_123_3_VITIS_LOOP'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 406.129 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Loop_VITIS_LOOP_121_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Loop_VITIS_LOOP_121_1_proc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 408.570 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Loop_VITIS_LOOP_33_1_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'Loop_VITIS_LOOP_33_1_proc' pipeline 'VITIS_LOOP_33_1_VITIS_LOOP_34_2_VITIS_LOOP_35_3_VITIS_LOOP_36_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_12_no_dsp_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 7 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Loop_VITIS_LOOP_33_1_proc'.
+INFO: [RTMG 210-278] Implementing memory 'forward_Loop_VITIS_LOOP_33_1_proc_v4_i_1_1_i_RAM_2P_LUTRAM_1R1W' using distributed RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 410.801 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v114_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v114_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v114_2' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v114_3' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v115_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v115_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v115_2' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v115_3' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v116_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v116_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v117_0_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v117_0_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v117_1_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v117_1_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port ctrl.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
+INFO: [HLS 200-740] Implementing PIPO forward_v122_RAM_2P_LUTRAM_1R1W using a separate memory for each block
+INFO: [RTMG 210-278] Implementing memory 'forward_v122_RAM_2P_LUTRAM_1R1W_memcore' using distributed RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 416.367 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 419.910 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/hls_attention/solution1/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.5 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.52 seconds; current allocated memory: 431.125 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for forward.
+INFO: [VLOG 209-307] Generating Verilog RTL for forward.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 31.66 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:23; Allocated memory: 199.633 MB.
+INFO: [HLS 200-1510] Running: close_project 
+== HLS done: attention (syn) ==
+INFO: [HLS 200-112] Total CPU user time: 17.93 seconds. Total CPU system time: 1.08 seconds. Total elapsed time: 23.58 seconds; peak allocated memory: 431.125 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 24s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+report -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/attention/hls/reports/forward_csynth.rpt
+[harness] row: csim-fail,hida,attention,...,FAIL,NA,568,560,8099,6811,64,0,0

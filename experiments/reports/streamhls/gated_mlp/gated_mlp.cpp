@@ -36,8 +36,8 @@ void node0(
 }
 
 void node1(
-  hls::stream<float> v7[1][4],
-  hls::stream<float> v8[4][2],
+  hls::stream<float> v7[4][2],
+  hls::stream<float> v8[1][4],
   hls::stream<float> v9[1][2],
   float v10
 ) {
@@ -60,12 +60,12 @@ void node1(
           loop8: for (int v18 = 0; v18 < 1; v18++) {
             loop9: for (int v19 = 0; v19 < 2; v19++) {
               if ((v19 + (v16 * 2)) == 0) {
-                float v20 = v7[v18][v17].read();
+                float v20 = v8[v18][v17].read();
                 v13[(v15 + v18)][(v17 + (v14 * 4))] = v20;
               }
               float v21 = v13[(v15 + v18)][(v17 + (v14 * 4))];
               if ((v15 + v18) == 0) {
-                float v22 = v8[v17][v19].read();
+                float v22 = v7[v17][v19].read();
                 v12[(v17 + (v14 * 4))][(v19 + (v16 * 2))] = v22;
               }
               float v23 = v12[(v17 + (v14 * 4))][(v19 + (v16 * 2))];
@@ -211,12 +211,12 @@ void node5(
 }
 
 void node6(
-  hls::stream<float> v77[2][4],
-  float v78[4][32],
+  float v77[4][32],
+  hls::stream<float> v78[2][4],
   hls::stream<float> v79[1][4],
   float v80
 ) {
-  #pragma HLS array_partition variable=v78 cyclic dim=2 factor=2
+  #pragma HLS array_partition variable=v77 cyclic dim=2 factor=2
 
   float v81[4][48];
   #pragma HLS array_partition variable=v81 cyclic dim=2 factor=4
@@ -233,9 +233,9 @@ void node6(
         loop31: for (int v86 = 0; v86 < 4; v86++) {
           loop32: for (int v87 = 0; v87 < 2; v87++) {
             loop33: for (int v88 = 0; v88 < 1; v88++) {
-              float v89 = v78[(v85 + v88)][(v87 + (v84 * 2))];
+              float v89 = v77[(v85 + v88)][(v87 + (v84 * 2))];
               if ((v85 + v88) == 0) {
-                float v90 = v77[v87][v86].read();
+                float v90 = v78[v87][v86].read();
                 v82[(v87 + (v84 * 2))][(v86 + (v83 * 4))] = v90;
               }
               float v91 = v82[(v87 + (v84 * 2))][(v86 + (v83 * 4))];
@@ -317,12 +317,12 @@ void forward(
   hls::stream<float> v114[2][4];
 	#pragma HLS STREAM variable=v114 depth=192
   node7(v104, v114);
-  node6(v114, v103, v113, 0.000000);
+  node6(v103, v114, v113, 0.000000);
   node5(v105, v112);
   node4(v112, v103, v111, 0.000000);
   node3(v113, v111, v110, 1.000000);
   node2(v106, v109);
-  node1(v110, v109, v108, 0.000000);
+  node1(v109, v110, v108, 0.000000);
   node0(v108, v107);
   return ;
 }

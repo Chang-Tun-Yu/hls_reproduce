@@ -39,8 +39,8 @@ void forward_node2(
   float v7[2][2],
   float v8[4],
   float v9[4][4],
-  float v10[2][2],
-  float v11[4][8],
+  float v10[4][8],
+  float v11[2][2],
   int v12,
   int v13,
   int v14
@@ -60,16 +60,16 @@ void forward_node2(
     for (int v16 = 0; v16 < 2; v16 += 1) {	// L19
       for (int v17 = 0; v17 < 2; v17 += 1) {	// L20
         #pragma HLS pipeline II=1
-        float v18 = v9[(v16 + (v12 * 2))][(v15 + (v14 * 2))];	// L21
+        float v18 = v9[(v16 + (v13 * 2))][(v15 + (v14 * 2))];	// L21
         float v19 = v7[v15][v17];	// L22
-        float v20 = v11[(v16 + (v12 * 2))][(v17 + (v13 * 2))];	// L23
+        float v20 = v10[(v16 + (v13 * 2))][(v17 + (v12 * 2))];	// L23
         float v21 = v18 * v19;	// L24
         float v22 = v20 + v21;	// L25
-        v11[(v16 + (v12 * 2))][(v17 + (v13 * 2))] = v22;	// L26
-        float v23 = v8[(v16 + (v12 * 2))];	// L27
+        v10[(v16 + (v13 * 2))][(v17 + (v12 * 2))] = v22;	// L26
+        float v23 = v8[(v16 + (v13 * 2))];	// L27
         float v24 = v22 / v23;	// L28
         if ((((-v15) + (v14 * -2)) + 3) == 0) {	// L29
-          v10[v16][v17] = v24;	// L30
+          v11[v16][v17] = v24;	// L30
         }
       }
     }
@@ -119,7 +119,7 @@ void forward_node0(
     #pragma HLS resource variable=v42 core=ram_t2p_bram
 
     forward_node3(v34, v42, v40, v38);	// L54
-    forward_node2(v42, v32, v33, v41, v36, v39, v38, v40);	// L55
+    forward_node2(v42, v32, v33, v36, v41, v38, v39, v40);	// L55
     forward_node1(v41, v35, v39, v38);	// L56
   }
 }
@@ -323,8 +323,8 @@ void forward_node7(
     #pragma HLS dataflow
     int v114 = (v113 % 4);	// L153
     int v115 = (v113 / 4);	// L154
-    forward_node11(v109, v112, v114);	// L155
-    forward_node8(v110, v112, v111, v115, v114);	// L156
+    forward_node11(v110, v112, v114);	// L155
+    forward_node8(v109, v112, v111, v115, v114);	// L156
   }
 }
 
@@ -353,7 +353,7 @@ void forward(
   float v124[4][4];	// L169
   #pragma HLS resource variable=v124 core=ram_t2p_bram
 
-  forward_node7(v117, v116, v124);	// L170
+  forward_node7(v116, v117, v124);	// L170
   float v125[4][4];	// L171
   #pragma HLS resource variable=v125 core=ram_t2p_bram
 

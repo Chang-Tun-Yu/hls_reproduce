@@ -91,8 +91,8 @@ void node2(
 }
 
 void node3(
-  float v31[4][8],
-  hls::stream<float> v32[1][1],
+  hls::stream<float> v31[1][1],
+  float v32[4][8],
   hls::stream<float> v33[1][1],
   float v34
 ) {
@@ -107,11 +107,11 @@ void node3(
           loop16: for (int v41 = 0; v41 < 1; v41++) {
             loop17: for (int v42 = 0; v42 < 1; v42++) {
               if ((v39 + v42) == 0) {
-                float v43 = v32[v40][v41].read();
+                float v43 = v31[v40][v41].read();
                 v36[(v37 + v40)][(v38 + v41)] = v43;
               }
               float v44 = v36[(v37 + v40)][(v38 + v41)];
-              float v45 = v31[(v38 + v41)][(v39 + v42)];
+              float v45 = v32[(v38 + v41)][(v39 + v42)];
               if ((v38 + v41) == 0) {
                 v35[(v37 + v40)][(v39 + v42)] = v34;
               }
@@ -239,7 +239,7 @@ void forward(
   node6(v86, v95);
   node5(v95, v85, v94, 0.000000);
   node4(v94, v93, v92);
-  node3(v87, v93, v91, 0.000000);
+  node3(v93, v87, v91, 0.000000);
   node2(v92, v90, 0.000000);
   node1(v91, v90, v89);
   node0(v89, v88);

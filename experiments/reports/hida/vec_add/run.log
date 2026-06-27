@@ -1,0 +1,1608 @@
+[hida] python=/home/ubuntu/miniconda3/envs/hida/bin/python scalehls-opt=/home/ubuntu/research/hls_reproduce/ScaleHLS-HIDA/build/bin/scalehls-opt cgeist=/home/ubuntu/research/hls_reproduce/ScaleHLS-HIDA/polygeist/build/bin/cgeist
+[hida] XILINX_HLS=/opt/Xilinx/2025.2/Vitis
+### bridge-check
+[bridge_check] vec_add: allclose=True max_abs_err=0.000e+00 shape=(32, 48)
+### golden data
+[gen_inputs] vec_add: 2 inputs, 0 weights, out[32, 48]
+### torch-mlir emit
+MLIR_OK
+### scalehls-opt (hida) + translate
+emitted top: forward
+### testbench
+[gen_tb] vec_add: top=forward, 3 params (n_in=2, mid=1, n_w=0) -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src/vec_add_tb.cpp
+### Vitis (task=toCosim)
+== run_hls: vec_add task=toCosim part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+
+****** vitis-run v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Sat Jun 27 10:00:08 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.2 6295257
+Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl'
+== HLS: kernel=vec_add task=toCosim top=forward part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+INFO: [HLS 200-1510] Running: open_project -reset hls_vec_add 
+WARNING: [HLS 200-2182] The 'hls_vec_add' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add'.
+INFO: [HLS 200-1510] Running: set_top forward 
+INFO: [HLS 200-1510] Running: add_files /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src/vec_add.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src 
+INFO: [HLS 200-10] Adding design file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src/vec_add.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src/vec_add_tb.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src 
+INFO: [HLS 200-10] Adding test bench file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/src/vec_add_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset -flow_target vivado solution1 
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
+INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
+INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations 
+INFO: [XFORM 203-1172] Optimizing floating point zeros and discarding its signedness.
+INFO: [XFORM 203-1176] Optimizing floating point comparison without checking NaN.
+INFO: [XFORM 203-1173] Reordering floating point operations aggressively.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../src/vec_add_tb.cpp in debug mode
+   Compiling ../../../../src/vec_add.cpp in debug mode
+   Generating csim.exe
+In file included from ../../../../src/vec_add.cpp:9:
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:219:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(keep, -1)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:220:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(strb, -1)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:221:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(user, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:222:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(last, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:223:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(id,   0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:224:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(dest, 0)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:238:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(data, data_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:239:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(keep, keep_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:240:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(strb, strb_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:241:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(user, user_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:242:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(last, last_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:243:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(id,   id_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:244:5: warning: constexpr if is a C++17 extension [-Wc++17-extensions]
+    _AXIS_CHANNEL_INIT(dest, dest_init)
+    ^
+/opt/Xilinx/2025.2/Vitis/include/ap_axi_sdata.h:215:8: note: expanded from macro '_AXIS_CHANNEL_INIT'
+    if constexpr (has_##CHAN_NAME) CHAN_NAME = INIT_VALUE;
+       ^
+13 warnings generated.
+CSIM_PASS
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.000 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.76 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.83 seconds; current allocated memory: 231.859 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'src/vec_add.cpp' ... 
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:219:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:220:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:221:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:222:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:223:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:224:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:238:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:239:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:240:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:241:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:242:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:243:8)
+WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:244:8)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.38 seconds. CPU system time: 0.51 seconds. Elapsed time: 12.89 seconds; current allocated memory: 238.855 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 682 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 563 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 306 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 269 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 269 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,475 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 483 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 483 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 483 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 470 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 470 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 470 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 470 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 470 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 526 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 497 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/report/csynth_design_size.rpt:2)
+WARNING: [HLS 214-273] In function 'forward_node1(float (*) [8], float (*) [48], int, int)', INLINE (src/vec_add.cpp:27:1) of a non dataflow function into a region with DATAFLOW (src/vec_add.cpp:162:1) may break the canonical form (src/vec_add.cpp:26:0)
+WARNING: [HLS 214-273] In function 'forward_node2(float (*) [8], float (*) [8], float (*) [8])', INLINE (src/vec_add.cpp:56:1) of a non dataflow function into a region with DATAFLOW (src/vec_add.cpp:162:1) may break the canonical form (src/vec_add.cpp:55:0)
+WARNING: [HLS 214-273] In function 'forward_node3(float (*) [48], float (*) [8], int, int)', INLINE (src/vec_add.cpp:102:1) of a non dataflow function into a region with DATAFLOW (src/vec_add.cpp:162:1) may break the canonical form (src/vec_add.cpp:101:0)
+WARNING: [HLS 214-273] In function 'forward_node4(float (*) [48], float (*) [8], int, int)', INLINE (src/vec_add.cpp:132:1) of a non dataflow function into a region with DATAFLOW (src/vec_add.cpp:162:1) may break the canonical form (src/vec_add.cpp:131:0)
+INFO: [HLS 214-131] Inlining function 'forward_node4(float (*) [48], float (*) [8], int, int)' into 'forward_node0(float (*) [48], float (*) [48], float (*) [48])' (src/vec_add.cpp:180:5)
+INFO: [HLS 214-131] Inlining function 'forward_node1(float (*) [8], float (*) [48], int, int)' into 'forward_node0(float (*) [48], float (*) [48], float (*) [48])' (src/vec_add.cpp:183:5)
+INFO: [HLS 214-131] Inlining function 'forward_node2(float (*) [8], float (*) [8], float (*) [8])' into 'forward_node0(float (*) [48], float (*) [48], float (*) [48])' (src/vec_add.cpp:182:5)
+INFO: [HLS 214-131] Inlining function 'forward_node3(float (*) [48], float (*) [8], int, int)' into 'forward_node0(float (*) [48], float (*) [48], float (*) [48])' (src/vec_add.cpp:181:5)
+INFO: [HLS 214-248] Applying array_partition to 'v77': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/vec_add.cpp:165:11)
+INFO: [HLS 214-248] Applying array_partition to 'v78': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/vec_add.cpp:170:11)
+INFO: [HLS 214-248] Applying array_partition to 'v79': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/vec_add.cpp:175:11)
+INFO: [HLS 214-115] Multiple burst reads of length 4 and bit width 32 has been inferred on bundle 'axi_0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:136:19)
+INFO: [HLS 214-115] Multiple burst reads of length 4 and bit width 32 has been inferred on bundle 'axi_0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:144:19)
+INFO: [HLS 214-115] Multiple burst reads of length 4 and bit width 32 has been inferred on bundle 'axi_1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:106:19)
+INFO: [HLS 214-115] Multiple burst reads of length 4 and bit width 32 has been inferred on bundle 'axi_1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:114:19)
+INFO: [HLS 214-115] Multiple burst writes of length 4 and bit width 32 has been inferred on bundle 'axi_2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:39:19)
+INFO: [HLS 214-115] Multiple burst writes of length 4 and bit width 32 has been inferred on bundle 'axi_2'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/vec_add.cpp:29:50)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc' (src/vec_add.cpp:133:21) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_161_1.1' (src/vec_add.cpp:133:21)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc' (src/vec_add.cpp:103:21) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_161_1.1' (src/vec_add.cpp:103:21)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_57_1_proc' (src/vec_add.cpp:57:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_161_1.1' (src/vec_add.cpp:57:20)
+INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc' (src/vec_add.cpp:28:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_161_1.1' (src/vec_add.cpp:28:20)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.65 seconds. CPU system time: 0.15 seconds. Elapsed time: 6.55 seconds; current allocated memory: 248.207 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 248.207 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 248.457 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 249.230 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'dataflow_in_loop_VITIS_LOOP_161_1.1' (src/vec_add.cpp:28:11), detected/extracted 5 process function(s): 
+	 'entry_proc'
+	 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc2'
+	 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc3'
+	 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_57_1_proc4'
+	 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc5'.
+INFO: [XFORM 203-712] Applying dataflow to function 'forward' (src/vec_add.cpp:188:1), detected/extracted 1 process function(s): 
+	 'forward_node0'.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 271.527 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_57_1'(src/vec_add.cpp:57:20) and 'VITIS_LOOP_58_2'(src/vec_add.cpp:58:22) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_57_1_proc4' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_28_1'(src/vec_add.cpp:28:20) and 'VITIS_LOOP_29_2'(src/vec_add.cpp:29:22) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc5' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_133_1'(src/vec_add.cpp:133:21) and 'VITIS_LOOP_134_2'(src/vec_add.cpp:134:23) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc2' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_103_1'(src/vec_add.cpp:103:21) and 'VITIS_LOOP_104_2'(src/vec_add.cpp:104:23) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc3' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_57_1' (src/vec_add.cpp:57:20) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_57_1_proc4'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_28_1' (src/vec_add.cpp:28:20) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc5'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_133_1' (src/vec_add.cpp:133:21) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_103_1' (src/vec_add.cpp:103:21) in function 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc3'.
+WARNING: [HLS 200-1449] Process dataflow_in_loop_VITIS_LOOP_161_1.1 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.08 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.09 seconds; current allocated memory: 358.188 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'forward' ...
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_133_1_proc2' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_103_1_proc3' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_57_1_proc4' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1_Loop_VITIS_LOOP_28_1_proc5' to 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_161_1.1' to 'dataflow_in_loop_VITIS_LOOP_161_1_1'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 358.270 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 358.270 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_133_1_VITIS_LOOP_134_2'.
+WARNING: [HLS 200-448] Lower bound of II is 8 due to multiple bus read operation ('axi_0_addr_read', src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_read_1', src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_read_2', src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_read_3', src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:136->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_1_read', src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_1_read_1', src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_1_read_2', src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175), bus read operation ('axi_0_addr_1_read_3', src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175) on port 'axi_0' (src/vec_add.cpp:144->src/vec_add.cpp:133->src/vec_add.cpp:175) accessing 'axi_0' m_axi read
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 8, Depth = 19, loop 'VITIS_LOOP_133_1_VITIS_LOOP_134_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 359.582 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 359.582 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 359.582 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0 seconds; current allocated memory: 359.582 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_103_1_VITIS_LOOP_104_2'.
+WARNING: [HLS 200-448] Lower bound of II is 8 due to multiple bus read operation ('axi_1_addr_read', src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_read_1', src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_read_2', src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_read_3', src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:106->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_1_read', src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_1_read_1', src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_1_read_2', src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175), bus read operation ('axi_1_addr_1_read_3', src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175) on port 'axi_1' (src/vec_add.cpp:114->src/vec_add.cpp:103->src/vec_add.cpp:175) accessing 'axi_1' m_axi read
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 8, Depth = 19, loop 'VITIS_LOOP_103_1_VITIS_LOOP_104_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 360.773 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 360.773 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 360.773 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 360.773 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_57_1_VITIS_LOOP_58_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 10, loop 'VITIS_LOOP_57_1_VITIS_LOOP_58_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 361.809 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 361.809 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_28_1_VITIS_LOOP_29_2'.
+WARNING: [HLS 200-448] Lower bound of II is 8 due to multiple bus write operation ('axi_2_addr_write_ln39', src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_write_ln39', src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_write_ln39', src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_write_ln39', src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:39->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_1_write_ln29', src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_1_write_ln29', src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_1_write_ln29', src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175), bus write operation ('axi_2_addr_1_write_ln29', src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175) on port 'axi_2' (src/vec_add.cpp:29->src/vec_add.cpp:28->src/vec_add.cpp:175) accessing 'axi_2' m_axi write
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 8, Depth = 16, loop 'VITIS_LOOP_28_1_VITIS_LOOP_29_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 363.047 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.047 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 363.117 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.117 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_161_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO v74_c_channel1 (from dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_U0 to dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_U0) to 3 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 363.691 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 363.691 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_node0' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.910 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 363.910 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.910 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 363.910 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'entry_proc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.910 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L' pipeline 'VITIS_LOOP_133_1_VITIS_LOOP_134_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 365.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 368.047 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L' pipeline 'VITIS_LOOP_103_1_VITIS_LOOP_104_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 369.824 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 372.402 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4' pipeline 'VITIS_LOOP_57_1_VITIS_LOOP_58_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 374.137 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO' pipeline 'VITIS_LOOP_28_1_VITIS_LOOP_29_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 377.234 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 379.918 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_161_1_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_0_0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_1_0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_ARUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'dataflow_in_loop_VITIS_LOOP_161_1_1/m_axi_axi_2_0_RREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_161_1_1'.
+INFO: [HLS 200-740] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W using a separate memory for each block
+INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W_memcore' using distributed RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v73_c_U(forward_fifo_w64_d4_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'v74_c_channel1_U(forward_fifo_w5_d3_S)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 384.102 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_node0' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_1_0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_0_0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_ARUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'forward_node0/m_axi_axi_2_0_RREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node0'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 386.090 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/axi_0' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/axi_1' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/axi_2' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v80' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v81' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v82' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'v80', 'v81' and 'v82' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port ctrl.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 388.910 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 391.848 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.31 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.32 seconds; current allocated memory: 400.797 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for forward.
+INFO: [VLOG 209-307] Generating Verilog RTL for forward.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 342.47 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:22; Allocated memory: 169.273 MB.
+INFO: [HLS 200-1510] Running: cosim_design 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/opt/Xilinx/2025.2/Vitis/lnx64/tools/clang-16/bin/clang++"
+   Compiling apatb_forward.cpp
+   Compiling vec_add.cpp_pre.cpp.tb.cpp
+   Compiling vec_add_tb.cpp_pre.cpp.tb.cpp
+   Compiling apatb_forward_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+CSIM_PASS
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 10:00:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_vivado_gen_ip.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'...
+INFO: [Common 17-206] Exiting Vivado at Sat Jun 27 10:00:46 2026...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_forward_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj forward.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_21 -L floating_point_v7_0_26 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./svtb -i ./file_agent -i ./forward_subsystem -s forward 
+Multi-threading is on. Using 6 slave threads.
+Determining compilation order of HDL files.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_control_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_forward_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_ctrl_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_ctrl_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W_memcore.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_v79_RAM_2P_LUTRAM_1R1W_memcore
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_fifo_w64_d4_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w64_d4_S
+INFO: [VRFC 10-311] analyzing module forward_fifo_w64_d4_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_entry_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_entry_proc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_57_1_proc4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_forward_node0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_forward_node0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2_Pipeline_VITIS_L
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_flow_control_loop_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_flow_control_loop_pipe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_axi_0_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_load
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_read
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_burst_interleave
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_burst_sequential
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_srl
+INFO: [VRFC 10-311] analyzing module forward_axi_0_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_axi_2_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_store
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_write
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_burst_interleave
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_burst_sequential
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_throttle
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_srl
+INFO: [VRFC 10-311] analyzing module forward_axi_2_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_mul_5ns_7ns_11_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_mul_5ns_7ns_11_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_133_1_proc2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_fifo_w5_d3_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w5_d3_S
+INFO: [VRFC 10-311] analyzing module forward_fifo_w5_d3_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_fadd_32ns_32ns_32_7_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fadd_32ns_32ns_32_7_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_103_1_proc3_Pipeline_VITIS_L
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_axi_1_m_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_load
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_read
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_burst_converter
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_burst_interleave
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_burst_sequential
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_reg_slice
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_fifo
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_srl
+INFO: [VRFC 10-311] analyzing module forward_axi_1_m_axi_mem
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_161_1_1_Loop_VITIS_LOOP_28_1_proc5_Pipeline_VITIS_LO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/forward_subsystem/forward_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/hls_vec_add/solution1/sim/verilog/ip/xil_defaultlib/forward_fadd_32ns_32ns_32_7_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_viv_comp
+Compiling package xbip_utils_v3_0_15.xbip_utils_v3_0_15_pkg
+Compiling package axi_utils_v2_0_11.axi_utils_v2_0_11_pkg
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_consts
+Compiling package ieee.math_real
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_exp_table...
+Compiling package mult_gen_v12_0_24.mult_gen_v12_0_24_pkg
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_pkg
+Compiling package floating_point_v7_1_21.flt_utils
+Compiling package xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv_comp
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.axi_pkg
+Compiling package xil_defaultlib.forward_subsystem_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.forward_control_s_axi
+Compiling module xil_defaultlib.forward_ctrl_s_axi
+Compiling module xil_defaultlib.forward_axi_0_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_mem(MEM_STYL...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_fifo(MEM_STY...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_load(NUM_REA...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_burst_sequen...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_0_m_axi_read(C_USER_...
+Compiling module xil_defaultlib.forward_axi_0_m_axi(C_M_AXI_ADDR...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_mem(MEM_STYL...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_fifo(MEM_STY...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_load(NUM_REA...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_burst_sequen...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_1_m_axi_read(C_USER_...
+Compiling module xil_defaultlib.forward_axi_1_m_axi(C_M_AXI_ADDR...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_store(CONSER...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_burst_sequen...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_srl(DATA_WID...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_fifo(DATA_WI...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_throttle(CON...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_reg_slice(DA...
+Compiling module xil_defaultlib.forward_axi_2_m_axi_write(CONSER...
+Compiling module xil_defaultlib.forward_axi_2_m_axi(C_M_AXI_ADDR...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_entry_proc
+Compiling module xil_defaultlib.forward_flow_control_loop_pipe_s...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_mul_5ns_7ns_11_1_1(NUM_S...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=16,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [delay_default]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=48,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=13)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=27)\]
+Compiling architecture synth of entity floating_point_v7_1_21.align_add_dsp48e1_sgl [\align_add_dsp48e1_sgl(c_xdevice...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000001111...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000000000...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=27,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=5,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.lead_zero_encode_shift [\lead_zero_encode_shift(ab_fw=24...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0)\]
+Compiling architecture lut6_v of entity unisim.LUT6 [\LUT6(init="11111110010101001011...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00010001010111110000...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11101110101000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,ca...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,c_wi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.norm_and_round_dsp48e1_sgl [\norm_and_round_dsp48e1_sgl(c_mu...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="10011001100110011001...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11111111000000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=10)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture fdre_v of entity unisim.FDRE [fdre_default]
+Compiling architecture fde_v of entity unisim.FDE [fde_default]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(fast_input=true)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare [\compare(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=3,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=3,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=12,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_exp_sp [\flt_add_exp_sp(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="vir...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_dsp [\flt_add_dsp(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add [\flt_add(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32,length=0)\]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fadd_32ns_32ns_32_7_full_dsp_1_ip_arch of entity xil_defaultlib.forward_fadd_32ns_32ns_32_7_full_dsp_1_ip [forward_fadd_32ns_32ns_32_7_full...]
+Compiling module xil_defaultlib.forward_fadd_32ns_32ns_32_7_full...
+Compiling module xil_defaultlib.forward_flow_control_loop_pipe
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_fifo_w64_d4_S_ShiftReg
+Compiling module xil_defaultlib.forward_fifo_w64_d4_S_default
+Compiling module xil_defaultlib.forward_fifo_w5_d3_S_ShiftReg
+Compiling module xil_defaultlib.forward_fifo_w5_d3_S_default
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_forward_node0
+Compiling module xil_defaultlib.forward
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=64,STRB_WIDTH=...
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=6,STRB_WIDTH=4...
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=4,STRB_WIDTH=4...
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detector_1
+Compiling module xil_defaultlib.df_fifo_intf_default
+Compiling module xil_defaultlib.df_process_intf_default
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.df_loop_intf_default
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=8)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_forward_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot forward
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 10:01:07 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/forward/xsim_script.tcl
+# xsim {forward} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=forward_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {forward.tcl}
+Time resolution is 1 ps
+source forward.tcl
+## run all
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------------------------
+Name                         Type                              Size  Value            
+--------------------------------------------------------------------------------------
+uvm_test_top                 forward_test_lib                  -     @374             
+  top_env                    forward_env                       -     @385             
+    axi_lite_control         uvm_env                           -     @503             
+      item_rtr_port          uvm_analysis_port                 -     @522             
+      item_wtr_port          uvm_analysis_port                 -     @512             
+      master                 uvm_agent                         -     @1006            
+        ardrv                uvm_driver #(REQ,RSP)             -     @1681            
+          item_read_imp      uvm_analysis_port                 -     @1710            
+          rsp_port           uvm_analysis_port                 -     @1700            
+          seq_item_port      uvm_seq_item_pull_port            -     @1690            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @1720            
+          rsp_export         uvm_analysis_export               -     @1729            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1847            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @1153            
+          item_read_imp      uvm_analysis_port                 -     @1182            
+          rsp_port           uvm_analysis_port                 -     @1172            
+          seq_item_port      uvm_seq_item_pull_port            -     @1162            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @1192            
+          rsp_export         uvm_analysis_export               -     @1201            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1319            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @1505            
+          item_read_imp      uvm_analysis_port                 -     @1534            
+          rsp_port           uvm_analysis_port                 -     @1524            
+          seq_item_port      uvm_seq_item_pull_port            -     @1514            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @1544            
+          rsp_export         uvm_analysis_export               -     @1553            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1671            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @1857            
+          item_read_imp      uvm_analysis_port                 -     @1886            
+          rsp_port           uvm_analysis_port                 -     @1876            
+          seq_item_port      uvm_seq_item_pull_port            -     @1866            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @1896            
+          rsp_export         uvm_analysis_export               -     @1905            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2023            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @1329            
+          item_read_imp      uvm_analysis_port                 -     @1358            
+          rsp_port           uvm_analysis_port                 -     @1348            
+          seq_item_port      uvm_seq_item_pull_port            -     @1338            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @1368            
+          rsp_export         uvm_analysis_export               -     @1377            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1495            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      monitor                uvm_monitor                       -     @828             
+        item_ar2r_port       uvm_analysis_port                 -     @897             
+        item_ar_port         uvm_analysis_port                 -     @867             
+        item_aw2b_port       uvm_analysis_port                 -     @887             
+        item_aw_port         uvm_analysis_port                 -     @837             
+        item_b_port          uvm_analysis_port                 -     @857             
+        item_r_port          uvm_analysis_port                 -     @877             
+        item_w_port          uvm_analysis_port                 -     @847             
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      state                  axi_state                         -     @907             
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @976             
+        ar_imp               uvm_analysis_imp_ar               -     @946             
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @966             
+        aw_imp               uvm_analysis_imp_aw               -     @916             
+        b_imp                uvm_analysis_imp_b                -     @936             
+        item_rtr_port        uvm_analysis_port                 -     @996             
+        item_wtr_port        uvm_analysis_port                 -     @986             
+        r_imp                uvm_analysis_imp_r                -     @956             
+        w_imp                uvm_analysis_imp_w                -     @926             
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @1015            
+        rsp_export           uvm_analysis_export               -     @1024            
+        seq_item_export      uvm_seq_item_pull_imp             -     @1142            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @403             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @501             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_lite_ctrl            uvm_env                           -     @534             
+      item_rtr_port          uvm_analysis_port                 -     @553             
+      item_wtr_port          uvm_analysis_port                 -     @543             
+      master                 uvm_agent                         -     @2284            
+        ardrv                uvm_driver #(REQ,RSP)             -     @2959            
+          item_read_imp      uvm_analysis_port                 -     @2988            
+          rsp_port           uvm_analysis_port                 -     @2978            
+          seq_item_port      uvm_seq_item_pull_port            -     @2968            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @2998            
+          rsp_export         uvm_analysis_export               -     @3007            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3125            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @2431            
+          item_read_imp      uvm_analysis_port                 -     @2460            
+          rsp_port           uvm_analysis_port                 -     @2450            
+          seq_item_port      uvm_seq_item_pull_port            -     @2440            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @2470            
+          rsp_export         uvm_analysis_export               -     @2479            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2597            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @2783            
+          item_read_imp      uvm_analysis_port                 -     @2812            
+          rsp_port           uvm_analysis_port                 -     @2802            
+          seq_item_port      uvm_seq_item_pull_port            -     @2792            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @2822            
+          rsp_export         uvm_analysis_export               -     @2831            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2949            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @3135            
+          item_read_imp      uvm_analysis_port                 -     @3164            
+          rsp_port           uvm_analysis_port                 -     @3154            
+          seq_item_port      uvm_seq_item_pull_port            -     @3144            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @3174            
+          rsp_export         uvm_analysis_export               -     @3183            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3301            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @2607            
+          item_read_imp      uvm_analysis_port                 -     @2636            
+          rsp_port           uvm_analysis_port                 -     @2626            
+          seq_item_port      uvm_seq_item_pull_port            -     @2616            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @2646            
+          rsp_export         uvm_analysis_export               -     @2655            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2773            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      monitor                uvm_monitor                       -     @2106            
+        item_ar2r_port       uvm_analysis_port                 -     @2175            
+        item_ar_port         uvm_analysis_port                 -     @2145            
+        item_aw2b_port       uvm_analysis_port                 -     @2165            
+        item_aw_port         uvm_analysis_port                 -     @2115            
+        item_b_port          uvm_analysis_port                 -     @2135            
+        item_r_port          uvm_analysis_port                 -     @2155            
+        item_w_port          uvm_analysis_port                 -     @2125            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      state                  axi_state                         -     @2185            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @2254            
+        ar_imp               uvm_analysis_imp_ar               -     @2224            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @2244            
+        aw_imp               uvm_analysis_imp_aw               -     @2194            
+        b_imp                uvm_analysis_imp_b                -     @2214            
+        item_rtr_port        uvm_analysis_port                 -     @2274            
+        item_wtr_port        uvm_analysis_port                 -     @2264            
+        r_imp                uvm_analysis_imp_r                -     @2234            
+        w_imp                uvm_analysis_imp_w                -     @2204            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @2293            
+        rsp_export           uvm_analysis_export               -     @2302            
+        seq_item_export      uvm_seq_item_pull_imp             -     @2420            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @404             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @532             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_axi_0         uvm_env                           -     @410             
+      item_rtr_port          uvm_analysis_port                 -     @429             
+      item_wtr_port          uvm_analysis_port                 -     @419             
+      monitor                uvm_monitor                       -     @3384            
+        item_ar2r_port       uvm_analysis_port                 -     @3453            
+        item_ar_port         uvm_analysis_port                 -     @3423            
+        item_aw2b_port       uvm_analysis_port                 -     @3443            
+        item_aw_port         uvm_analysis_port                 -     @3393            
+        item_b_port          uvm_analysis_port                 -     @3413            
+        item_r_port          uvm_analysis_port                 -     @3433            
+        item_w_port          uvm_analysis_port                 -     @3403            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @3562            
+        ardrv                uvm_driver #(REQ,RSP)             -     @4239            
+          item_read_imp      uvm_analysis_port                 -     @4268            
+          rsp_port           uvm_analysis_port                 -     @4258            
+          seq_item_port      uvm_seq_item_pull_port            -     @4248            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @4278            
+          rsp_export         uvm_analysis_export               -     @4287            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4405            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @3711            
+          item_read_imp      uvm_analysis_port                 -     @3740            
+          rsp_port           uvm_analysis_port                 -     @3730            
+          seq_item_port      uvm_seq_item_pull_port            -     @3720            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @3750            
+          rsp_export         uvm_analysis_export               -     @3759            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3877            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @4063            
+          item_read_imp      uvm_analysis_port                 -     @4092            
+          rsp_port           uvm_analysis_port                 -     @4082            
+          seq_item_port      uvm_seq_item_pull_port            -     @4072            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @4102            
+          rsp_export         uvm_analysis_export               -     @4111            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4229            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @4415            
+          item_read_imp      uvm_analysis_port                 -     @4444            
+          rsp_port           uvm_analysis_port                 -     @4434            
+          seq_item_port      uvm_seq_item_pull_port            -     @4424            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @4454            
+          rsp_export         uvm_analysis_export               -     @4463            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4581            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @3887            
+          item_read_imp      uvm_analysis_port                 -     @3916            
+          rsp_port           uvm_analysis_port                 -     @3906            
+          seq_item_port      uvm_seq_item_pull_port            -     @3896            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @3926            
+          rsp_export         uvm_analysis_export               -     @3935            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4053            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @3463            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @3532            
+        ar_imp               uvm_analysis_imp_ar               -     @3502            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @3522            
+        aw_imp               uvm_analysis_imp_aw               -     @3472            
+        b_imp                uvm_analysis_imp_b                -     @3492            
+        item_rtr_port        uvm_analysis_port                 -     @3552            
+        item_wtr_port        uvm_analysis_port                 -     @3542            
+        r_imp                uvm_analysis_imp_r                -     @3512            
+        w_imp                uvm_analysis_imp_w                -     @3482            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @3571            
+        rsp_export           uvm_analysis_export               -     @3580            
+        seq_item_export      uvm_seq_item_pull_imp             -     @3698            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @400             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @405             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_axi_1         uvm_env                           -     @441             
+      item_rtr_port          uvm_analysis_port                 -     @460             
+      item_wtr_port          uvm_analysis_port                 -     @450             
+      monitor                uvm_monitor                       -     @4662            
+        item_ar2r_port       uvm_analysis_port                 -     @4731            
+        item_ar_port         uvm_analysis_port                 -     @4701            
+        item_aw2b_port       uvm_analysis_port                 -     @4721            
+        item_aw_port         uvm_analysis_port                 -     @4671            
+        item_b_port          uvm_analysis_port                 -     @4691            
+        item_r_port          uvm_analysis_port                 -     @4711            
+        item_w_port          uvm_analysis_port                 -     @4681            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @4840            
+        ardrv                uvm_driver #(REQ,RSP)             -     @5517            
+          item_read_imp      uvm_analysis_port                 -     @5546            
+          rsp_port           uvm_analysis_port                 -     @5536            
+          seq_item_port      uvm_seq_item_pull_port            -     @5526            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @5556            
+          rsp_export         uvm_analysis_export               -     @5565            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5683            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @4989            
+          item_read_imp      uvm_analysis_port                 -     @5018            
+          rsp_port           uvm_analysis_port                 -     @5008            
+          seq_item_port      uvm_seq_item_pull_port            -     @4998            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @5028            
+          rsp_export         uvm_analysis_export               -     @5037            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5155            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @5341            
+          item_read_imp      uvm_analysis_port                 -     @5370            
+          rsp_port           uvm_analysis_port                 -     @5360            
+          seq_item_port      uvm_seq_item_pull_port            -     @5350            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @5380            
+          rsp_export         uvm_analysis_export               -     @5389            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5507            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @5693            
+          item_read_imp      uvm_analysis_port                 -     @5722            
+          rsp_port           uvm_analysis_port                 -     @5712            
+          seq_item_port      uvm_seq_item_pull_port            -     @5702            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @5732            
+          rsp_export         uvm_analysis_export               -     @5741            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5859            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @5165            
+          item_read_imp      uvm_analysis_port                 -     @5194            
+          rsp_port           uvm_analysis_port                 -     @5184            
+          seq_item_port      uvm_seq_item_pull_port            -     @5174            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @5204            
+          rsp_export         uvm_analysis_export               -     @5213            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5331            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @4741            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @4810            
+        ar_imp               uvm_analysis_imp_ar               -     @4780            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @4800            
+        aw_imp               uvm_analysis_imp_aw               -     @4750            
+        b_imp                uvm_analysis_imp_b                -     @4770            
+        item_rtr_port        uvm_analysis_port                 -     @4830            
+        item_wtr_port        uvm_analysis_port                 -     @4820            
+        r_imp                uvm_analysis_imp_r                -     @4790            
+        w_imp                uvm_analysis_imp_w                -     @4760            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @4849            
+        rsp_export           uvm_analysis_export               -     @4858            
+        seq_item_export      uvm_seq_item_pull_imp             -     @4976            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @401             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @439             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_axi_2         uvm_env                           -     @472             
+      item_rtr_port          uvm_analysis_port                 -     @491             
+      item_wtr_port          uvm_analysis_port                 -     @481             
+      monitor                uvm_monitor                       -     @5940            
+        item_ar2r_port       uvm_analysis_port                 -     @6009            
+        item_ar_port         uvm_analysis_port                 -     @5979            
+        item_aw2b_port       uvm_analysis_port                 -     @5999            
+        item_aw_port         uvm_analysis_port                 -     @5949            
+        item_b_port          uvm_analysis_port                 -     @5969            
+        item_r_port          uvm_analysis_port                 -     @5989            
+        item_w_port          uvm_analysis_port                 -     @5959            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @6118            
+        ardrv                uvm_driver #(REQ,RSP)             -     @6795            
+          item_read_imp      uvm_analysis_port                 -     @6824            
+          rsp_port           uvm_analysis_port                 -     @6814            
+          seq_item_port      uvm_seq_item_pull_port            -     @6804            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @6834            
+          rsp_export         uvm_analysis_export               -     @6843            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6961            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @6267            
+          item_read_imp      uvm_analysis_port                 -     @6296            
+          rsp_port           uvm_analysis_port                 -     @6286            
+          seq_item_port      uvm_seq_item_pull_port            -     @6276            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @6306            
+          rsp_export         uvm_analysis_export               -     @6315            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6433            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @6619            
+          item_read_imp      uvm_analysis_port                 -     @6648            
+          rsp_port           uvm_analysis_port                 -     @6638            
+          seq_item_port      uvm_seq_item_pull_port            -     @6628            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @6658            
+          rsp_export         uvm_analysis_export               -     @6667            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6785            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @6971            
+          item_read_imp      uvm_analysis_port                 -     @7000            
+          rsp_port           uvm_analysis_port                 -     @6990            
+          seq_item_port      uvm_seq_item_pull_port            -     @6980            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @7010            
+          rsp_export         uvm_analysis_export               -     @7019            
+          seq_item_export    uvm_seq_item_pull_imp             -     @7137            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @6443            
+          item_read_imp      uvm_analysis_port                 -     @6472            
+          rsp_port           uvm_analysis_port                 -     @6462            
+          seq_item_port      uvm_seq_item_pull_port            -     @6452            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @6482            
+          rsp_export         uvm_analysis_export               -     @6491            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6609            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @6019            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @6088            
+        ar_imp               uvm_analysis_imp_ar               -     @6058            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @6078            
+        aw_imp               uvm_analysis_imp_aw               -     @6028            
+        b_imp                uvm_analysis_imp_b                -     @6048            
+        item_rtr_port        uvm_analysis_port                 -     @6108            
+        item_wtr_port        uvm_analysis_port                 -     @6098            
+        r_imp                uvm_analysis_imp_r                -     @6068            
+        w_imp                uvm_analysis_imp_w                -     @6038            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @6127            
+        rsp_export           uvm_analysis_export               -     @6136            
+        seq_item_export      uvm_seq_item_pull_imp             -     @6254            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @402             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @470             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    forward_virtual_sqr      forward_virtual_sequencer         -     @685             
+      rsp_export             uvm_analysis_export               -     @694             
+      seq_item_export        uvm_seq_item_pull_imp             -     @812             
+      arbitration_queue      array                             0     -                
+      lock_queue             array                             0     -                
+      num_last_reqs          integral                          32    'd1              
+      num_last_rsps          integral                          32    'd1              
+    refm                     forward_reference_model           -     @563             
+      trans_num_idx          integral                          32    'h0              
+    subsys_mon               forward_subsystem_monitor         -     @576             
+      axi_0_rtr_imp          uvm_analysis_imp_axi_rtr_axi_0    -     @595             
+      axi_0_wtr_imp          uvm_analysis_imp_axi_wtr_axi_0    -     @585             
+      axi_1_rtr_imp          uvm_analysis_imp_axi_rtr_axi_1    -     @615             
+      axi_1_wtr_imp          uvm_analysis_imp_axi_wtr_axi_1    -     @605             
+      axi_2_rtr_imp          uvm_analysis_imp_axi_rtr_axi_2    -     @635             
+      axi_2_wtr_imp          uvm_analysis_imp_axi_wtr_axi_2    -     @625             
+      control_rtr_imp        uvm_analysis_imp_axi_rtr_control  -     @655             
+      control_wtr_imp        uvm_analysis_imp_axi_wtr_control  -     @645             
+      ctrl_rtr_imp           uvm_analysis_imp_axi_rtr_ctrl     -     @675             
+      ctrl_wtr_imp           uvm_analysis_imp_axi_wtr_ctrl     -     @665             
+      scbd                   forward_scoreboard                -     @7225            
+        refm                 forward_reference_model           -     @563             
+          trans_num_idx      integral                          32    'h0              
+    refm                     forward_reference_model           -     @563             
+    forward_virtual_sqr      forward_virtual_sequencer         -     @685             
+    forward_cfg              forward_config                    -     @399             
+      axi_0_cfg              axi_cfg                           -     @400             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @405             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      axi_1_cfg              axi_cfg                           -     @401             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @439             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      axi_2_cfg              axi_cfg                           -     @402             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency                       -     @470             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      control_cfg            axi_cfg                           -     @403             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @501             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      ctrl_cfg               axi_cfg                           -     @404             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @532             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      check_ena              integral                          32    'h0              
+      cover_ena              integral                          32    'h0              
+--------------------------------------------------------------------------------------
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [0.00%] @ "110000"
+// RTL Simulation : 1 / 1 [100.00%] @ "13530000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 13558 ns : File "/opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+## quit
+INFO: xsimkernel Simulation Memory Usage: 427604 KB (Peak: 476748 KB), Simulation CPU Usage: 1730 ms
+INFO: [Common 17-206] Exiting xsim at Sat Jun 27 10:01:10 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+CSIM_PASS
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:35; Allocated memory: 12.570 MB.
+INFO: [HLS 200-1510] Running: close_project 
+== HLS done: vec_add (toCosim) ==
+INFO: [HLS 200-112] Total CPU user time: 101.27 seconds. Total CPU system time: 2.87 seconds. Total elapsed time: 61.14 seconds; peak allocated memory: 413.367 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 1s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+report -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/hida/vec_add/hls/reports/forward_csynth.rpt
+[harness] row: ok,hida,vec_add,...,PASS,PASS,1968,1872,7988,8096,16,2,0

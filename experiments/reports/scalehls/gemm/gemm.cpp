@@ -124,8 +124,8 @@ void forward_node5(
 }
 
 void forward_node0(
-  float v44[48][64],
-  float v45[32][48],
+  float v44[32][48],
+  float v45[48][64],
   float v46[32][64],
   float v47[32][64]
 ) {	// L63
@@ -144,8 +144,8 @@ void forward_node0(
     #pragma HLS resource variable=v54 core=ram_t2p_bram
 
     forward_node5(v46, v54, v50, v49);	// L71
-    forward_node4(v45, v53, v50, v51);	// L72
-    forward_node3(v44, v52, v51, v49);	// L73
+    forward_node4(v44, v53, v50, v51);	// L72
+    forward_node3(v45, v52, v51, v49);	// L73
     float v55[2][2];	// L74
     #pragma HLS resource variable=v55 core=ram_t2p_bram
 
@@ -176,6 +176,6 @@ void forward(
   #pragma HLS interface ap_memory port=v56
   #pragma HLS stable variable=v56
 
-  forward_node0(v57, v56, v58, v59);	// L89
+  forward_node0(v56, v57, v58, v59);	// L89
 }
 

@@ -7,6 +7,6 @@
 [bridge_check] moe: allclose=True max_abs_err=0.000e+00 shape=(4, 16)
 ### golden data
 [gen_inputs] moe: 2 inputs, 6 weights, out[4, 16]
-### allo from_pytorch (mode=csim|csyn)
+### allo from_pytorch (mode=csim|csyn|cosim)
 IMPORT_FAIL RuntimeError: 'len' is not supported in symbolic tracing by default. If you want this call to be recorded, please call torch.fx.wrap('len') at module scope
 [harness] row: import-fail,allo,moe,...,NA,NA,NA,NA,NA,NA,NA,NA,NA

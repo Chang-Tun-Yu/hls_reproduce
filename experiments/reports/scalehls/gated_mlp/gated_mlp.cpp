@@ -107,12 +107,12 @@ void forward_node4(
 }
 
 void forward_node0(
-  float v38[48][32],
-  float v39[4][48],
+  float v38[4][48],
+  float v39[48][32],
   float v40[4][32],
   float v41[4][32]
 ) {	// L58
-  #pragma HLS resource variable=v39 core=ram_t2p_bram
+  #pragma HLS resource variable=v38 core=ram_t2p_bram
 
   for (int v42 = 0; v42 < 768; v42 += 1) {	// L59
     #pragma HLS dataflow
@@ -126,11 +126,11 @@ void forward_node0(
     #pragma HLS resource variable=v47 core=ram_t2p_bram
 
     forward_node4(v40, v47, v44, v43);	// L65
-    forward_node3(v38, v46, v45, v43);	// L66
+    forward_node3(v39, v46, v45, v43);	// L66
     float v48[2][2];	// L67
     #pragma HLS resource variable=v48 core=ram_t2p_bram
 
-    forward_node2(v39, v46, v47, v48, v45, v44);	// L68
+    forward_node2(v38, v46, v47, v48, v45, v44);	// L68
     forward_node1(v48, v41, v44, v43);	// L69
   }
 }
@@ -160,13 +160,13 @@ void forward_node6(
     for (int v58 = 0; v58 < 2; v58 += 1) {	// L76
       for (int v59 = 0; v59 < 2; v59 += 1) {	// L77
         #pragma HLS pipeline II=1
-        float v60 = v49[v58][v57];	// L78
-        float v61 = v51[v57][v59];	// L79
-        float v62 = v52[(v58 + (v55 * 2))][(v59 + (v56 * 2))];	// L80
+        float v60 = v51[v58][v57];	// L78
+        float v61 = v49[v57][v59];	// L79
+        float v62 = v53[(v58 + (v56 * 2))][(v59 + (v55 * 2))];	// L80
         float v63 = v60 * v61;	// L81
         float v64 = v62 + v63;	// L82
-        v52[(v58 + (v55 * 2))][(v59 + (v56 * 2))] = v64;	// L83
-        float v65 = v50[(v58 + (v55 * 2))][(v59 + (v56 * 2))];	// L84
+        v53[(v58 + (v56 * 2))][(v59 + (v55 * 2))] = v64;	// L83
+        float v65 = v50[(v58 + (v56 * 2))][(v59 + (v55 * 2))];	// L84
         float v66 = -(v65);	// L85
         float v67 = exp(v66);	// L86
         float v68 = v67 + (float)1.000000;	// L87
@@ -174,7 +174,7 @@ void forward_node6(
         float v70 = v69 * v65;	// L89
         float v71 = v70 * v64;	// L90
         if ((((-v57) + (v54 * -2)) + 31) == 0) {	// L91
-          v53[(v58 + (v55 * 2))][(v59 + (v56 * 2))] = v71;	// L92
+          v52[(v58 + (v56 * 2))][(v59 + (v55 * 2))] = v71;	// L92
         }
       }
     }
@@ -243,14 +243,14 @@ void forward_node5(
 
     forward_node8(v87, v96, v93, v94);	// L124
     forward_node7(v88, v95, v94, v92);	// L125
-    forward_node6(v96, v86, v95, v90, v89, v94, v93, v92);	// L126
+    forward_node6(v95, v86, v96, v89, v90, v94, v92, v93);	// L126
   }
 }
 
 void forward_node10(
   float v97[2][2],
-  float v98[4][48],
-  float v99[2][2],
+  float v98[2][2],
+  float v99[4][48],
   float v100[4][48],
   int v101,
   int v102,
@@ -269,11 +269,11 @@ void forward_node10(
     for (int v105 = 0; v105 < 2; v105 += 1) {	// L132
       for (int v106 = 0; v106 < 2; v106 += 1) {	// L133
         #pragma HLS pipeline II=1
-        float v107 = v98[(v105 + (v102 * 2))][(v106 + (v103 * 2))];	// L134
+        float v107 = v99[(v105 + (v102 * 2))][(v106 + (v103 * 2))];	// L134
         float v108 = v100[(v105 + (v102 * 2))][(v106 + (v103 * 2))];	// L135
         float v109 = ((v104 + (v101 * 2)) == 0) ? v107 : v108;	// L136
-        float v110 = v97[v105][v104];	// L137
-        float v111 = v99[v104][v106];	// L138
+        float v110 = v98[v105][v104];	// L137
+        float v111 = v97[v104][v106];	// L138
         float v112 = v110 * v111;	// L139
         float v113 = v109 + v112;	// L140
         v100[(v105 + (v102 * 2))][(v106 + (v103 * 2))] = v113;	// L141
@@ -319,8 +319,8 @@ void forward_node12(
 }
 
 void forward_node9(
-  float v128[32][48],
-  float v129[4][32],
+  float v128[4][32],
+  float v129[32][48],
   float v130[4][48],
   float v131[4][48]
 ) {	// L165
@@ -339,9 +339,9 @@ void forward_node9(
     float v137[2][2];	// L171
     #pragma HLS resource variable=v137 core=ram_t2p_bram
 
-    forward_node12(v129, v137, v134, v135);	// L172
-    forward_node11(v128, v136, v135, v133);	// L173
-    forward_node10(v137, v130, v136, v131, v135, v134, v133);	// L174
+    forward_node12(v128, v137, v134, v135);	// L172
+    forward_node11(v129, v136, v135, v133);	// L173
+    forward_node10(v136, v137, v130, v131, v135, v134, v133);	// L174
   }
 }
 
@@ -383,11 +383,11 @@ void forward(
   float v153[4][48];	// L194
   #pragma HLS resource variable=v153 core=ram_t2p_bram
 
-  forward_node9(v142, v139, v152, v153);	// L195
+  forward_node9(v139, v142, v152, v153);	// L195
   float v154[4][48];	// L196
   #pragma HLS resource variable=v154 core=ram_t2p_bram
 
   forward_node5(v153, v138, v143, v154, v152);	// L197
-  forward_node0(v144, v154, v140, v141);	// L198
+  forward_node0(v154, v144, v140, v141);	// L198
 }
 

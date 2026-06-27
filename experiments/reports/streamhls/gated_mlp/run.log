@@ -1,0 +1,1250 @@
+[streamhls] env ready:
+  python : /home/ubuntu/miniconda3/envs/streamhls/bin/python
+  ampl   : /home/ubuntu/miniconda3/envs/ampl/lib/python3.11/site-packages/ampl_module_base/bin/ampl
+  XILINX_HLS = /opt/Xilinx/2025.2/Vitis
+  LLVM_PRJ_PATH = /home/ubuntu/install/llvm-project
+  streamhls-opt : /home/ubuntu/research/hls_reproduce/Stream-HLS/build/bin/streamhls-opt
+### bridge-check
+[bridge_check] gated_mlp: allclose=True max_abs_err=0.000e+00 shape=(4, 32)
+### generate+csim
+Model: gated_mlp
+Importing: pymodels.kernels.gated_mlp
+Saving golden results to designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/data/
+Model 'gated_mlp' successfully imported and initialized.
+MLIR to HLS for gated_mlp
+Permutation DesignSpaceSize: 6912
+Parallelization DesignSpaceSize: 680244480000000
+Total DesignSpaceSize: 4701849845760000000
+Combined solver: Combined Latency: 827
+Total DSPs: 152
+
+Time taken: 0.464510440826416 seconds
+Generated HLS for gated_mlp
+Compiling gated_mlp...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 192
+
+Running csim for gated_mlp...
+Success!
+Finished gated_mlp...
+### syn (task=toCosim)
+== run_hls: gated_mlp task=toCosim part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+
+****** vitis-run v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Sat Jun 27 09:54:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.2 6295257
+Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/scripts/hls.tcl'
+== Stream-HLS HLS: kernel=gated_mlp task=toCosim top=forward part=xcvu47p-fsvh2892-2-e period=4.0ns ==
+INFO: [HLS 200-1510] Running: open_project -reset hls_gated_mlp 
+WARNING: [HLS 200-2182] The 'hls_gated_mlp' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Opening and resetting solution '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp'.
+INFO: [HLS 200-1510] Running: set_top forward 
+INFO: [HLS 200-1510] Running: add_files /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src/gated_mlp.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src 
+INFO: [HLS 200-10] Adding design file '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src/gated_mlp.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src/gated_mlp_tb.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src 
+INFO: [HLS 200-10] Adding test bench file '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/src/gated_mlp_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution -reset -flow_target vivado solution1 
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
+INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
+INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations 
+INFO: [XFORM 203-1172] Optimizing floating point zeros and discarding its signedness.
+INFO: [XFORM 203-1176] Optimizing floating point comparison without checking NaN.
+INFO: [XFORM 203-1173] Reordering floating point operations aggressively.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../src/gated_mlp_tb.cpp in debug mode
+   Compiling ../../../../src/gated_mlp.cpp in debug mode
+   Generating csim.exe
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 192
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.000 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.75 seconds. CPU system time: 0.06 seconds. Elapsed time: 1.82 seconds; current allocated memory: 231.945 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'src/gated_mlp.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.1 seconds. CPU system time: 0.49 seconds. Elapsed time: 12.6 seconds; current allocated memory: 238.734 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 1,101 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,631 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 815 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 774 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 764 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 2,817 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,010 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,010 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,010 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,062 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,062 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,042 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,042 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,042 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,230 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,275 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-291] Loop 'loop2' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:27:14)
+INFO: [HLS 214-291] Loop 'loop3' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:28:16)
+INFO: [HLS 214-291] Loop 'loop7' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:59:16)
+INFO: [HLS 214-291] Loop 'loop8' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:60:18)
+INFO: [HLS 214-291] Loop 'loop9' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:61:20)
+INFO: [HLS 214-291] Loop 'loop12' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:103:15)
+INFO: [HLS 214-291] Loop 'loop13' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:104:17)
+INFO: [HLS 214-291] Loop 'loop16' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:124:15)
+INFO: [HLS 214-291] Loop 'loop17' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:125:17)
+INFO: [HLS 214-291] Loop 'loop21' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:162:17)
+INFO: [HLS 214-291] Loop 'loop22' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:163:19)
+INFO: [HLS 214-291] Loop 'loop23' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:164:21)
+INFO: [HLS 214-291] Loop 'loop26' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:202:15)
+INFO: [HLS 214-291] Loop 'loop27' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:203:17)
+INFO: [HLS 214-291] Loop 'loop31' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:233:17)
+INFO: [HLS 214-291] Loop 'loop32' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:234:19)
+INFO: [HLS 214-291] Loop 'loop33' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:235:21)
+INFO: [HLS 214-291] Loop 'loop36' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:273:15)
+INFO: [HLS 214-291] Loop 'loop37' is marked as complete unroll implied by the pipeline pragma (src/gated_mlp.cpp:274:17)
+INFO: [HLS 214-186] Unrolling loop 'loop2' (src/gated_mlp.cpp:27:14) in function 'node0' completely with a factor of 1 (src/gated_mlp.cpp:20:0)
+INFO: [HLS 214-186] Unrolling loop 'loop3' (src/gated_mlp.cpp:28:16) in function 'node0' completely with a factor of 2 (src/gated_mlp.cpp:20:0)
+INFO: [HLS 214-186] Unrolling loop 'loop7' (src/gated_mlp.cpp:59:16) in function 'node1' completely with a factor of 4 (src/gated_mlp.cpp:43:0)
+INFO: [HLS 214-186] Unrolling loop 'loop8' (src/gated_mlp.cpp:60:18) in function 'node1' completely with a factor of 1 (src/gated_mlp.cpp:43:0)
+INFO: [HLS 214-186] Unrolling loop 'loop9' (src/gated_mlp.cpp:61:20) in function 'node1' completely with a factor of 2 (src/gated_mlp.cpp:43:0)
+INFO: [HLS 214-186] Unrolling loop 'loop12' (src/gated_mlp.cpp:103:15) in function 'node2' completely with a factor of 4 (src/gated_mlp.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'loop13' (src/gated_mlp.cpp:104:17) in function 'node2' completely with a factor of 2 (src/gated_mlp.cpp:95:0)
+INFO: [HLS 214-186] Unrolling loop 'loop16' (src/gated_mlp.cpp:124:15) in function 'node3' completely with a factor of 4 (src/gated_mlp.cpp:119:0)
+INFO: [HLS 214-186] Unrolling loop 'loop17' (src/gated_mlp.cpp:125:17) in function 'node3' completely with a factor of 1 (src/gated_mlp.cpp:119:0)
+INFO: [HLS 214-186] Unrolling loop 'loop21' (src/gated_mlp.cpp:162:17) in function 'node4' completely with a factor of 4 (src/gated_mlp.cpp:147:0)
+INFO: [HLS 214-186] Unrolling loop 'loop22' (src/gated_mlp.cpp:163:19) in function 'node4' completely with a factor of 2 (src/gated_mlp.cpp:147:0)
+INFO: [HLS 214-186] Unrolling loop 'loop23' (src/gated_mlp.cpp:164:21) in function 'node4' completely with a factor of 1 (src/gated_mlp.cpp:147:0)
+INFO: [HLS 214-186] Unrolling loop 'loop26' (src/gated_mlp.cpp:202:15) in function 'node5' completely with a factor of 4 (src/gated_mlp.cpp:194:0)
+INFO: [HLS 214-186] Unrolling loop 'loop27' (src/gated_mlp.cpp:203:17) in function 'node5' completely with a factor of 2 (src/gated_mlp.cpp:194:0)
+INFO: [HLS 214-186] Unrolling loop 'loop31' (src/gated_mlp.cpp:233:17) in function 'node6' completely with a factor of 4 (src/gated_mlp.cpp:218:0)
+INFO: [HLS 214-186] Unrolling loop 'loop32' (src/gated_mlp.cpp:234:19) in function 'node6' completely with a factor of 2 (src/gated_mlp.cpp:218:0)
+INFO: [HLS 214-186] Unrolling loop 'loop33' (src/gated_mlp.cpp:235:21) in function 'node6' completely with a factor of 1 (src/gated_mlp.cpp:218:0)
+INFO: [HLS 214-186] Unrolling loop 'loop36' (src/gated_mlp.cpp:273:15) in function 'node7' completely with a factor of 4 (src/gated_mlp.cpp:265:0)
+INFO: [HLS 214-186] Unrolling loop 'loop37' (src/gated_mlp.cpp:274:17) in function 'node7' completely with a factor of 2 (src/gated_mlp.cpp:265:0)
+INFO: [HLS 214-248] Applying array_partition to 'v81': Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:221:9)
+INFO: [HLS 214-248] Applying array_partition to 'v82': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:224:9)
+INFO: [HLS 214-248] Applying array_partition to 'v55': Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:150:9)
+INFO: [HLS 214-248] Applying array_partition to 'v56': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:153:9)
+INFO: [HLS 214-248] Applying array_partition to 'v11': Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:44:9)
+INFO: [HLS 214-248] Applying array_partition to 'v12': Cyclic partitioning with factor 4 on dimension 1. Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:47:9)
+INFO: [HLS 214-248] Applying array_partition to 'v13': Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:51:9)
+INFO: [HLS 214-248] Applying array_partition to 'v108': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:305:22)
+INFO: [HLS 214-248] Applying array_partition to 'v109': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:307:22)
+INFO: [HLS 214-248] Applying array_partition to 'v110': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:309:22)
+INFO: [HLS 214-248] Applying array_partition to 'v111': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:311:22)
+INFO: [HLS 214-248] Applying array_partition to 'v112': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:313:22)
+INFO: [HLS 214-248] Applying array_partition to 'v113': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:315:22)
+INFO: [HLS 214-248] Applying array_partition to 'v114': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/gated_mlp.cpp:317:22)
+INFO: [HLS 214-248] Applying array_partition to 'v103': Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-248] Applying array_partition to 'v104': Cyclic partitioning with factor 4 on dimension 1. Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-248] Applying array_partition to 'v105': Cyclic partitioning with factor 4 on dimension 1. Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-248] Applying array_partition to 'v106': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 4 on dimension 2. (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-248] Applying array_partition to 'v107': Cyclic partitioning with factor 2 on dimension 2. (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'loop4'. (src/gated_mlp.cpp:54:10)
+INFO: [HLS 214-480] Find two read processes sharing ports on memory 'v103_0' in dataflow function 'forward' (src/gated_mlp.cpp:290:0)
+INFO: [HLS 214-480] Find two read processes sharing ports on memory 'v103_1' in dataflow function 'forward' (src/gated_mlp.cpp:290:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.1 seconds. CPU system time: 0.23 seconds. Elapsed time: 6.73 seconds; current allocated memory: 248.426 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 248.426 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 249.387 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 251.543 MB.
+INFO: [HLS 200-778] Automatically marking array 'v103_0' as shared between two reader processes.
+INFO: [HLS 200-755] Binding port 0 of memory 'v103_0' to function 'node6' (src/gated_mlp.cpp:221:15) 
+INFO: [HLS 200-755] Binding port 1 of memory 'v103_0' to function 'node4' (src/gated_mlp.cpp:150:15) 
+INFO: [HLS 200-778] Automatically marking array 'v103_1' as shared between two reader processes.
+INFO: [HLS 200-755] Binding port 0 of memory 'v103_1' to function 'node6' (src/gated_mlp.cpp:221:15) 
+INFO: [HLS 200-755] Binding port 1 of memory 'v103_1' to function 'node4' (src/gated_mlp.cpp:150:15) 
+INFO: [XFORM 203-712] Applying dataflow to function 'forward' (src/gated_mlp.cpp:284:1), detected/extracted 8 process function(s): 
+	 'node7'
+	 'node6'
+	 'node5'
+	 'node4'
+	 'node3'
+	 'node2'
+	 'node1'
+	 'node0'.
+INFO: [XFORM 203-11] Balancing expressions in function 'node1' (src/gated_mlp.cpp:44:14)...8 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 274.625 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop34'(src/gated_mlp.cpp:269:11) and 'loop35'(src/gated_mlp.cpp:270:13) in function 'node7' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop29'(src/gated_mlp.cpp:229:13) and 'loop30'(src/gated_mlp.cpp:230:15) in function 'node6' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop28'(src/gated_mlp.cpp:228:11) and 'loop29'(src/gated_mlp.cpp:229:13) in function 'node6' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop24'(src/gated_mlp.cpp:198:11) and 'loop25'(src/gated_mlp.cpp:199:13) in function 'node5' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop19'(src/gated_mlp.cpp:158:13) and 'loop20'(src/gated_mlp.cpp:159:15) in function 'node4' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop18'(src/gated_mlp.cpp:157:11) and 'loop19'(src/gated_mlp.cpp:158:13) in function 'node4' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop10'(src/gated_mlp.cpp:99:11) and 'loop11'(src/gated_mlp.cpp:100:13) in function 'node2' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop5'(src/gated_mlp.cpp:55:12) and 'loop6'(src/gated_mlp.cpp:56:14) in function 'node1' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'loop0'(src/gated_mlp.cpp:23:10) and 'loop1'(src/gated_mlp.cpp:24:12) in function 'node0' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop34' (src/gated_mlp.cpp:269:11) in function 'node7'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop29' (src/gated_mlp.cpp:229:13) in function 'node6'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop28' (src/gated_mlp.cpp:228:11) in function 'node6'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop24' (src/gated_mlp.cpp:198:11) in function 'node5'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop19' (src/gated_mlp.cpp:158:13) in function 'node4'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop18' (src/gated_mlp.cpp:157:11) in function 'node4'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop14' (src/gated_mlp.cpp:120:11) in function 'node3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop10' (src/gated_mlp.cpp:99:11) in function 'node2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop5' (src/gated_mlp.cpp:55:12) in function 'node1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'loop0' (src/gated_mlp.cpp:23:10) in function 'node0'.
+INFO: [HLS 200-634] Sharing array v103_0 among processes node6 and node4
+INFO: [HLS 200-634] Sharing array v103_1 among processes node6 and node4
+WARNING: [HLS 200-1449] Process node6 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+WARNING: [HLS 200-1449] Process node4 has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 354.992 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'forward' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop34_loop35'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'loop34_loop35'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 356.891 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 356.891 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop28_loop29_loop30'.
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v94', src/gated_mlp.cpp:247) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop28_loop29_loop30''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v94', src/gated_mlp.cpp:247) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop28_loop29_loop30''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v94', src/gated_mlp.cpp:247) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop28_loop29_loop30''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v94', src/gated_mlp.cpp:247) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop28_loop29_loop30''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 16, loop 'loop28_loop29_loop30'
+WARNING: [HLS 200-871] Estimated clock period (30.745 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'node6' consists of the following:
+	'fadd' operation 32 bit ('v94', src/gated_mlp.cpp:247) [175]  (30.745 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0 seconds. Elapsed time: 0.13 seconds; current allocated memory: 360.777 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 360.777 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop24_loop25'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'loop24_loop25'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 360.777 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 360.777 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop18_loop19_loop20'.
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v68', src/gated_mlp.cpp:176) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop18_loop19_loop20''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v68', src/gated_mlp.cpp:176) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop18_loop19_loop20''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v68', src/gated_mlp.cpp:176) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop18_loop19_loop20''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v68', src/gated_mlp.cpp:176) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'loop18_loop19_loop20''.
+Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 16, loop 'loop18_loop19_loop20'
+WARNING: [HLS 200-871] Estimated clock period (30.745 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'node4' consists of the following:
+	'fadd' operation 32 bit ('v68', src/gated_mlp.cpp:176) [175]  (30.745 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 363.535 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 363.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop14_loop15'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 34, loop 'loop14_loop15'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 363.535 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 363.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop10_loop11'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'loop10_loop11'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 363.547 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 363.547 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node1_Pipeline_loop5_loop6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop5_loop6'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 30, loop 'loop5_loop6'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 366.562 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 366.562 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 366.562 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.562 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'node0' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'loop0_loop1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'loop0_loop1'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 366.562 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 366.562 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO start_for_node1_U0 (from node2_U0 to node1_U0) to 4 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.391 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.391 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node7' pipeline 'loop34_loop35' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node6' pipeline 'loop28_loop29_loop30' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node6'.
+INFO: [RTMG 210-278] Implementing memory 'forward_node6_v81_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'forward_node6_v82_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 371.461 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node5' pipeline 'loop24_loop25' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 377.188 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node4' pipeline 'loop18_loop19_loop20' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 379.656 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node3' pipeline 'loop14_loop15' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fexp_32ns_32ns_32_10_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'frecip_32ns_32ns_32_11_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 385.609 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node2' pipeline 'loop10_loop11' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 388.078 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node1_Pipeline_loop5_loop6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'node1_Pipeline_loop5_loop6' pipeline 'loop5_loop6' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node1_Pipeline_loop5_loop6'.
+INFO: [RTMG 210-278] Implementing memory 'forward_node1_Pipeline_loop5_loop6_v11_1_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 392.242 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 397.426 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'node0' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'node0'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 397.996 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v103_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v103_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_0_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_0_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_1_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_1_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_2_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_2_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_3_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v104_3_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_0_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_0_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_1_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_1_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_2_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_2_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_3_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v105_3_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_0_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_0_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_0_2' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_0_3' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_1_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_1_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_1_2' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v106_1_3' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v107_0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v107_1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_1_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_2_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_3_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_4_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_5_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_6_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v114_7_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v113_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v113_1_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v113_2_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v113_3_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_1_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_2_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_3_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_4_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_5_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_6_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v112_7_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v111_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v111_1_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v111_2_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v111_3_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v110_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v110_1_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v110_2_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v110_3_U(forward_fifo_w32_d48_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_1_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_2_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_3_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_4_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_5_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_6_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v109_7_U(forward_fifo_w32_d192_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v108_U(forward_fifo_w32_d64_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'v108_1_U(forward_fifo_w32_d64_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_node3_U0_U(forward_start_for_node3_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_node1_U0_U(forward_start_for_node1_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_node0_U0_U(forward_start_for_node0_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 401.086 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 406.176 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.73 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.74 seconds; current allocated memory: 421.617 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for forward.
+INFO: [VLOG 209-307] Generating Verilog RTL for forward.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 32.53 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:23; Allocated memory: 190.008 MB.
+INFO: [HLS 200-1510] Running: cosim_design 
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/opt/Xilinx/2025.2/Vitis/lnx64/tools/clang-16/bin/clang++"
+   Compiling apatb_forward.cpp
+   Compiling gated_mlp.cpp_pre.cpp.tb.cpp
+   Compiling gated_mlp_tb.cpp_pre.cpp.tb.cpp
+   Compiling apatb_forward_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls
+INFO [HLS SIM]: The maximum depth reached by any hls::stream() instance in the design is 192
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged writeonly
+pdir_merged writeonly
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 09:55:12 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_vivado_gen_ip.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fexp_32ns_32ns_32_10_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fexp_32ns_32ns_32_10_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_frecip_32ns_32ns_32_11_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_frecip_32ns_32ns_32_11_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+INFO: [Common 17-206] Exiting Vivado at Sat Jun 27 09:55:15 2026...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_forward_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj forward.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_21 -L floating_point_v7_0_26 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./svtb -i ./file_agent -i ./forward_subsystem -s forward 
+Multi-threading is on. Using 6 slave threads.
+Determining compilation order of HDL files.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_forward_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_2_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_0_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_0_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_3_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_3_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fifo_w32_d64_A.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d64_A
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d64_A_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_1_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_1_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_0_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_0_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_0_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node6_v82_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node6_v82_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fmul_32ns_32ns_32_4_max_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fmul_32ns_32ns_32_4_max_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fifo_w32_d48_A.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d48_A
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d48_A_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node1_Pipeline_loop5_loop6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node1_Pipeline_loop5_loop6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fadd_32ns_32ns_32_1_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fadd_32ns_32ns_32_1_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_0_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node6.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node6
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_3_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_3_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_start_for_node1_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_start_for_node1_U0
+INFO: [VRFC 10-311] analyzing module forward_start_for_node1_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_flow_control_loop_pipe.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_flow_control_loop_pipe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v103_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v103_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v103_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v103_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_start_for_node3_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_start_for_node3_U0
+INFO: [VRFC 10-311] analyzing module forward_start_for_node3_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_1_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_1_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_2_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_2_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fexp_32ns_32ns_32_10_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fexp_32ns_32ns_32_10_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_0_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_0_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_frecip_32ns_32ns_32_11_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_frecip_32ns_32ns_32_11_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_3_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_3_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v107_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v107_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node6_v81_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node6_v81_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_start_for_node0_U0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_start_for_node0_U0
+INFO: [VRFC 10-311] analyzing module forward_start_for_node0_U0_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v107_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v107_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node7.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node7
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_2_0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_2_0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fadd_32ns_32ns_32_7_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fadd_32ns_32ns_32_7_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_0_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_0_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node1_Pipeline_loop5_loop6_v11_1_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node1_Pipeline_loop5_loop6_v11_1_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_node2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_node2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_0_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_0_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_1_3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_1_3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v105_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v105_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v104_3_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v104_3_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/AESL_automem_v106_0_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v106_0_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_fifo_w32_d192_A.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d192_A
+INFO: [VRFC 10-311] analyzing module forward_fifo_w32_d192_A_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/forward_subsystem/forward_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/ip/xil_defaultlib/forward_fexp_32ns_32ns_32_10_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fexp_32ns_32ns_32_10_full_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/ip/xil_defaultlib/forward_fadd_32ns_32ns_32_1_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/ip/xil_defaultlib/forward_fadd_32ns_32ns_32_7_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fadd_32ns_32ns_32_7_full_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/ip/xil_defaultlib/forward_frecip_32ns_32ns_32_11_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_frecip_32ns_32ns_32_11_full_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/hls_gated_mlp/solution1/sim/verilog/ip/xil_defaultlib/forward_fmul_32ns_32ns_32_4_max_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_viv_comp
+Compiling package xbip_utils_v3_0_15.xbip_utils_v3_0_15_pkg
+Compiling package axi_utils_v2_0_11.axi_utils_v2_0_11_pkg
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_consts
+Compiling package ieee.math_real
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_exp_table...
+Compiling package mult_gen_v12_0_24.mult_gen_v12_0_24_pkg
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_pkg
+Compiling package floating_point_v7_1_21.flt_utils
+Compiling package xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv_comp
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package floating_point_v7_1_21.flt_recipsqrt_sp_sqrt_r_rom
+Compiling package mult_gen_v12_0_24.dsp_pkg
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.forward_subsystem_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.forward_flow_control_loop_pipe
+Compiling module xil_defaultlib.forward_node7
+Compiling module xil_defaultlib.forward_node6_v81_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.forward_node6_v82_RAM_AUTO_1R1W
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=16,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [delay_default]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=48,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=13)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=27)\]
+Compiling architecture synth of entity floating_point_v7_1_21.align_add_dsp48e1_sgl [\align_add_dsp48e1_sgl(c_xdevice...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000001111...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000000000...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=27,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=5,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.lead_zero_encode_shift [\lead_zero_encode_shift(ab_fw=24...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0)\]
+Compiling architecture lut6_v of entity unisim.LUT6 [\LUT6(init="11111110010101001011...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00010001010111110000...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11101110101000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(adreg=0,alumodereg=0,ca...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,c_wi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.norm_and_round_dsp48e1_sgl [\norm_and_round_dsp48e1_sgl(c_mu...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="10011001100110011001...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11111111000000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=2)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=10)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture fdre_v of entity unisim.FDRE [fdre_default]
+Compiling architecture fde_v of entity unisim.FDE [fde_default]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(fast_input=true)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare [\compare(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=3,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=3,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0,fast_input=true)...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=12,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_exp_sp [\flt_add_exp_sp(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="vir...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_dsp [\flt_add_dsp(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add [\flt_add(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32,length=0)\]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fadd_32ns_32ns_32_7_full_dsp_1_ip_arch of entity xil_defaultlib.forward_fadd_32ns_32ns_32_7_full_dsp_1_ip [forward_fadd_32ns_32ns_32_7_full...]
+Compiling module xil_defaultlib.forward_fadd_32ns_32ns_32_7_full...
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0,fast_in...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=13,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.align_add_dsp48e1_sgl [\align_add_dsp48e1_sgl(c_xdevice...]
+Compiling architecture rtl of entity floating_point_v7_1_21.lead_zero_encode_shift [\lead_zero_encode_shift(ab_fw=24...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,c_wi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.norm_and_round_dsp48e1_sgl [\norm_and_round_dsp48e1_sgl(c_mu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=10,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare [\compare(c_xdevicefamily="virtex...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_exp_sp [\flt_add_exp_sp(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="vir...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_dsp [\flt_add_dsp(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add [\flt_add(c_xdevicefamily="virtex...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fadd_32ns_32ns_32_1_full_dsp_1_ip_arch of entity xil_defaultlib.forward_fadd_32ns_32ns_32_1_full_dsp_1_ip [forward_fadd_32ns_32ns_32_1_full...]
+Compiling module xil_defaultlib.forward_fadd_32ns_32ns_32_1_full...
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=17,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_21.fix_mult_dsp48e1_sgl [\fix_mult_dsp48e1_sgl(registers=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.fix_mult [\fix_mult(c_xdevicefamily="virte...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=14,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_exp [\flt_mult_exp(c_xdevicefamily="v...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=30,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=18,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=30,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_21.flt_round_dsp_opt_full [\flt_round_dsp_opt_full(c_xdevic...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_round [\flt_mult_round(c_xdevicefamily=...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op_lat [\flt_dec_op_lat(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult [\flt_mult(c_xdevicefamily="virte...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fmul_32ns_32ns_32_4_max_dsp_1_ip_arch of entity xil_defaultlib.forward_fmul_32ns_32ns_32_4_max_dsp_1_ip [forward_fmul_32ns_32ns_32_4_max_...]
+Compiling module xil_defaultlib.forward_fmul_32ns_32ns_32_4_max_...
+Compiling module xil_defaultlib.forward_node6
+Compiling module xil_defaultlib.forward_node5
+Compiling module xil_defaultlib.forward_node4
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=5)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=10,b_wi...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.delay_line [\delay_line(c_xdevicefamily="vir...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.op_resize [\op_resize(ai_width=10,bi_width=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.dsp [\dsp(c_xdevicefamily="virtexuplu...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.mult_gen_v12_0_24_viv [\mult_gen_v12_0_24_viv(c_verbosi...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_approx [\flt_recip_approx(c_xdevicefamil...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7)\]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.op_resize [\op_resize(ai_width=8,bi_width=8...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.dsp [\dsp(c_xdevicefamily="virtexuplu...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.mult_gen_v12_0_24_viv [\mult_gen_v12_0_24_viv(c_verbosi...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_nr [\flt_recip_nr(c_xdevicefamily="v...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23,length=3)\]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.delay_line [\delay_line(c_xdevicefamily="vir...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.delay_line [\delay_line(c_xdevicefamily="vir...]
+Compiling architecture dsp48e2_v of entity unisim.DSP48E2 [\DSP48E2(alumodereg=0,carryinreg...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.op_resize [\op_resize(ai_width=25,bi_width=...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.dsp [\dsp(c_xdevicefamily="virtexuplu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=34)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=34,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.multadd [\multadd(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_reduction_calc [\flt_recip_reduction_calc(c_xdev...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.op_resize [\op_resize(ai_width=9,bi_width=8...]
+Compiling architecture xilinx of entity mult_gen_v12_0_24.dsp [\dsp(c_xdevicefamily="virtexuplu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=17)\]
+Compiling architecture synth of entity floating_point_v7_1_21.multadd [\multadd(c_xdevicefamily="virtex...]
+Compiling architecture dsp48e2_v of entity unisim.DSP48E2 [\DSP48E2(adreg=0,alumodereg=0,ca...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e2_wrapper [\dsp48e2_wrapper(a_width=27,b_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=22)\]
+Compiling architecture synth of entity floating_point_v7_1_21.multadd [\multadd(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=2)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e2_wrapper [\dsp48e2_wrapper(a_width=27,b_wi...]
+Compiling architecture synth of entity floating_point_v7_1_21.multadd [\multadd(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=22,length=3)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_eval [\flt_recip_eval(c_xdevicefamily=...]
+Compiling architecture dsp48e2_v of entity unisim.DSP48E2 [\DSP48E2(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e2_wrapper [\dsp48e2_wrapper(a_width=27,b_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=37,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=38,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.multadd [\multadd(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_postprocess [\flt_recip_postprocess(c_xdevice...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=8)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=7,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=7,fast_input=true)...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_specialcase [\flt_recip_specialcase(c_xdevice...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip_recomb [\flt_recip_recomb(c_xdevicefamil...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_recip [\flt_recip(c_xdevicefamily="virt...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_frecip_32ns_32ns_32_11_full_dsp_1_ip_arch of entity xil_defaultlib.forward_frecip_32ns_32ns_32_11_full_dsp_1_ip [forward_frecip_32ns_32ns_32_11_f...]
+Compiling module xil_defaultlib.forward_frecip_32ns_32ns_32_11_f...
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,alumodereg=0...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=43,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=17,b_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=6)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=6,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=7)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_exp_specialcase [\flt_exp_specialcase(c_xdevicefa...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="ki...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(a_fw=24,op_delay...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay_s [\delay_s(width=10,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay_s [\delay_s(width=9,length=0)\]
+Compiling architecture muxf7_v of entity unisim.MUXF7 [muxf7_default]
+Compiling architecture muxf8_v of entity unisim.MUXF8 [muxf8_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=16)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=6,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.zero_det_sel [\zero_det_sel(c_xdevicefamily="v...]
+Compiling architecture rtl of entity floating_point_v7_1_21.shift_msb_first [\shift_msb_first(a_width=24,resu...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=36,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_to_fix_conv [\flt_to_fix_conv(c_xdevicefamily...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=30,b_wi...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_log_addsub [\flt_log_addsub(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=5)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_exp_ccm [\flt_exp_ccm(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_log_addsub [\flt_log_addsub(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_log_addsub [\flt_log_addsub(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_exp_ccm [\flt_exp_ccm(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=33,length=3)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_log_addsub [\flt_log_addsub(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_exp_e2A [\flt_exp_e2A(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_exp_e2zmzm1 [\flt_exp_e2zmzm1(c_xdevicefamily...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=4)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=3)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(b_width=18,c_wi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=14)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25,fast_input=true)...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_round_bit [\flt_round_bit(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.renorm_and_round_logic [\renorm_and_round_logic(c_xdevic...]
+Compiling architecture lut4_v of entity unisim.LUT4 [\LUT4(init="1100110010010110")(0...]
+Compiling architecture lut4_v of entity unisim.LUT4 [\LUT4(init="1100110000111100")(0...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=0,fast_inp...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_log_addsub [\flt_log_addsub(c_xdevicefamily=...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_ne_im [\compare_ne_im(c_xdevicefamily="...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_exp_recomb [\flt_exp_recomb(c_xdevicefamily=...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_exp [\flt_exp(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fexp_32ns_32ns_32_10_full_dsp_1_ip_arch of entity xil_defaultlib.forward_fexp_32ns_32ns_32_10_full_dsp_1_ip [forward_fexp_32ns_32ns_32_10_ful...]
+Compiling module xil_defaultlib.forward_fexp_32ns_32ns_32_10_ful...
+Compiling module xil_defaultlib.forward_node3
+Compiling module xil_defaultlib.forward_node2
+Compiling module xil_defaultlib.forward_node1_Pipeline_loop5_loo...
+Compiling module xil_defaultlib.forward_flow_control_loop_pipe_s...
+Compiling module xil_defaultlib.forward_node1_Pipeline_loop5_loo...
+Compiling module xil_defaultlib.forward_node1
+Compiling module xil_defaultlib.forward_node0
+Compiling module xil_defaultlib.forward_fifo_w32_d192_A_ram(DEPT...
+Compiling module xil_defaultlib.forward_fifo_w32_d192_A_default
+Compiling module xil_defaultlib.forward_fifo_w32_d48_A_ram(DEPTH...
+Compiling module xil_defaultlib.forward_fifo_w32_d48_A_default
+Compiling module xil_defaultlib.forward_fifo_w32_d64_A_ram(DEPTH...
+Compiling module xil_defaultlib.forward_fifo_w32_d64_A_default
+Compiling module xil_defaultlib.forward_start_for_node3_U0_Shift...
+Compiling module xil_defaultlib.forward_start_for_node3_U0_defau...
+Compiling module xil_defaultlib.forward_start_for_node1_U0_Shift...
+Compiling module xil_defaultlib.forward_start_for_node1_U0_defau...
+Compiling module xil_defaultlib.forward_start_for_node0_U0_Shift...
+Compiling module xil_defaultlib.forward_start_for_node0_U0_defau...
+Compiling module xil_defaultlib.forward
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.AESL_automem_v103_0
+Compiling module xil_defaultlib.AESL_automem_v103_1
+Compiling module xil_defaultlib.AESL_automem_v104_0_0
+Compiling module xil_defaultlib.AESL_automem_v104_0_1
+Compiling module xil_defaultlib.AESL_automem_v104_1_0
+Compiling module xil_defaultlib.AESL_automem_v104_1_1
+Compiling module xil_defaultlib.AESL_automem_v104_2_0
+Compiling module xil_defaultlib.AESL_automem_v104_2_1
+Compiling module xil_defaultlib.AESL_automem_v104_3_0
+Compiling module xil_defaultlib.AESL_automem_v104_3_1
+Compiling module xil_defaultlib.AESL_automem_v105_0_0
+Compiling module xil_defaultlib.AESL_automem_v105_0_1
+Compiling module xil_defaultlib.AESL_automem_v105_1_0
+Compiling module xil_defaultlib.AESL_automem_v105_1_1
+Compiling module xil_defaultlib.AESL_automem_v105_2_0
+Compiling module xil_defaultlib.AESL_automem_v105_2_1
+Compiling module xil_defaultlib.AESL_automem_v105_3_0
+Compiling module xil_defaultlib.AESL_automem_v105_3_1
+Compiling module xil_defaultlib.AESL_automem_v106_0_0
+Compiling module xil_defaultlib.AESL_automem_v106_0_1
+Compiling module xil_defaultlib.AESL_automem_v106_0_2
+Compiling module xil_defaultlib.AESL_automem_v106_0_3
+Compiling module xil_defaultlib.AESL_automem_v106_1_0
+Compiling module xil_defaultlib.AESL_automem_v106_1_1
+Compiling module xil_defaultlib.AESL_automem_v106_1_2
+Compiling module xil_defaultlib.AESL_automem_v106_1_3
+Compiling module xil_defaultlib.AESL_automem_v107_0
+Compiling module xil_defaultlib.AESL_automem_v107_1
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit(PROC_N...
+Compiling module xil_defaultlib.AESL_deadlock_detector_1
+Compiling module xil_defaultlib.df_fifo_intf_default
+Compiling module xil_defaultlib.df_process_intf_default
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.seq_loop_intf(FSM_WIDTH=3)
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_forward_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot forward
+
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 09:55:43 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/forward/xsim_script.tcl
+# xsim {forward} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=forward_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {forward.tcl}
+Time resolution is 1 ps
+source forward.tcl
+## run all
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------
+Name                     Type                       Size  Value
+---------------------------------------------------------------
+uvm_test_top             forward_test_lib           -     @342 
+  top_env                forward_env                -     @353 
+    forward_virtual_sqr  forward_virtual_sequencer  -     @390 
+      rsp_export         uvm_analysis_export        -     @399 
+      seq_item_export    uvm_seq_item_pull_imp      -     @517 
+      arbitration_queue  array                      0     -    
+      lock_queue         array                      0     -    
+      num_last_reqs      integral                   32    'd1  
+      num_last_rsps      integral                   32    'd1  
+    refm                 forward_reference_model    -     @368 
+      trans_num_idx      integral                   32    'h0  
+    subsys_mon           forward_subsystem_monitor  -     @381 
+      scbd               forward_scoreboard         -     @537 
+        refm             forward_reference_model    -     @368 
+          trans_num_idx  integral                   32    'h0  
+    refm                 forward_reference_model    -     @368 
+    forward_virtual_sqr  forward_virtual_sequencer  -     @390 
+    forward_cfg          forward_config             -     @367 
+      check_ena          integral                   32    'h0  
+      cover_ena          integral                   32    'h0  
+---------------------------------------------------------------
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [0.00%] @ "110000"
+// RTL Simulation : 1 / 1 [100.00%] @ "7066000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 7086 ns : File "/opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 1426.184 ; gain = 0.000 ; free physical = 51882 ; free virtual = 71144
+## quit
+INFO: xsimkernel Simulation Memory Usage: 365288 KB (Peak: 415460 KB), Simulation CPU Usage: 7100 ms
+INFO: [Common 17-206] Exiting xsim at Sat Jun 27 09:55:51 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+PRJ_PATH: /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:49; Allocated memory: 17.707 MB.
+INFO: [HLS 200-1510] Running: close_project 
+== Stream-HLS HLS done: gated_mlp (toCosim) ==
+INFO: [HLS 200-112] Total CPU user time: 133.39 seconds. Total CPU system time: 3.09 seconds. Total elapsed time: 76.02 seconds; peak allocated memory: 439.324 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 16s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+report -> /home/ubuntu/research/hls_reproduce/Stream-HLS/examples/designs/kernels/opt5/gated_mlp_9024/gated_mlp/hls/reports/forward_csynth.rpt
+[harness] row: ok,streamhls,gated_mlp,...,PASS,PASS,1201,1154,20000,25295,212,48,0

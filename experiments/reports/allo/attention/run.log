@@ -7,6 +7,6 @@
 [bridge_check] attention: allclose=True max_abs_err=0.000e+00 shape=(4, 8)
 ### golden data
 [gen_inputs] attention: 3 inputs, 0 weights, out[4, 8]
-### allo from_pytorch (mode=csim|csyn)
+### allo from_pytorch (mode=csim|csyn|cosim)
 IMPORT_FAIL AttributeError: 'TorchBuilder' object has no attribute 'build_None'
 [harness] row: import-fail,allo,attention,...,NA,NA,NA,NA,NA,NA,NA,NA,NA
