@@ -12,9 +12,9 @@ def main():
     except OSError:
         print("NA,NA,NA,NA,NA,NA"); return
     latency = ii = "NA"
-    # Latency summary row, e.g.:
+    # Latency summary row, e.g. (unit may be ns/us/ms/s):
     # |     1300|     1300|  5.200 us|  5.200 us|  1303|  1303|  loop ...|
-    m = re.search(r"\|\s*(\d+)\|\s*(\d+)\|\s*[\d.]+ us\|\s*[\d.]+ us\|\s*(\d+)\|\s*(\d+)\|", text)
+    m = re.search(r"\|\s*(\d+)\|\s*(\d+)\|\s*[\d.]+ \w+\|\s*[\d.]+ \w+\|\s*(\d+)\|\s*(\d+)\|", text)
     if m:
         latency, ii = m.group(2), m.group(4)   # use max latency, max interval
     bram = dsp = ff = lut = "NA"
