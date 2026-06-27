@@ -7,15 +7,17 @@
 ### torch-mlir emit
 MLIR_OK
 ### scalehls-opt + translate
+### merge split accumulator port (cosim-safe; gemm/matmul only)
+MERGED v58->v59
 emitted top: forward
 ### testbench
-[gen_tb] gemm: top=forward, 4 params (n_in=2, mid=2, n_w=0) -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/src/gemm_tb.cpp
+[gen_tb] gemm: top=forward, 3 params (n_in=2, mid=1, n_w=0) -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/src/gemm_tb.cpp
 ### Vitis (task=toCosim)
 == run_hls: gemm task=toCosim part=xcvu47p-fsvh2892-2-e period=4.0ns ==
 
 ****** vitis-run v2025.2 (64-bit)
   **** SW Build 6295257 on 2025-11-13-01:29:13
-  **** Start of session at: Sat Jun 27 09:58:00 2026
+  **** Start of session at: Sat Jun 27 18:44:37 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -134,9 +136,9 @@ In file included from ../../../../src/gemm.cpp:9:
 CSIM_PASS
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.000 MB.
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:03; Allocated memory: 0.000 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.75 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.83 seconds; current allocated memory: 231.934 MB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.75 seconds. CPU system time: 0.08 seconds. Elapsed time: 2.05 seconds; current allocated memory: 231.949 MB.
 INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
 INFO: [HLS 200-10] Analyzing design file 'src/gemm.cpp' ... 
 WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:27:13)
@@ -164,24 +166,24 @@ WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vi
 WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:242:8)
 WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:243:8)
 WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:244:8)
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.22 seconds. CPU system time: 0.5 seconds. Elapsed time: 12.72 seconds; current allocated memory: 239.105 MB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.3 seconds. CPU system time: 0.45 seconds. Elapsed time: 13.98 seconds; current allocated memory: 239.043 MB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-INFO: [HLS 200-1995] There were 270 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 202 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 167 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 151 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 151 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 165 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 238 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 268 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 200 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 165 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 149 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 149 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 152 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 161 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 222 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
 WARNING: [HLS 214-273] In function 'forward_node1(float (*) [2], float (*) [64], int, int)', INLINE (src/gemm.cpp:26:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:25:0)
 WARNING: [HLS 214-273] In function 'forward_node2(float (*) [2], float (*) [2], float (*) [2], float (*) [2], int)', INLINE (src/gemm.cpp:45:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:44:0)
 WARNING: [HLS 214-273] In function 'forward_node3(float (*) [64], float (*) [2], int, int)', INLINE (src/gemm.cpp:78:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:77:0)
@@ -197,73 +199,58 @@ INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITI
 INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc' (src/gemm.cpp:81:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:81:20)
 INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' (src/gemm.cpp:54:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:54:20)
 INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc' (src/gemm.cpp:29:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:29:20)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.49 seconds. CPU system time: 0.17 seconds. Elapsed time: 6.45 seconds; current allocated memory: 248.316 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 248.316 MB.
+WARNING: [HLS 214-475] Merging processes 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc', 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' and 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc' in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' due to read and write on argument 'v59' (src/gemm.cpp:0:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.48 seconds. CPU system time: 0.19 seconds. Elapsed time: 6.89 seconds; current allocated memory: 248.285 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 248.285 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 248.316 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 248.285 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 248.578 MB.
-INFO: [XFORM 203-712] Applying dataflow to function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:52:35), detected/extracted 6 process function(s): 
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 248.496 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:79:1), detected/extracted 4 process function(s): 
 	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc'
 	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc'
 	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc'.
+	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc'.
 INFO: [XFORM 203-712] Applying dataflow to function 'forward' (src/gemm.cpp:158:1), detected/extracted 1 process function(s): 
 	 'forward_node0'.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 270.660 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 270.539 MB.
 INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_99_1'(src/gemm.cpp:99:20) and 'VITIS_LOOP_100_2'(src/gemm.cpp:100:23) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc' into perfectly nested loops.
 INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_81_1'(src/gemm.cpp:81:20) and 'VITIS_LOOP_82_2'(src/gemm.cpp:82:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) and 'VITIS_LOOP_56_3'(src/gemm.cpp:56:24) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_54_1'(src/gemm.cpp:54:20) and 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_29_1'(src/gemm.cpp:29:20) and 'VITIS_LOOP_30_2'(src/gemm.cpp:30:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_117_1'(src/gemm.cpp:117:21) and 'VITIS_LOOP_118_2'(src/gemm.cpp:118:23) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_117_1'(src/gemm.cpp:117:21) and 'VITIS_LOOP_118_2'(src/gemm.cpp:118:23) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) and 'VITIS_LOOP_56_3'(src/gemm.cpp:56:24) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_54_1'(src/gemm.cpp:54:20) and 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_29_1'(src/gemm.cpp:29:20) and 'VITIS_LOOP_30_2'(src/gemm.cpp:30:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc' into perfectly nested loops.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_99_1' (src/gemm.cpp:99:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc'.
 INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_81_1' (src/gemm.cpp:81:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_55_2' (src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_54_1' (src/gemm.cpp:54:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_29_1' (src/gemm.cpp:29:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_117_1' (src/gemm.cpp:117:21) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc'.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.05 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.07 seconds; current allocated memory: 366.570 MB.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_117_1' (src/gemm.cpp:117:21) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_55_2' (src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_54_1' (src/gemm.cpp:54:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_29_1' (src/gemm.cpp:29:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 366.398 MB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'forward' ...
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_proc' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc6' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6'.
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO'.
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc5' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5'.
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO'.
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc4' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc7' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT.2' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT.1' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1'.
+WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_v59_arg_proc3' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3'.
 WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1' to 'dataflow_in_loop_VITIS_LOOP_132_1_1'.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 366.570 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 366.398 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.570 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 367.539 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.539 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.398 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -271,25 +258,25 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_99_1_VITIS_LOOP_100_2'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_99_1_VITIS_LOOP_100_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 367.367 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.367 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.367 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.367 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -297,206 +284,217 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_81_1_VITIS_LOOP_82_2'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_81_1_VITIS_LOOP_82_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.367 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0 seconds; current allocated memory: 367.621 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.367 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.633 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.367 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.633 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.367 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' 
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 367.508 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.508 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3'.
-WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3''.
+WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54->src/gemm.cpp:135->src/gemm.cpp:135) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3''.
 Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 9, loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3'
 WARNING: [HLS 200-871] Estimated clock period (30.745 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
 Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
-WARNING: [HLS 200-1016] The critical path in module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' consists of the following:
-	'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54) [64]  (30.745 ns)
+WARNING: [HLS 200-1016] The critical path in module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT' consists of the following:
+	'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54->src/gemm.cpp:135->src/gemm.cpp:135) [68]  (30.745 ns)
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 368.441 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 368.242 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.441 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 368.242 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.441 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 368.441 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' 
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_29_1_VITIS_LOOP_30_2'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_29_1_VITIS_LOOP_30_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.941 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 368.562 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.941 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.562 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.777 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 368.777 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-WARNING: [HLS 200-1020] Increasing the depth of FIFO rem_loc_c_channel3 (from dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6_U0 to dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7_U0) to 3 to improve performance and/or avoid deadlocks.
-WARNING: [HLS 200-1020] Increasing the depth of FIFO rem1_loc_c_channel (from dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_U0 to dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7_U0) to 3 to improve performance and/or avoid deadlocks.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.281 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.777 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.281 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.777 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'forward_node0' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.523 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.359 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.523 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.359 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'forward' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.523 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.359 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.523 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 369.359 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 369.523 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' pipeline 'VITIS_LOOP_117_1_VITIS_LOOP_118_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.723 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.359 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' pipeline 'VITIS_LOOP_99_1_VITIS_LOOP_100_2' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 370.996 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.422 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 372.176 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 370.688 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' pipeline 'VITIS_LOOP_81_1_VITIS_LOOP_82_2' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 372.668 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 371.113 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 373.832 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 372.340 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' 
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' pipeline 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2' pipeline 'VITIS_LOOP_117_1_VITIS_LOOP_118_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 372.742 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT' pipeline 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 374.645 MB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 374.281 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc' 
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 376.812 MB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1' pipeline 'VITIS_LOOP_29_1_VITIS_LOOP_30_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 376.445 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' 
+INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' pipeline 'VITIS_LOOP_29_1_VITIS_LOOP_30_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 376.852 MB.
+INFO: [SYN 201-210] Renamed object name 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v54_RAM_T2P_BRAM_1R1W' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v54_RAM_Tbkb' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v55_RAM_T2P_BRAM_1R1W' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v55_RAM_Tcud' due to the length limit 80
+INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3'.
+INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v54_RAM_Tbkb' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v55_RAM_Tcud' using block RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 377.254 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1'.
-INFO: [HLS 200-740] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v55_RAM_T2P_BRAM_1R1W using a separate memory for each block
-INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v55_RAM_T2P_BRAM_1R1W_memcore' using block RAMs.
-INFO: [HLS 200-741] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v54_RAM_T2P_BRAM_1R1W using a single memory for all blocks
-INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v54_RAM_T2P_BRAM_1R1W_memcore' using block RAMs.
+INFO: [HLS 200-741] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W using a single memory for all blocks
+INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W_memcore' using block RAMs.
 INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c1_U(forward_fifo_w14_d2_S)' using Shift Registers.
 INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c2_U(forward_fifo_w14_d2_S)' using Shift Registers.
 INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c3_channel_U(forward_fifo_w4_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c4_channel_U(forward_fifo_w4_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c5_channel_U(forward_fifo_w5_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c6_channel_U(forward_fifo_w5_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c_channel3_U(forward_fifo_w5_d3_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c4_channel_U(forward_fifo_w5_d2_S)' using Shift Registers.
 INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c_channel_U(forward_fifo_w14_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c_channel_U(forward_fifo_w4_d3_S)' using Shift Registers.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 378.977 MB.
+INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c_channel_U(forward_fifo_w4_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c_channel1_U(forward_fifo_w5_d2_S)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 378.523 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'forward_node0' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node0'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 380.113 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 379.551 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
 INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v56' to 'ap_memory'.
 INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v57' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v58' to 'ap_memory'.
 INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v59' to 'ap_memory'.
 INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 's_axilite & ap_ctrl_hs'.
 INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port ctrl.
 INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 380.836 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 383.828 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 380.191 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 382.988 MB.
 INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/inferred_directives.ini
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.25 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.29 seconds; current allocated memory: 390.328 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.24 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.26 seconds; current allocated memory: 389.250 MB.
 INFO: [VHDL 208-304] Generating VHDL RTL for forward.
 INFO: [VLOG 209-307] Generating Verilog RTL for forward.
 INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
 INFO: [HLS 200-789] **** Estimated Fmax: 32.53 MHz
-INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:22; Allocated memory: 158.730 MB.
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:24; Allocated memory: 157.637 MB.
 INFO: [HLS 200-1510] Running: cosim_design 
 INFO: [COSIM 212-47] Using XSIM for RTL simulation.
 INFO: [COSIM 212-14] Instrumenting C test bench ...
@@ -507,419 +505,522 @@ INFO: [COSIM 212-14] Instrumenting C test bench ...
    Compiling apatb_forward_ir.ll
    Generating cosim.tv.exe
 INFO: [COSIM 212-302] Starting C TB testing ... 
-CSIM_FAIL 2044 mismatches
-ERROR: [COSIM 212-359] Aborting co-simulation: C TB simulation failed, nonzero return value '1'.
-ERROR: [COSIM 212-320] C TB testing failed, stop generating test vectors. Please check C TB or re-run cosim.
-ERROR: [COSIM 212-5] *** C/RTL co-simulation file generation failed. ***
-ERROR: [COSIM 212-4] *** C/RTL co-simulation finished: FAIL ***
-INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:00:07; Allocated memory: 12.488 MB.
-command 'ap_source' returned error code
-    while executing
-"source /home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl"
-    ("uplevel" body line 1)
-    invoked from within
-"uplevel \#0 [list source $tclfile] "
+CSIM_PASS
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+pdir_merged readonly
+pdir_merged readonly
+pdir_merged readwrite
 
-INFO: [HLS 200-112] Total CPU user time: 26.21 seconds. Total CPU system time: 1.58 seconds. Total elapsed time: 32.49 seconds; peak allocated memory: 402.816 MB.
-INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
-### csim failed -> csynth-only fallback for QoR
-== run_hls: gemm task=syn part=xcvu47p-fsvh2892-2-e period=4.0ns ==
-
-****** vitis-run v2025.2 (64-bit)
-  **** SW Build 6295257 on 2025-11-13-01:29:13
-  **** Start of session at: Sat Jun 27 09:58:34 2026
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 18:45:19 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
-  **** HLS Build v2025.2 6295257
-Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/experiments/common/vitis/hls.tcl'
-== HLS: kernel=gemm task=syn top=forward part=xcvu47p-fsvh2892-2-e period=4.0ns ==
-INFO: [HLS 200-1510] Running: open_project -reset hls_gemm 
-WARNING: [HLS 200-2182] The 'hls_gemm' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
-Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
-INFO: [HLS 200-10] Opening and resetting solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm'.
-INFO: [HLS 200-1510] Running: set_top forward 
-INFO: [HLS 200-1510] Running: add_files /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/src/gemm.cpp -cflags -std=c++14 -I/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/src 
-INFO: [HLS 200-10] Adding design file '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/src/gemm.cpp' to the project
-INFO: [HLS 200-1510] Running: open_solution -reset -flow_target vivado solution1 
-INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1'.
-INFO: [HLS 200-10] Cleaning up the solution database.
-INFO: [HLS 200-1505] Using flow_target 'vivado'
-Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
-INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
-INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
-INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
-INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
-INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations 
-INFO: [XFORM 203-1172] Optimizing floating point zeros and discarding its signedness.
-INFO: [XFORM 203-1176] Optimizing floating point comparison without checking NaN.
-INFO: [XFORM 203-1173] Reordering floating point operations aggressively.
-INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.75 seconds. CPU system time: 0.09 seconds. Elapsed time: 1.84 seconds; current allocated memory: 231.492 MB.
-INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
-INFO: [HLS 200-10] Analyzing design file 'src/gemm.cpp' ... 
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:27:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:46:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:48:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:50:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:52:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:79:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:97:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:115:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:138:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:141:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:144:13)
-WARNING: [HLS 207-6996] 'Resource pragma' is deprecated, use 'bind_op/bind_storage pragma' instead (src/gemm.cpp:150:13)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:219:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:220:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:221:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:222:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:223:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:224:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:238:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:239:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:240:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:241:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:242:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:243:8)
-WARNING: [HLS 207-1655] constexpr if is a C++17 extension (/opt/Xilinx/2025.2/Vitis/common/technology/autopilot/ap_axi_sdata.h:244:8)
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.23 seconds. CPU system time: 0.52 seconds. Elapsed time: 12.76 seconds; current allocated memory: 238.402 MB.
-INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
-INFO: [HLS 200-1995] There were 270 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 202 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 167 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 151 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 151 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 155 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 165 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-1995] There were 238 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/report/csynth_design_size.rpt:2)
-WARNING: [HLS 214-273] In function 'forward_node1(float (*) [2], float (*) [64], int, int)', INLINE (src/gemm.cpp:26:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:25:0)
-WARNING: [HLS 214-273] In function 'forward_node2(float (*) [2], float (*) [2], float (*) [2], float (*) [2], int)', INLINE (src/gemm.cpp:45:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:44:0)
-WARNING: [HLS 214-273] In function 'forward_node3(float (*) [64], float (*) [2], int, int)', INLINE (src/gemm.cpp:78:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:77:0)
-WARNING: [HLS 214-273] In function 'forward_node4(float (*) [48], float (*) [2], int, int)', INLINE (src/gemm.cpp:96:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:95:0)
-WARNING: [HLS 214-273] In function 'forward_node5(float (*) [64], float (*) [2], int, int)', INLINE (src/gemm.cpp:114:1) of a non dataflow function into a region with DATAFLOW (src/gemm.cpp:133:1) may break the canonical form (src/gemm.cpp:113:0)
-INFO: [HLS 214-131] Inlining function 'forward_node5(float (*) [64], float (*) [2], int, int)' into 'forward_node0(float (*) [48], float (*) [64], float (*) [64], float (*) [64])' (src/gemm.cpp:146:5)
-INFO: [HLS 214-131] Inlining function 'forward_node1(float (*) [2], float (*) [64], int, int)' into 'forward_node0(float (*) [48], float (*) [64], float (*) [64], float (*) [64])' (src/gemm.cpp:153:5)
-INFO: [HLS 214-131] Inlining function 'forward_node2(float (*) [2], float (*) [2], float (*) [2], float (*) [2], int)' into 'forward_node0(float (*) [48], float (*) [64], float (*) [64], float (*) [64])' (src/gemm.cpp:152:5)
-INFO: [HLS 214-131] Inlining function 'forward_node3(float (*) [64], float (*) [2], int, int)' into 'forward_node0(float (*) [48], float (*) [64], float (*) [64], float (*) [64])' (src/gemm.cpp:148:5)
-INFO: [HLS 214-131] Inlining function 'forward_node4(float (*) [48], float (*) [2], int, int)' into 'forward_node0(float (*) [48], float (*) [64], float (*) [64], float (*) [64])' (src/gemm.cpp:147:5)
-INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc' (src/gemm.cpp:117:21) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:117:21)
-INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc' (src/gemm.cpp:99:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:99:20)
-INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc' (src/gemm.cpp:81:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:81:20)
-INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' (src/gemm.cpp:54:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:54:20)
-INFO: [HLS 214-455] Changing loop 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc' (src/gemm.cpp:29:20) to a process function for dataflow in function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:29:20)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.5 seconds. CPU system time: 0.16 seconds. Elapsed time: 6.46 seconds; current allocated memory: 247.633 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 247.633 MB.
-INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 247.633 MB.
-INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 247.918 MB.
-INFO: [XFORM 203-712] Applying dataflow to function 'dataflow_in_loop_VITIS_LOOP_132_1.1' (src/gemm.cpp:52:35), detected/extracted 6 process function(s): 
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'
-	 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc'.
-INFO: [XFORM 203-712] Applying dataflow to function 'forward' (src/gemm.cpp:158:1), detected/extracted 1 process function(s): 
-	 'forward_node0'.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 270.000 MB.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_99_1'(src/gemm.cpp:99:20) and 'VITIS_LOOP_100_2'(src/gemm.cpp:100:23) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_81_1'(src/gemm.cpp:81:20) and 'VITIS_LOOP_82_2'(src/gemm.cpp:82:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) and 'VITIS_LOOP_56_3'(src/gemm.cpp:56:24) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_54_1'(src/gemm.cpp:54:20) and 'VITIS_LOOP_55_2'(src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_29_1'(src/gemm.cpp:29:20) and 'VITIS_LOOP_30_2'(src/gemm.cpp:30:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc' into perfectly nested loops.
-INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_117_1'(src/gemm.cpp:117:21) and 'VITIS_LOOP_118_2'(src/gemm.cpp:118:23) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc' into perfectly nested loops.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_99_1' (src/gemm.cpp:99:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_81_1' (src/gemm.cpp:81:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_55_2' (src/gemm.cpp:55:22) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_54_1' (src/gemm.cpp:54:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_29_1' (src/gemm.cpp:29:20) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc'.
-INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_117_1' (src/gemm.cpp:117:21) in function 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc'.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 365.910 MB.
-INFO: [HLS 200-10] Starting hardware synthesis ...
-INFO: [HLS 200-10] Synthesizing 'forward' ...
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Block_newFuncRoot_proc' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_117_1_proc6' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_99_1_proc5' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_81_1_proc4' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_54_1_proc' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1_Loop_VITIS_LOOP_29_1_proc7' to 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7'.
-WARNING: [SYN 201-103] Legalizing function name 'dataflow_in_loop_VITIS_LOOP_132_1.1' to 'dataflow_in_loop_VITIS_LOOP_132_1_1'.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.04 seconds; current allocated memory: 365.992 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 365.992 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_117_1_VITIS_LOOP_118_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 366.957 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 366.957 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_99_1_VITIS_LOOP_100_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_99_1_VITIS_LOOP_100_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 366.961 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.961 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 366.961 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.961 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_81_1_VITIS_LOOP_82_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_81_1_VITIS_LOOP_82_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 366.961 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.961 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 366.961 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 366.961 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3'.
-WARNING: [HLS 200-886] Cannot meet target clock period in 'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54) (combination delay: 30.745 ns) to honor II constraint (II=1) in region 'loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3''.
-Resolution: For help on HLS 200-886 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-886.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 9, loop 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3'
-WARNING: [HLS 200-871] Estimated clock period (30.745 ns) exceeds the target (target clock period: 4.000 ns, clock uncertainty: 1.080 ns, effective delay budget: 2.920 ns).
-Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
-WARNING: [HLS 200-1016] The critical path in module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' consists of the following:
-	'fadd' operation 32 bit ('v22', src/gemm.cpp:65->src/gemm.cpp:54) [64]  (30.745 ns)
+source run_vivado_gen_ip.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/opt/Xilinx/2025.2/data/ip'.
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+INFO: [Common 17-206] Exiting Vivado at Sat Jun 27 18:45:26 2026...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /opt/Xilinx/2025.2/Vivado/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_forward_top xil_defaultlib.glbl -Oenable_linking_all_libraries -prj forward.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_1_21 -L floating_point_v7_0_26 --lib ieee_proposed=./ieee_proposed -L uvm -relax -i ./svr -i ./svtb -i ./file_agent -i ./forward_subsystem -s forward 
+Multi-threading is on. Using 6 slave threads.
+Determining compilation order of HDL files.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_deadlock_detector.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detector
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_forward_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v54_RAM_Tbkb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v54_RAM_Tbkb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_ctrl_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_ctrl_s_axi
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_deadlock_detection_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_detect_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v55_RAM_Tcud.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_v55_RAM_Tcud
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_fifo_w4_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w4_d2_S
+INFO: [VRFC 10-311] analyzing module forward_fifo_w4_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_forward_node0.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_forward_node0
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_fmul_32ns_32ns_32_4_max_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fmul_32ns_32ns_32_4_max_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_fadd_32ns_32ns_32_1_full_dsp_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fadd_32ns_32ns_32_1_full_dsp_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_automem_v57.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v57
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W_memcore.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W_memcore
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_automem_v56.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v56
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_automem_v59.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_automem_v59
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_fifo_w14_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w14_d2_S
+INFO: [VRFC 10-311] analyzing module forward_fifo_w14_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_v59_arg_proc3_Pipeline_VIT_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/AESL_deadlock_report_unit.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_deadlock_report_unit
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_fifo_w5_d2_S.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_fifo_w5_d2_S
+INFO: [VRFC 10-311] analyzing module forward_fifo_w5_d2_S_ShiftReg
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v53_RAM_T2P_BRAM_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module forward_dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/file_agent/file_agent_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/axivip/axi_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/axivip/axi_if.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/forward_subsystem/forward_subsystem_pkg.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/svtb/misc_interface.sv" into library xil_defaultlib
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/svtb/sv_module_top.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module sv_module_top
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/ip/xil_defaultlib/forward_fadd_32ns_32ns_32_1_full_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fadd_32ns_32ns_32_1_full_dsp_1_ip'
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/sim/verilog/ip/xil_defaultlib/forward_fmul_32ns_32ns_32_4_max_dsp_1_ip.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'forward_fmul_32ns_32ns_32_4_max_dsp_1_ip'
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+WARNING: [XSIM 43-4099] "/proj/primebuilds/9999.0_PRIME_0428_0031/installs/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 4356. Module uvm_pkg doesn't have a timescale but at least one module in design has a timescale.
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package std.standard
+Compiling package std.textio
+Compiling package ieee.std_logic_1164
+Compiling package ieee.numeric_std
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_viv_comp
+Compiling package xbip_utils_v3_0_15.xbip_utils_v3_0_15_pkg
+Compiling package axi_utils_v2_0_11.axi_utils_v2_0_11_pkg
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_consts
+Compiling package ieee.math_real
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_exp_table...
+Compiling package mult_gen_v12_0_24.mult_gen_v12_0_24_pkg
+Compiling package ieee.std_logic_arith
+Compiling package ieee.std_logic_signed
+Compiling package floating_point_v7_1_21.floating_point_v7_1_21_pkg
+Compiling package floating_point_v7_1_21.flt_utils
+Compiling package xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv_comp
+Compiling package unisim.vcomponents
+Compiling package ieee.vital_timing
+Compiling package ieee.vital_primitives
+Compiling package unisim.vpkg
+Compiling package xil_defaultlib.$unit_sv_module_top_sv
+Compiling package uvm.uvm_pkg
+Compiling package std.std
+Compiling package xil_defaultlib.axi_pkg
+Compiling package xil_defaultlib.forward_subsystem_pkg
+Compiling package xil_defaultlib.file_agent_pkg
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.forward_ctrl_s_axi
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_flow_control_loop_pipe_s...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling architecture muxcy_v of entity unisim.MUXCY [muxcy_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=7,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture xorcy_v of entity unisim.XORCY [xorcy_default]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0,fast_in...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=16,length=0)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=48,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=24,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(c_part="xcvu47p...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=13,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=27,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.align_add_dsp48e1_sgl [\align_add_dsp48e1_sgl(c_xdevice...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000001111...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00000000000000000000...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=5,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.lead_zero_encode_shift [\lead_zero_encode_shift(ab_fw=24...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0)\]
+Compiling architecture lut6_v of entity unisim.LUT6 [\LUT6(init="11111110010101001011...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="00010001010111110000...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11101110101000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0)\]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=25,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,c_wi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.norm_and_round_dsp48e1_sgl [\norm_and_round_dsp48e1_sgl(c_mu...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="10011001100110011001...]
+Compiling architecture lut5_v of entity unisim.LUT5 [\LUT5(init="11111111000000001111...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=9,length=0)\]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=10,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_eq_im [\compare_eq_im(c_xdevicefamily="...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(length=0,fast_input=true)...]
+Compiling architecture rtl of entity floating_point_v7_1_21.special_detect [\special_detect(c_xdevicefamily=...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare_gt [\compare_gt(c_xdevicefamily="vir...]
+Compiling architecture synth of entity floating_point_v7_1_21.compare [\compare(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=12,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_exp_sp [\flt_add_exp_sp(c_xdevicefamily=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=23,length=0)\]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op [\flt_dec_op(c_xdevicefamily="vir...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add_dsp [\flt_add_dsp(c_xdevicefamily="vi...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_add [\flt_add(c_xdevicefamily="virtex...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=32,length=0)\]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fadd_32ns_32ns_32_1_full_dsp_1_ip_arch of entity xil_defaultlib.forward_fadd_32ns_32ns_32_1_full_dsp_1_ip [forward_fadd_32ns_32ns_32_1_full...]
+Compiling module xil_defaultlib.forward_fadd_32ns_32ns_32_1_full...
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=17,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=24,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_21.fix_mult_dsp48e1_sgl [\fix_mult_dsp48e1_sgl(registers=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.fix_mult [\fix_mult(c_xdevicefamily="virte...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8,length=0,fast_inp...]
+Compiling architecture struct of entity floating_point_v7_1_21.carry_chain [\carry_chain(c_xdevicefamily="vi...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [delay_default]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=2,fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=4,fast_input=true)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=8)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=3,length=0,fast_inp...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=14,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_exp [\flt_mult_exp(c_xdevicefamily="v...]
+Compiling architecture dsp48e1_v of entity unisim.DSP48E1 [\DSP48E1(acascreg=0,adreg=0,alum...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=30,length=0)\]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_has_ce=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.delay [\delay(width=18,length=0)\]
+Compiling architecture rtl of entity floating_point_v7_1_21.dsp48e1_wrapper [\dsp48e1_wrapper(a_width=30,b_wi...]
+Compiling architecture struct of entity floating_point_v7_1_21.flt_round_dsp_opt_full [\flt_round_dsp_opt_full(c_xdevic...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult_round [\flt_mult_round(c_xdevicefamily=...]
+Compiling architecture synth of entity floating_point_v7_1_21.flt_dec_op_lat [\flt_dec_op_lat(c_xdevicefamily=...]
+Compiling architecture rtl of entity floating_point_v7_1_21.flt_mult [\flt_mult(c_xdevicefamily="virte...]
+Compiling architecture synth of entity xbip_pipe_v3_0_11.xbip_pipe_v3_0_11_viv [\xbip_pipe_v3_0_11_viv(c_latency...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21_viv [\floating_point_v7_1_21_viv(c_xd...]
+Compiling architecture xilinx of entity floating_point_v7_1_21.floating_point_v7_1_21 [\floating_point_v7_1_21(c_xdevic...]
+Compiling architecture forward_fmul_32ns_32ns_32_4_max_dsp_1_ip_arch of entity xil_defaultlib.forward_fmul_32ns_32ns_32_4_max_dsp_1_ip [forward_fmul_32ns_32ns_32_4_max_...]
+Compiling module xil_defaultlib.forward_fmul_32ns_32ns_32_4_max_...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_fifo_w14_d2_S_ShiftReg
+Compiling module xil_defaultlib.forward_fifo_w14_d2_S_default
+Compiling module xil_defaultlib.forward_fifo_w4_d2_S_ShiftReg
+Compiling module xil_defaultlib.forward_fifo_w4_d2_S_default
+Compiling module xil_defaultlib.forward_fifo_w5_d2_S_ShiftReg
+Compiling module xil_defaultlib.forward_fifo_w5_d2_S_default
+Compiling module xil_defaultlib.forward_dataflow_in_loop_VITIS_L...
+Compiling module xil_defaultlib.forward_forward_node0
+Compiling module xil_defaultlib.forward
+Compiling module xil_defaultlib.misc_interface_default
+Compiling module xil_defaultlib.axi_if(ADDR_WIDTH=4,STRB_WIDTH=4...
+Compiling module xil_defaultlib.sv_module_top
+Compiling module xil_defaultlib.AESL_automem_v56
+Compiling module xil_defaultlib.AESL_automem_v57
+Compiling module xil_defaultlib.AESL_automem_v59
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(OUT_CH...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_detect_unit(PROC_I...
+Compiling module xil_defaultlib.AESL_deadlock_report_unit_defaul...
+Compiling module xil_defaultlib.AESL_deadlock_detector_1
+Compiling module xil_defaultlib.df_fifo_intf_default
+Compiling module xil_defaultlib.df_process_intf_default
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.df_loop_intf_default
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_forward_top
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot forward
 
-Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 367.738 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.738 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 367.738 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 367.738 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_29_1_VITIS_LOOP_30_2'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_29_1_VITIS_LOOP_30_2'
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 368.234 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 368.234 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'dataflow_in_loop_VITIS_LOOP_132_1_1' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-WARNING: [HLS 200-1020] Increasing the depth of FIFO rem_loc_c_channel3 (from dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6_U0 to dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7_U0) to 3 to improve performance and/or avoid deadlocks.
-WARNING: [HLS 200-1020] Increasing the depth of FIFO rem1_loc_c_channel (from dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_U0 to dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7_U0) to 3 to improve performance and/or avoid deadlocks.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.570 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 368.570 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'forward_node0' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.816 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.816 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'forward' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 368.816 MB.
-INFO: [BIND 205-100] Starting micro-architecture generation ...
-INFO: [BIND 205-101] Performing variable lifetime analysis.
-INFO: [BIND 205-101] Exploring resource sharing.
-INFO: [BIND 205-101] Binding ...
-INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 368.816 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Block_newFuncRoot_proc'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 368.816 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6' pipeline 'VITIS_LOOP_117_1_VITIS_LOOP_118_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_117_1_proc6'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 369.012 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO' pipeline 'VITIS_LOOP_99_1_VITIS_LOOP_100_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5_Pipeline_VITIS_LO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 370.273 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_99_1_proc5'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 371.449 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO' pipeline 'VITIS_LOOP_81_1_VITIS_LOOP_82_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4_Pipeline_VITIS_LO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 371.914 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_81_1_proc4'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 373.109 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO' pipeline 'VITIS_LOOP_54_1_VITIS_LOOP_55_2_VITIS_LOOP_56_3' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_1_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc_Pipeline_VITIS_LOO'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 373.918 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_54_1_proc'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 376.086 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7' pipeline 'VITIS_LOOP_29_1_VITIS_LOOP_30_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1_Loop_VITIS_LOOP_29_1_proc7'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.01 seconds; current allocated memory: 376.129 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'dataflow_in_loop_VITIS_LOOP_132_1_1' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'dataflow_in_loop_VITIS_LOOP_132_1_1'.
-INFO: [HLS 200-740] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v55_RAM_T2P_BRAM_1R1W using a separate memory for each block
-INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v55_RAM_T2P_BRAM_1R1W_memcore' using block RAMs.
-INFO: [HLS 200-741] Implementing PIPO forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v54_RAM_T2P_BRAM_1R1W using a single memory for all blocks
-INFO: [RTMG 210-278] Implementing memory 'forward_dataflow_in_loop_VITIS_LOOP_132_1_1_v54_RAM_T2P_BRAM_1R1W_memcore' using block RAMs.
-INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c1_U(forward_fifo_w14_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c2_U(forward_fifo_w14_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c3_channel_U(forward_fifo_w4_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c4_channel_U(forward_fifo_w4_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c5_channel_U(forward_fifo_w5_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c6_channel_U(forward_fifo_w5_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem_loc_c_channel3_U(forward_fifo_w5_d3_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'v48_0_c_channel_U(forward_fifo_w14_d2_S)' using Shift Registers.
-INFO: [RTMG 210-285] Implementing FIFO 'rem1_loc_c_channel_U(forward_fifo_w4_d3_S)' using Shift Registers.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 378.250 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'forward_node0' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_node0'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 379.418 MB.
-INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
-INFO: [HLS 200-10] ----------------------------------------------------------------
-WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
-INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v56' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v57' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v58' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v59' to 'ap_memory'.
-INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 's_axilite & ap_ctrl_hs'.
-INFO: [RTGEN 206-100] Bundling port 'return' to AXI-Lite port ctrl.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 380.109 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 382.965 MB.
-INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/hls_gemm/solution1/syn/inferred_directives.ini
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.26 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.29 seconds; current allocated memory: 389.504 MB.
-INFO: [VHDL 208-304] Generating VHDL RTL for forward.
-INFO: [VLOG 209-307] Generating Verilog RTL for forward.
-INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
-INFO: [HLS 200-789] **** Estimated Fmax: 32.53 MHz
-INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:22; Allocated memory: 158.012 MB.
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Jun 27 18:45:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/forward/xsim_script.tcl
+# xsim {forward} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=forward_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {forward.tcl}
+Time resolution is 1 ps
+source forward.tcl
+## run all
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+---------------------------------------------------------------------------------
+Name                         Type                           Size  Value          
+---------------------------------------------------------------------------------
+uvm_test_top                 forward_test_lib               -     @364           
+  top_env                    forward_env                    -     @375           
+    axi_lite_ctrl            uvm_env                        -     @396           
+      item_rtr_port          uvm_analysis_port              -     @415           
+      item_wtr_port          uvm_analysis_port              -     @405           
+      master                 uvm_agent                      -     @788           
+        ardrv                uvm_driver #(REQ,RSP)          -     @1463          
+          item_read_imp      uvm_analysis_port              -     @1492          
+          rsp_port           uvm_analysis_port              -     @1482          
+          seq_item_port      uvm_seq_item_pull_port         -     @1472          
+          m_num_sent         integral                       32    'h0            
+        arsqr                axi_sequencer                  -     @1502          
+          rsp_export         uvm_analysis_export            -     @1511          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1629          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        awdrv                uvm_driver #(REQ,RSP)          -     @935           
+          item_read_imp      uvm_analysis_port              -     @964           
+          rsp_port           uvm_analysis_port              -     @954           
+          seq_item_port      uvm_seq_item_pull_port         -     @944           
+          m_num_sent         integral                       32    'h0            
+        awsqr                axi_sequencer                  -     @974           
+          rsp_export         uvm_analysis_export            -     @983           
+          seq_item_export    uvm_seq_item_pull_imp          -     @1101          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        bdrv                 uvm_driver #(REQ,RSP)          -     @1287          
+          item_read_imp      uvm_analysis_port              -     @1316          
+          rsp_port           uvm_analysis_port              -     @1306          
+          seq_item_port      uvm_seq_item_pull_port         -     @1296          
+          m_num_sent         integral                       32    'h0            
+        bsqr                 axi_sequencer                  -     @1326          
+          rsp_export         uvm_analysis_export            -     @1335          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1453          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        rdrv                 uvm_driver #(REQ,RSP)          -     @1639          
+          item_read_imp      uvm_analysis_port              -     @1668          
+          rsp_port           uvm_analysis_port              -     @1658          
+          seq_item_port      uvm_seq_item_pull_port         -     @1648          
+          m_num_sent         integral                       32    'h0            
+        rsqr                 axi_sequencer                  -     @1678          
+          rsp_export         uvm_analysis_export            -     @1687          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1805          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+        wdrv                 uvm_driver #(REQ,RSP)          -     @1111          
+          item_read_imp      uvm_analysis_port              -     @1140          
+          rsp_port           uvm_analysis_port              -     @1130          
+          seq_item_port      uvm_seq_item_pull_port         -     @1120          
+          m_num_sent         integral                       32    'h0            
+        wsqr                 axi_sequencer                  -     @1150          
+          rsp_export         uvm_analysis_export            -     @1159          
+          seq_item_export    uvm_seq_item_pull_imp          -     @1277          
+          arbitration_queue  array                          0     -              
+          lock_queue         array                          0     -              
+          num_last_reqs      integral                       32    'd1            
+          num_last_rsps      integral                       32    'd1            
+      monitor                uvm_monitor                    -     @610           
+        item_ar2r_port       uvm_analysis_port              -     @679           
+        item_ar_port         uvm_analysis_port              -     @649           
+        item_aw2b_port       uvm_analysis_port              -     @669           
+        item_aw_port         uvm_analysis_port              -     @619           
+        item_b_port          uvm_analysis_port              -     @639           
+        item_r_port          uvm_analysis_port              -     @659           
+        item_w_port          uvm_analysis_port              -     @629           
+        checks_enable        integral                       1     'h1            
+        coverage_enable      integral                       1     'h1            
+      state                  axi_state                      -     @689           
+        ar2r_imp             uvm_analysis_imp_ar2r          -     @758           
+        ar_imp               uvm_analysis_imp_ar            -     @728           
+        aw2b_imp             uvm_analysis_imp_aw2b          -     @748           
+        aw_imp               uvm_analysis_imp_aw            -     @698           
+        b_imp                uvm_analysis_imp_b             -     @718           
+        item_rtr_port        uvm_analysis_port              -     @778           
+        item_wtr_port        uvm_analysis_port              -     @768           
+        r_imp                uvm_analysis_imp_r             -     @738           
+        w_imp                uvm_analysis_imp_w             -     @708           
+        avg_rate             integral                       32    'h0            
+        exp_rate             integral                       32    'h0            
+        win_size             integral                       32    'h0            
+        bqnum_for_slaseq     integral                       32    'h0            
+        rq_from_model_num    integral                       32    'h0            
+      vsqr                   axi_virtual_sequencer          -     @797           
+        rsp_export           uvm_analysis_export            -     @806           
+        seq_item_export      uvm_seq_item_pull_imp          -     @924           
+        arbitration_queue    array                          0     -              
+        lock_queue           array                          0     -              
+        num_last_reqs        integral                       32    'd1            
+        num_last_rsps        integral                       32    'd1            
+      cfg                    axi_cfg                        -     @390           
+        has_checker          integral                       1     'h1            
+        has_coverage         integral                       1     'h1            
+        id_num               integral                       32    'h1            
+        reset_level          reset_level_enum               32    RESET_LEVEL_LOW
+        drv_type             drv_type_enum                  32    MASTER         
+        write_latency_mode   latency_mode_enum              32    CHANNEL_FIRST  
+        read_latency_mode    latency_mode_enum              32    CHANNEL_FIRST  
+        clatency             axi_latency                    -     @391           
+          wr_latency         integral                       32    'h0            
+          rd_latency         integral                       32    'h0            
+    forward_virtual_sqr      forward_virtual_sequencer      -     @467           
+      rsp_export             uvm_analysis_export            -     @476           
+      seq_item_export        uvm_seq_item_pull_imp          -     @594           
+      arbitration_queue      array                          0     -              
+      lock_queue             array                          0     -              
+      num_last_reqs          integral                       32    'd1            
+      num_last_rsps          integral                       32    'd1            
+    refm                     forward_reference_model        -     @425           
+      trans_num_idx          integral                       32    'h0            
+    subsys_mon               forward_subsystem_monitor      -     @438           
+      ctrl_rtr_imp           uvm_analysis_imp_axi_rtr_ctrl  -     @457           
+      ctrl_wtr_imp           uvm_analysis_imp_axi_wtr_ctrl  -     @447           
+      scbd                   forward_scoreboard             -     @1892          
+        refm                 forward_reference_model        -     @425           
+          trans_num_idx      integral                       32    'h0            
+    refm                     forward_reference_model        -     @425           
+    forward_virtual_sqr      forward_virtual_sequencer      -     @467           
+    forward_cfg              forward_config                 -     @389           
+      ctrl_cfg               axi_cfg                        -     @390           
+        has_checker          integral                       1     'h1            
+        has_coverage         integral                       1     'h1            
+        id_num               integral                       32    'h1            
+        reset_level          reset_level_enum               32    RESET_LEVEL_LOW
+        drv_type             drv_type_enum                  32    MASTER         
+        write_latency_mode   latency_mode_enum              32    CHANNEL_FIRST  
+        read_latency_mode    latency_mode_enum              32    CHANNEL_FIRST  
+        clatency             axi_latency                    -     @391           
+          wr_latency         integral                       32    'h0            
+          rd_latency         integral                       32    'h0            
+      check_ena              integral                       32    'h0            
+      cover_ena              integral                       32    'h0            
+---------------------------------------------------------------------------------
+
+UVM_INFO /opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 1 [0.00%] @ "110000"
+// RTL Simulation : 1 / 1 [100.00%] @ "1425570000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 1425590 ns : File "/opt/Xilinx/2025.2/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:46 . Memory (MB): peak = 1362.184 ; gain = 0.000 ; free physical = 58335 ; free virtual = 71718
+## quit
+INFO: xsimkernel Simulation Memory Usage: 333900 KB (Peak: 357676 KB), Simulation CPU Usage: 46210 ms
+INFO: [Common 17-206] Exiting xsim at Sat Jun 27 18:46:32 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+CSIM_PASS
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [COSIM 212-211] II is measurable only when transaction number is greater than 1 in RTL simulation. Otherwise, they will be marked as all NA. If user wants to calculate them, please make sure there are at least 2 transactions in RTL simulation.
+INFO: [HLS 200-2161] Finished Command cosim_design Elapsed time: 00:01:23; Allocated memory: 12.566 MB.
 INFO: [HLS 200-1510] Running: close_project 
-== HLS done: gemm (syn) ==
-INFO: [HLS 200-112] Total CPU user time: 17.03 seconds. Total CPU system time: 1.01 seconds. Total elapsed time: 22.76 seconds; peak allocated memory: 389.504 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 23s
+== HLS done: gemm (toCosim) ==
+INFO: [HLS 200-112] Total CPU user time: 136.4 seconds. Total CPU system time: 2.94 seconds. Total elapsed time: 115.31 seconds; peak allocated memory: 401.816 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 1m 56s
 INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
 report -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/scalehls/gemm/hls/reports/forward_csynth.rpt
-[harness] row: cosim-fail,scalehls,gemm,...,PASS,FAIL,233482,233472,2060,1071,5,8,0
+[harness] row: ok,scalehls,gemm,...,PASS,PASS,430090,430080,2007,978,5,6,0

@@ -1,1 +1,1 @@
-cosim-fail,hida,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,FAIL,15129,14976,10004,10597,40,3,0
+ok,hida,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,15127,14976,9237,9994,40,3,0

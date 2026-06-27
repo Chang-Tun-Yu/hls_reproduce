@@ -202,7 +202,6 @@ void forward_node0(
 void forward(
   float v102[32][48],
   float v103[48][64],
-  float v104[32][64],
   float v105[32][64]
 ) {	// L133
   #pragma HLS interface s_axilite port=return bundle=ctrl
@@ -210,12 +209,10 @@ void forward(
 
   #pragma HLS interface m_axi offset=slave port=v105 bundle=axi_3
 
-  #pragma HLS interface m_axi offset=slave port=v104 bundle=axi_2
-
   #pragma HLS interface m_axi offset=slave port=v103 bundle=axi_1
 
   #pragma HLS interface m_axi offset=slave port=v102 bundle=axi_0
 
-  forward_node0(v102, v103, v104, v105);	// L142
+  forward_node0(v102, v103, v105, v105);	// L142
 }
 

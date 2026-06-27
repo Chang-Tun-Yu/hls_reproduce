@@ -158,7 +158,6 @@ void forward_node0(
 void forward(
   float v56[32][48],
   float v57[48][64],
-  float v58[32][64],
   float v59[32][64]
 ) {	// L80
   #pragma HLS interface s_axilite port=return bundle=ctrl
@@ -167,15 +166,12 @@ void forward(
   #pragma HLS interface ap_memory port=v59
   #pragma HLS stable variable=v59
 
-  #pragma HLS interface ap_memory port=v58
-  #pragma HLS stable variable=v58
-
   #pragma HLS interface ap_memory port=v57
   #pragma HLS stable variable=v57
 
   #pragma HLS interface ap_memory port=v56
   #pragma HLS stable variable=v56
 
-  forward_node0(v56, v57, v58, v59);	// L89
+  forward_node0(v56, v57, v59, v59);	// L89
 }
 

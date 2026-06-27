@@ -33,6 +33,8 @@ mkdir -p "$WORK/src"
     | scalehls-translate -scalehls-emit-hlscpp -emit-vitis-directives > "$WORK/src/$KERNEL.cpp" 2>>"$WORK/opt.err" || true
   if [ ! -s "$WORK/src/$KERNEL.cpp" ]; then
     tail -20 "$WORK/opt.err"; emit_row opt-fail "$FW" "$KERNEL" "$LOG" ""; exit 0; fi
+  echo "### merge split accumulator port (cosim-safe; gemm/matmul only)"
+  python "$SCRIPTS_DIR/merge_accum_port.py" "$WORK/src/$KERNEL.cpp" "$WORK/src" || true
   TOP="$(grep -oE "^void [A-Za-z_][A-Za-z0-9_]*\(" "$WORK/src/$KERNEL.cpp" | tail -1 | sed -E 's/^void (\w+)\(/\1/')"
   echo "emitted top: $TOP"
 

@@ -64,8 +64,11 @@ bash experiments/scripts/run.sh allo vec_add --no-cosim
 forward pass, and dumps inputs, weights, and the expected output as `.dat` files so they
 are mutually consistent. For scalehls/hida, `gen_tb.py` maps the emitted top signature
 positionally — `[inputs | output (+accumulator aliases) | externalized weights]` — and
-compares the output to golden within `atol=rtol=1e-2`. streamhls and allo carry their own
-golden/testbench mechanisms (allo via the generated `host.cpp`).
+compares the output to golden within `atol=rtol=1e-2`. For single-accumulator kernels
+(gemm/matmul) `merge_accum_port.py` first rewrites the emitted top so the split
+read/write accumulator becomes one in-out port (cosim-safe — see the error analysis).
+streamhls and allo carry their own golden/testbench mechanisms (allo via the generated
+`host.cpp`).
 
 ## Synthesis target
 
@@ -78,16 +81,11 @@ golden/testbench mechanisms (allo via the generated `host.cpp`).
 `bridge-fail` · `import-fail` · `opt-fail` · `csim-fail` · `syn-fail` · `cosim-fail` · `ok`
 (first failing stage wins).
 
-Known/expected non-`ok` outcomes (observed — see the table below):
+Known/expected non-`ok` outcomes (observed — see the table below; full root-cause
+write-up in `docs/baseline-experiment-error-analysis.md`):
 - `moe` — `import-fail` everywhere (data-dependent top-k / `where`; torch.fx `len` in allo).
 - `allo` has the narrowest frontend (torch.fx): `attention` (uses `exp`) and `gated_mlp`
   (uses `silu`) `import-fail`; it cleanly covers the elementwise/matmul kernels (`ok`).
-- scalehls/hida `gemm` & `matmul` — **csim PASS but cosim FAIL**. ScaleHLS splits the
-  output accumulator into separate read/write ports that must alias one memory; the
-  auto-testbench aliases them (so csim passes), but Vitis cosim treats the two ports as
-  distinct and replays them independently, so the C-TB step fails. This is a
-  harness/testbench limitation, not a framework synthesis limitation — csynth QoR is
-  still collected.
 - scalehls/hida `attention` — `csim-fail`, numerically *borderline*: the HLS softmax/exp
   output differs from the PyTorch golden by ~`1e-2` on a handful of elements (the
   mismatch count is build-nondeterministic right at the tolerance).
@@ -112,14 +110,14 @@ Latest run (cosim ON; `xcvu47p-fsvh2892-2-e @ 4.0 ns`):
 | ok | streamhls | gated_mlp | PASS | PASS | 1201 | 1154 | 20000 | 25295 | 212 | 48 | 0 |
 | import-fail | streamhls | moe | PASS | NA | | | | | | | |
 | ok | scalehls | vec_add | PASS | PASS | 5022 | 4992 | 1424 | 865 | 3 | 6 | 0 |
-| cosim-fail | scalehls | matmul | PASS | FAIL | 233482 | 233472 | 2060 | 1071 | 5 | 8 | 0 |
-| cosim-fail | scalehls | gemm | PASS | FAIL | 233482 | 233472 | 2060 | 1071 | 5 | 8 | 0 |
+| ok | scalehls | matmul | PASS | PASS | 430090 | 430080 | 2007 | 978 | 5 | 6 | 0 |
+| ok | scalehls | gemm | PASS | PASS | 430090 | 430080 | 2007 | 978 | 5 | 6 | 0 |
 | csim-fail | scalehls | attention | FAIL | NA | 1269 | 1248 | 4456 | 2201 | 19 | 21 | 0 |
 | csim-fail | scalehls | gated_mlp | FAIL | NA | 59212 | 59213 | 6519 | 4604 | 40 | 17 | 0 |
 | import-fail | scalehls | moe | NA | NA | | | | | | | |
 | ok | hida | vec_add | PASS | PASS | 1968 | 1872 | 7988 | 8096 | 16 | 2 | 0 |
-| cosim-fail | hida | matmul | PASS | FAIL | 15129 | 14976 | 10004 | 10597 | 40 | 3 | 0 |
-| cosim-fail | hida | gemm | PASS | FAIL | 15129 | 14976 | 10004 | 10597 | 40 | 3 | 0 |
+| ok | hida | matmul | PASS | PASS | 15127 | 14976 | 9237 | 9994 | 40 | 3 | 0 |
+| ok | hida | gemm | PASS | PASS | 15127 | 14976 | 9237 | 9994 | 40 | 3 | 0 |
 | csim-fail | hida | attention | FAIL | NA | 568 | 560 | 8099 | 6811 | 64 | 0 | 0 |
 | csim-fail | hida | gated_mlp | FAIL | NA | 10684 | 10685 | 31621 | 26677 | 304 | 3 | 0 |
 | import-fail | hida | moe | NA | NA | | | | | | | |
