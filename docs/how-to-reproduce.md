@@ -46,8 +46,11 @@ framework,kernel,part,clock_ns,csim,cosim,latency_cycles,II,LUT,FF,DSP,BRAM
 allo,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,17627,17628,3270,4643,10,0
 scalehls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,1300,1303,27382,51751,211,0
 hida,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,180232,180224,4768,4194,11,3
-streamhls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,NA,7129,7130,504278,967843,8642,480
+streamhls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,7129,7130,504278,967843,8642,480
 ```
+
+> The `streamhls` row above shows `cosim=PASS` from a verified `COSIM=1` run. A **default**
+> `bash reproduce/streamhls.sh` runs csim+csynth only and records `cosim=NA` (see below).
 
 ## Per-framework flow notes
 
@@ -58,13 +61,14 @@ streamhls,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,NA,7129,7130,504278,967843,8642,480
 - **allo** — `reproduce/src/allo_gen_gemm.py` generates allo's own `run.tcl` + `kernel.cpp`
   (part rewritten to `xcvu47p`), then `vitis-run --mode hls --tcl run.tcl` runs csim + csynth + cosim.
 - **streamhls** — `run_streamhls.py -b polybench -k gemm -O5` (PyTorch → MLIR → AMPL/Gurobi
-  scheduler → HLS C++ → **native g++ csim**, which is the functional check), then Stream-HLS's own
-  `examples/scripts/run_hls.sh ... syn` for csynth QoR.
-  **cosim = NA:** Vitis `csim_design`/`cosim_design` cannot run the Stream-HLS testbench because it
-  reads its golden-data files from a path passed via `argv`, which `csim_design` does not forward;
-  functional correctness is covered by the native g++ csim. (Stream-HLS's gemm is also a much larger
-  design — full 9024-DSP budget — than the 32×32 gemm used by the other three, so its QoR is not
-  directly comparable.)
+  scheduler → HLS C++ → **native g++ csim**), then Stream-HLS's own `examples/scripts/run_hls.sh`.
+  - **Default = csim + csynth** (fast; csynth always runs).
+  - **cosim is opt-in:** `COSIM=1 bash reproduce/streamhls.sh` runs the full csim+csynth+cosim
+    (`toCosim`). cosim is the slow part — XSIM RTL co-simulation of this large design takes ~20 min,
+    so it is off by default. The script exports `PRJ_PATH=<abs design dir>` so the testbench (which
+    reads golden data via `getenv("PRJ_PATH")`) loads real data; verified `cosim=PASS`.
+  - Stream-HLS's gemm is a much larger design (full 9024-DSP budget) than the 32×32 gemm used by the
+    other three, so its QoR is not directly comparable.
 
 ## Notes
 

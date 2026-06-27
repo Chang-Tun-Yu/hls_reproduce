@@ -24,6 +24,12 @@ qor_row() {
   elif grep -qiE "csim.*(fail|error)" "$log"; then csim=FAIL; else csim=NA; fi
   if grep -q "co-simulation finished: PASS" "$log"; then cosim=PASS
   elif grep -qi "co-simulation finished: FAIL" "$log"; then cosim=FAIL; else cosim=NA; fi
+  # Guard against false passes: if the testbench couldn't open its golden data files,
+  # inputs/outputs are zero and any "PASS" is meaningless -> downgrade.
+  if grep -q "cannot open file" "$log"; then
+    [ "$csim" = PASS ] && csim=FAIL
+    [ "$cosim" = PASS ] && cosim=FAIL
+  fi
   if [ -f "$rpt" ]; then qor="$(python3 "$RDIR/parse_qor.py" "$rpt")"; else qor="NA,NA,NA,NA,NA,NA"; fi
   [ -f "$SUMMARY" ] || echo "$SUMMARY_HEADER" > "$SUMMARY"
   grep -v "^${fw}," "$SUMMARY" > "$SUMMARY.tmp" 2>/dev/null || echo "$SUMMARY_HEADER" > "$SUMMARY.tmp"
