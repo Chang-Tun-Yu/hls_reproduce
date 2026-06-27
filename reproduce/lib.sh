@@ -18,7 +18,9 @@ SUMMARY_HEADER="framework,kernel,part,clock_ns,csim,cosim,latency_cycles,II,LUT,
 qor_row() {
   local fw="$1" kernel="$2" part="$3" clk="$4" log="$5" rpt="$6"
   local csim cosim qor
-  if grep -q "CSim done with 0 errors" "$log"; then csim=PASS
+  # csim PASS = Vitis csim_design clean, OR the framework's native g++ csim ("Running csim ... Success!")
+  if grep -q "CSim done with 0 errors" "$log" \
+     || { grep -q "Running csim for" "$log" && grep -qx "Success!" "$log"; }; then csim=PASS
   elif grep -qiE "csim.*(fail|error)" "$log"; then csim=FAIL; else csim=NA; fi
   if grep -q "co-simulation finished: PASS" "$log"; then cosim=PASS
   elif grep -qi "co-simulation finished: FAIL" "$log"; then cosim=FAIL; else cosim=NA; fi
