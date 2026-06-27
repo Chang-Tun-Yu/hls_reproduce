@@ -1,1 +1,2 @@
 framework,kernel,part,clock_ns,csim,cosim,latency_cycles,II,LUT,FF,DSP,BRAM
+allo,gemm,xcvu47p-fsvh2892-2-e,4.0,PASS,PASS,17627,17628,3270,4643,10,0
