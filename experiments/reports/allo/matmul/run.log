@@ -1,0 +1,174 @@
+[allo] python=/home/ubuntu/miniconda3/envs/allo/bin/python
+[allo] allo: /home/ubuntu/research/hls_reproduce/allo/allo/__init__.py
+[allo] (run allo scripts from outside the repo root, or from experiments/allo/..., to avoid ./allo shadowing)
+[allo] LLVM_BUILD_DIR=/home/ubuntu/install/allo-llvm-project/build
+[allo] XILINX_HLS=/opt/Xilinx/2025.2/Vitis  GRB_LICENSE_FILE=/home/ubuntu/secret/gurobi.lic
+### bridge-check
+[bridge_check] matmul: allclose=True max_abs_err=0.000e+00 shape=(32, 64)
+### golden data
+[gen_inputs] matmul: 2 inputs, 0 weights, out[32, 64]
+### allo from_pytorch (mode=csim|csyn)
+PROJECT_OK top=forward
+emitted top: forward
+### testbench (weights are globals in allo)
+[gen_tb] matmul: top=forward, 3 params (n_in=2, mid=1, n_w=0) -> /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/host.cpp
+### rewrite part -> xcvu47p-fsvh2892-2-e, clock -> 4.0 ns
+### vitis-run
+
+****** vitis-run v2025.2 (64-bit)
+  **** SW Build 6295257 on 2025-11-13-01:29:13
+  **** Start of session at: Sat Jun 27 09:46:06 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2025.2 6295257
+Sourcing Tcl script '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/run.tcl'
+INFO: [HLS 200-1510] Running: open_project out.prj -reset 
+WARNING: [HLS 200-2182] The 'out.prj' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj'.
+INFO: [HLS 200-1510] Running: open_solution -reset solution1 -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1'.
+INFO: [HLS 200-10] Cleaning up the solution database.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_top forward 
+INFO: [HLS 200-1510] Running: add_files kernel.cpp 
+INFO: [HLS 200-10] Adding design file 'kernel.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb host.cpp -cflags -std=gnu++0x 
+INFO: [HLS 200-10] Adding test bench file 'host.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution solution1 
+INFO: [HLS 200-10] Opening solution '/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1'.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xcvu47p-fsvh2892-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xcvu47p-fsvh2892-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 4.0 -name ap_clk 
+INFO: [SYN 201-201] Setting up clock 'ap_clk' with a period of 4ns.
+INFO: [HLS 200-1510] Running: csim_design -O 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building optimized C Simulation binaries
+   Compiling ../../../../host.cpp in release mode
+   Compiling ../../../../kernel.cpp in release mode
+   Generating csim.exe
+CSIM_PASS
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:02; Allocated memory: 0.000 MB.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 1.68 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.75 seconds; current allocated memory: 231.785 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'kernel.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 12.01 seconds. CPU system time: 0.49 seconds. Elapsed time: 12.52 seconds; current allocated memory: 238.277 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 73 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 51 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 43 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 38 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 39 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 39 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 314 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 314 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 314 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 418 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 433 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_24_2> at kernel.cpp:24:22 due to pipeline_loops threshold
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_29_4> at kernel.cpp:29:22 due to pipeline_loops threshold
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_30_5' is marked as complete unroll implied by the pipeline pragma (kernel.cpp:30:24)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_30_5' (kernel.cpp:30:24) in function 'forward' completely with a factor of 48 (kernel.cpp:22:0)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1.42 seconds. CPU system time: 0.14 seconds. Elapsed time: 6.37 seconds; current allocated memory: 247.473 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 247.473 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 247.809 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 248.004 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 271.129 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_23_1'(kernel.cpp:23:20) and 'VITIS_LOOP_24_2'(kernel.cpp:24:22) in function 'forward' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_28_3'(kernel.cpp:28:20) and 'VITIS_LOOP_29_4'(kernel.cpp:29:22) in function 'forward' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_23_1' (kernel.cpp:23:20) in function 'forward'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_28_3' (kernel.cpp:28:20) in function 'forward'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 283.801 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'forward' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_Pipeline_VITIS_LOOP_23_1_VITIS_LOOP_24_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_23_1_VITIS_LOOP_24_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 1, loop 'VITIS_LOOP_23_1_VITIS_LOOP_24_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 284.281 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 284.281 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward_Pipeline_VITIS_LOOP_28_3_VITIS_LOOP_29_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_28_3_VITIS_LOOP_29_4'.
+WARNING: [HLS 200-448] Lower bound of II is 24 due to multiple 'load' operation 32 bit ('v0_load', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_1', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_2', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_3', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_4', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_5', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_6', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_7', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_8', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_9', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_10', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_11', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_12', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_13', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_14', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_15', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_16', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_17', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_18', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_19', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_20', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_21', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_22', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_23', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_24', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_25', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_26', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_27', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_28', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_29', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_30', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_31', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_32', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_33', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_34', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_35', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_36', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_37', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_38', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_39', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_40', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_41', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_42', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_43', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_44', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_45', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_46', kernel.cpp:31) on array 'v0', 'load' operation 32 bit ('v0_load_47', kernel.cpp:31) on array 'v0' accessing core:RAM:v0
+WARNING: [HLS 200-448] Lower bound of II is 24 due to multiple 'load' operation 32 bit ('v1_load', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_1', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_2', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_3', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_4', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_5', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_6', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_7', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_8', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_9', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_10', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_11', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_12', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_13', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_14', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_15', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_16', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_17', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_18', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_19', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_20', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_21', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_22', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_23', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_24', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_25', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_26', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_27', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_28', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_29', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_30', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_31', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_32', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_33', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_34', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_35', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_36', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_37', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_38', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_39', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_40', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_41', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_42', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_43', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_44', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_45', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_46', kernel.cpp:32) on array 'v1', 'load' operation 32 bit ('v1_load_47', kernel.cpp:32) on array 'v1' accessing core:RAM:v1
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 24, Depth = 341, loop 'VITIS_LOOP_28_3_VITIS_LOOP_29_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0 seconds. Elapsed time: 0.16 seconds; current allocated memory: 284.957 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 285.750 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 286.164 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 286.164 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_Pipeline_VITIS_LOOP_23_1_VITIS_LOOP_24_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_Pipeline_VITIS_LOOP_23_1_VITIS_LOOP_24_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 286.215 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward_Pipeline_VITIS_LOOP_28_3_VITIS_LOOP_29_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'forward_Pipeline_VITIS_LOOP_28_3_VITIS_LOOP_29_4' pipeline 'VITIS_LOOP_28_3_VITIS_LOOP_29_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_7_full_dsp_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 2 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward_Pipeline_VITIS_LOOP_28_3_VITIS_LOOP_29_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 292.883 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'forward' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v0' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v1' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'forward/v2' to 'ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'forward' to 'ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'forward'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 309.539 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 309.539 MB.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/ubuntu/research/hls_reproduce/experiments/builded_artifact/allo/matmul/prj/out.prj/solution1/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 309.539 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for forward.
+INFO: [VLOG 209-307] Generating Verilog RTL for forward.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 385.52 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:21; Allocated memory: 77.926 MB.
+INFO: [HLS 200-112] Total CPU user time: 18.76 seconds. Total CPU system time: 1.02 seconds. Total elapsed time: 24.5 seconds; peak allocated memory: 309.539 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 25s
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.
+[harness] row: ok,allo,matmul,...,PASS,NA,51523,51524,4935,6102,10,0,0

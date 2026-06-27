@@ -37,14 +37,22 @@ def parse_tops(cpp_text):
 
 def main():
     kernel, cpp, datadir, out_tb = sys.argv[1:5]
+    # Optional: argv[5] = explicit top function name (else use the last void func).
+    # Optional: argv[6] = "globals" if weights are baked as globals (allo) rather
+    #           than passed as function args (scalehls/hida), so no weight ports.
+    top_name = sys.argv[5] if len(sys.argv) > 5 else None
+    weights_as_globals = len(sys.argv) > 6 and sys.argv[6] == "globals"
     datadir = pathlib.Path(datadir)
     meta = json.loads((datadir / "meta.json").read_text())
     tops = parse_tops(pathlib.Path(cpp).read_text())
     if not tops:
         raise SystemExit("gen_tb: no top function found")
-    # The emitted top is the LAST void function in the file.
-    top, params = tops[-1]
-    inputs = meta["inputs"]; weights = meta["weights"]
+    if top_name:
+        cand = [t for t in tops if t[0] == top_name]
+        top, params = (cand[-1] if cand else tops[-1])
+    else:
+        top, params = tops[-1]
+    inputs = meta["inputs"]; weights = [] if weights_as_globals else meta["weights"]
     n_in, n_w = len(inputs), len(weights)
     if len(params) < n_in + n_w + 1:
         raise SystemExit(f"gen_tb: top has {len(params)} params, expected >= "

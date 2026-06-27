@@ -1,0 +1,12 @@
+[allo] python=/home/ubuntu/miniconda3/envs/allo/bin/python
+[allo] allo: /home/ubuntu/research/hls_reproduce/allo/allo/__init__.py
+[allo] (run allo scripts from outside the repo root, or from experiments/allo/..., to avoid ./allo shadowing)
+[allo] LLVM_BUILD_DIR=/home/ubuntu/install/allo-llvm-project/build
+[allo] XILINX_HLS=/opt/Xilinx/2025.2/Vitis  GRB_LICENSE_FILE=/home/ubuntu/secret/gurobi.lic
+### bridge-check
+[bridge_check] moe: allclose=True max_abs_err=0.000e+00 shape=(4, 16)
+### golden data
+[gen_inputs] moe: 2 inputs, 6 weights, out[4, 16]
+### allo from_pytorch (mode=csim|csyn)
+IMPORT_FAIL RuntimeError: 'len' is not supported in symbolic tracing by default. If you want this call to be recorded, please call torch.fx.wrap('len') at module scope
+[harness] row: import-fail,allo,moe,...,NA,NA,NA,NA,NA,NA,NA,NA,NA
